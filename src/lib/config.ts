@@ -5,7 +5,7 @@ export const BRAND_NAME = "RankMyServices";
 
 export const SITE_URL = "https://rankmyservices.io";
 
-export const CALENDLY_URL = "https://calendly.com/christian-rankmyservices/30min";
+export const CALENDLY_URL = "https://calendly.com/rankmyservices/30min";
 
 export const CONTACT_EMAIL = "christian@rankmyservices.io";
 
