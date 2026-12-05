@@ -66,9 +66,9 @@ export default function AboutPage() {
                 <Link href="/services/geo" className="text-signal-dim underline">GEO plans</Link>.
               </li>
               <li>
-                <strong className="text-ink">Tracking:</strong> monthly AI
-                visibility across ChatGPT, Claude, Gemini, and Perplexity,
-                using a fixed set of high-intent customer questions.
+                <strong className="text-ink">AEO:</strong> answer-first pages
+                and genuine FAQs built around the questions customers
+                actually ask before they hire.
               </li>
             </ul>
 

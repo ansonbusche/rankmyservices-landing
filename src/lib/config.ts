@@ -30,3 +30,11 @@ export const PHONE_E164 = "+13855033839";
 // Date of the last substantive content release. Used for sitemap lastmod so
 // crawlers see a real change date instead of "now" on every build.
 export const CONTENT_UPDATED = "2026-12-04";
+
+// GEO + AEO plan: recurring commitments (1 new authority page monthly,
+// ongoing content refinement, monthly progress report, dedicated support).
+// /inject runs on demand; it does not schedule anything by itself. Turn this
+// on only once a real monthly fulfillment process and a named support owner
+// exist. While false, those lines are left off the public card and the
+// detailed sections describe the work without a monthly cadence.
+export const GEO_RECURRING_CONFIRMED = false;

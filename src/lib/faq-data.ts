@@ -29,11 +29,11 @@ export const FAQS = [
   },
   {
     q: "How much do SEO and GEO services cost?",
-    a: "Our plans are published on each service page. Full-service GEO is $985/month. SEO plans run from $858/month for a single local market up to $2,856/month for national coverage. Google Ads management starts at $792/month and Meta Ads management at $630/month, each with a one-time setup fee.",
+    a: "Our plans are published on each service page. Full-service GEO + AEO is $985/month. SEO plans run from $858/month for a single local market up to $2,856/month for national coverage. Google Ads management starts at $792/month and Meta Ads management at $630/month, each with a one-time setup fee.",
   },
   {
-    q: "Which AI platforms do you track?",
-    a: "Every month we track how your business shows up in ChatGPT, Claude, Gemini, and Perplexity, alongside Google AI Overviews and your regular Google rankings.",
+    q: "Which AI platforms do you optimize for?",
+    a: "ChatGPT, Claude, Gemini, Perplexity, and Google AI Overviews, alongside regular Google search. We improve what those systems can read and trust on your website; we don't control what any of them answer, so mentions and citations aren't guaranteed.",
   },
   {
     q: "What's in the free AI visibility snapshot?",

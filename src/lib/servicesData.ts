@@ -1,3 +1,5 @@
+import { GEO_RECURRING_CONFIRMED } from "@/lib/config";
+
 export type PricingTier = {
   name: string;
   sub?: string;
@@ -25,6 +27,12 @@ export type CaseStudy = {
   story: string;
 };
 
+export type DeliverableSection = {
+  title: string;
+  intro: string;
+  items: string[];
+};
+
 export type ServiceIcon = "geo" | "seo" | "gads" | "mads";
 
 export type ServiceCategory = {
@@ -39,6 +47,10 @@ export type ServiceCategory = {
   highlights: string[];
   caseStudies: CaseStudy[];
   pricingNote?: string;
+  /** Shown directly under the pricing card(s), never hidden. */
+  scopeNote?: string;
+  /** "What's included" detail beneath the pricing. */
+  deliverables?: { heading: string; intro: string; sections: DeliverableSection[] };
   tiers: PricingTier[];
 };
 
@@ -46,19 +58,21 @@ export const SERVICES: ServiceCategory[] = [
   {
     slug: "geo",
     label: "GEO",
-    name: "GEO",
+    name: "GEO + AEO",
     accent: "Visibility",
     icon: "geo",
     shortDescription:
-      "Get named inside ChatGPT, Claude, Gemini and Perplexity answers — not just ranked on a page.",
+      "Make your business easier for ChatGPT, Claude, Gemini and Perplexity to discover, understand and reference.",
     description:
-      "Generative-engine optimization built to keep your brand visible when customers ask ChatGPT, Claude, Gemini, or Perplexity who to hire — not just when they Google you. A steady monthly cycle of authority content, schema, and citations that AI systems can trust and cite.",
+      "Generative and answer engine optimization for established businesses. We audit how AI search and answer engines can read your website, then improve the content, structured data and business information they rely on, so customers asking who to hire get accurate answers about you.",
     chips: ["AI Overviews", "ChatGPT", "Claude", "Perplexity"],
     highlights: [
-      "Constant client support",
-      "FAQ + article schema every cycle",
-      "1 new authority page monthly",
-      "AI visibility tracked across 4 platforms",
+      "GEO + AEO website audit",
+      "Answer-first content",
+      "Structured data that matches your pages",
+      ...(GEO_RECURRING_CONFIRMED
+        ? ["1 new authority page monthly"]
+        : ["Technical, mobile & speed testing"]),
     ],
     caseStudies: [
       {
@@ -110,22 +124,122 @@ export const SERVICES: ServiceCategory[] = [
           "FAQ content on timelines, permits, and budgeting, plus project portfolios and builder bios, delivered 22% more clicks and 27% growth in impressions.",
       },
     ],
+    scopeNote: `${
+      GEO_RECURRING_CONFIRMED
+        ? "Initial optimization and ongoing monthly improvements."
+        : "Starts with a full initial optimization."
+    } Implementation depends on website access, platform capabilities and verified business information. Search rankings, AI mentions and citations are not guaranteed.`,
+    deliverables: {
+      heading: "What the GEO + AEO plan covers",
+      intro:
+        "Six areas of work, each grounded in your real business information. Anything that needs your access or approval is flagged before it changes.",
+      sections: [
+        {
+          title: "AI search intelligence",
+          intro:
+            "Identify how customers ask about your services and where your website can give better answers.",
+          items: [
+            "GEO and AEO baseline website audit",
+            "Conversational customer-query research and question mapping",
+            "Industry-specific search opportunity research",
+            "Content and citation opportunity analysis",
+            "A proposed set of AI questions for future measurement (not live visibility tracking)",
+          ],
+        },
+        {
+          title: "Answer engine optimization (AEO)",
+          intro:
+            "Create useful, easy-to-understand content that directly answers real customer questions.",
+          items: [
+            "Answer-first content structure and clear headings",
+            "Search-intent and service-selection content",
+            "Genuine FAQ content development and refinement",
+            "Cost, process, maintenance and comparison answers where evidence supports them",
+            "Clearer, restructured existing pages",
+          ],
+        },
+        {
+          title: "Generative engine optimization (GEO)",
+          intro:
+            "Strengthen the accuracy, consistency and usefulness of the information AI systems may reference.",
+          items: [
+            "Consistent business entity and brand information",
+            "Verified expertise and evidence-backed content",
+            "Topical authority planning and content gap analysis",
+            "AI citation opportunity research and source quality review",
+            "Alignment with your approved official profiles and business information",
+          ],
+        },
+        {
+          title: "Technical AI search infrastructure",
+          intro:
+            "Make your website easier to crawl, understand and use.",
+          items: [
+            "Structured data that matches the visible content",
+            "AI crawler policy and robots.txt review",
+            "Sitemap, canonical and indexability checks",
+            "Semantic HTML, internal linking and orphan-page detection",
+            "Broken links, metadata, duplicate content and asset checks",
+            "Mobile usability, image optimization and Lighthouse performance testing",
+          ],
+        },
+        {
+          title: "Authority content development",
+          intro:
+            "Content built on your genuine expertise, not generic AI-generated claims.",
+          items: [
+            "Industry-specific content planning",
+            "Educational resources and useful service explanations",
+            "Improvements to existing content",
+            "Case studies only with approved project evidence and publication rights",
+            "Pricing guidance only from approved facts; otherwise the real cost factors",
+            ...(GEO_RECURRING_CONFIRMED ? ["One new authority content page every month"] : []),
+          ],
+        },
+        {
+          title: "Ongoing optimization & reporting",
+          intro:
+            "Prioritize useful improvements and document what actually changed.",
+          items: [
+            GEO_RECURRING_CONFIRMED
+              ? "Monthly website audits and prioritized issue resolution"
+              : "Repeat website audits and prioritized issue resolution",
+            "Refinement of existing answers and content",
+            "Before-and-after technical findings and completed changes",
+            "Review of remaining opportunities and missing owner information",
+            ...(GEO_RECURRING_CONFIRMED ? ["A monthly progress report"] : []),
+          ],
+        },
+      ],
+    },
     tiers: [
       {
-        name: "Full-Service GEO",
-        sub: "AI Search Visibility Stack",
-        goal: "Goal: become the answer AI gives",
+        name: "Full-Service GEO + AEO",
+        sub: "AI Search Visibility & Authority Stack",
+        goal: "Goal: make your business easier for AI to discover, understand and reference",
         features: [
-          "Constant Client Support",
-          "FAQ Schema Creation",
-          "Monthly Reporting",
-          "Article and Author Schema Creation",
-          "SGE Response Analysis and Monitoring",
-          "Thought Leadership Content Strategy",
-          "Keyword Research for Informational Keywords",
-          "Structured Markup for Every Content",
-          "1 New Page of Content Monthly",
-          "AI Visibility Across Google AI Overviews, ChatGPT, Perplexity & Claude",
+          "Comprehensive GEO & AEO Website Audit",
+          "Generative & Answer Engine Optimization",
+          "Conversational Search & Customer Question Research",
+          "Brand Entity & Business Information Optimization",
+          "Answer-First Content Engineering",
+          "Evidence-Backed Content & Authority Strategy",
+          "AI Citation Opportunity Research",
+          "Advanced Structured Data Optimization",
+          "AI Crawler & Indexability Optimization",
+          "Topical Content Mapping & Gap Analysis",
+          "Semantic Website Architecture & Internal Linking",
+          "Industry-Specific Content Optimization",
+          "Technical Website Health Audits",
+          "Mobile, Performance & User Experience Optimization",
+          ...(GEO_RECURRING_CONFIRMED
+            ? [
+                "1 New Authority Content Page Monthly",
+                "Ongoing Existing Content Refinement",
+                "Monthly Optimization & Progress Reporting",
+                "Dedicated Client Support",
+              ]
+            : []),
         ],
         price: "985",
         per: "Month",
