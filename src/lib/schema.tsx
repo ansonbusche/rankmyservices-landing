@@ -12,6 +12,7 @@ import {
   SITE_URL,
 } from "@/lib/config";
 import type { ServiceCategory } from "@/lib/servicesData";
+import { GEO_PLAN, SEO_PLANS, STACK_PLANS, type PricingTier } from "@/lib/plans";
 
 export const ORG_ID = `${SITE_URL}/#organization`;
 export const WEBSITE_ID = `${SITE_URL}/#website`;
@@ -105,6 +106,42 @@ export function serviceSchema(service: ServiceCategory) {
         },
         url,
       })),
+    },
+  };
+}
+
+function offer(tier: PricingTier, url: string) {
+  return {
+    "@type": "Offer",
+    name: tier.name,
+    description: tier.features.join("; "),
+    priceSpecification: {
+      "@type": "UnitPriceSpecification",
+      price: priceNumber(tier.price),
+      priceCurrency: "USD",
+      unitText: "MONTH",
+    },
+    url,
+  };
+}
+
+/** SEO & AI Search hub: one Service, every SEO / GEO + AEO / Stack plan. */
+export function hubServiceSchema() {
+  const url = `${SITE_URL}/services/search-optimization`;
+  return {
+    "@type": "Service",
+    "@id": `${url}#service`,
+    name: "SEO & AI Search Optimization",
+    serviceType: "Search engine optimization and generative/answer engine optimization",
+    url,
+    description:
+      "Traditional SEO, GEO + AEO (AI search and answer engine optimization), or both combined as a Full Search Stack on one shared foundation.",
+    provider: { "@id": ORG_ID },
+    areaServed: { "@type": "Country", name: "United States" },
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "SEO & AI Search plans",
+      itemListElement: [...SEO_PLANS, GEO_PLAN, ...STACK_PLANS].map((t) => offer(t, url)),
     },
   };
 }

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { SERVICES } from "@/lib/servicesData";
+import { SERVICE_NAV } from "@/lib/config";
 import { cn } from "@/lib/utils";
 
 const TAB_BASE =
@@ -21,19 +21,19 @@ export function ServiceTabs({ activeSlug }: { activeSlug?: string }) {
       className="sticky top-[72px] z-40 border-b border-border-on-dark bg-night/95 backdrop-blur-md lg:hidden"
     >
       <div className="no-scrollbar container-page flex gap-2 overflow-x-auto py-3">
-        {SERVICES.map((service) => (
-          <Link
-            key={service.slug}
-            href={`/services/${service.slug}`}
-            aria-current={activeSlug === service.slug ? "page" : undefined}
-            className={cn(
-              TAB_BASE,
-              activeSlug === service.slug ? TAB_ACTIVE : TAB_IDLE
-            )}
-          >
-            {service.label}
-          </Link>
-        ))}
+        {SERVICE_NAV.map((item) => {
+          const active = (item.match as readonly string[]).includes(activeSlug ?? "");
+          return (
+            <Link
+              key={item.href}
+              href={item.href}
+              aria-current={active ? "page" : undefined}
+              className={cn(TAB_BASE, active ? TAB_ACTIVE : TAB_IDLE)}
+            >
+              {item.label}
+            </Link>
+          );
+        })}
       </div>
     </nav>
   );

@@ -4,39 +4,39 @@ import { Reveal } from "@/components/ui/Reveal";
 const SERVICES = [
   {
     n: "01",
-    title: "Technical & On-Page SEO",
+    title: "Comprehensive Technical SEO Engineering",
     description:
-      "A full technical audit and on-page optimization so search engines can crawl, index, and rank your site the way they're supposed to.",
+      "A full technical audit plus advanced on-page SEO optimization, so search engines can crawl, index and understand every service page.",
   },
   {
     n: "02",
-    title: "Local SEO & Google Business Profile",
+    title: "Google Business Profile Audit & Optimization Plan",
     description:
-      "Google Business Profile management and regular posting, tuned to win the map pack in the specific towns and cities you serve.",
+      "An audit of your Business Profile and a prioritized optimization plan for the towns and cities you serve, as part of an industry-specific local search strategy.",
   },
   {
     n: "03",
-    title: "Citation Building",
+    title: "Local Citation Audit & Listing Strategy",
     description:
-      "Ongoing citation submissions across relevant directories — the local trust signals both Google and AI systems look for.",
+      "We check your existing listings for consistent business information and map out the relevant directories worth being on — the local trust signals Google and AI systems look for.",
   },
   {
     n: "04",
-    title: "Content & Internal Linking",
+    title: "Monthly Search-Optimized Authority Content",
     description:
-      "New content pages built around your services and service areas every month, tied together with a deliberate internal linking strategy.",
+      "New pages built around your services and service areas every month, organized into a topical content architecture with semantic internal linking.",
   },
   {
     n: "05",
-    title: "Conversion & Custom Strategy",
+    title: "Conversion Pathway & User Experience Optimization",
     description:
-      "Conversion rate evaluation and a strategy built around your specific niche and market — not a generic template applied to every client.",
+      "We review how visitors move from search to a call or form, and fix what gets in the way, inside a strategy built for your industry and market.",
   },
   {
     n: "06",
-    title: "Monthly Reporting & Review",
+    title: "Recurring Website Health & SEO Audits",
     description:
-      "A plain-English report and a review call every cycle — with AI-answer visibility tracked alongside it, so you can see both sides moving.",
+      "Regular audits and corrections, with a plain-English monthly report of the work done, what changed, open issues and next actions.",
   },
 ];
 

@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { ArrowLeft, Check } from "lucide-react";
-import { LinkButton } from "@/components/ui/Button";
-import { CtaLink } from "@/components/ui/CtaLink";
 import { Reveal } from "@/components/ui/Reveal";
 import { CaseStudyRail } from "@/components/services/CaseStudyRail";
+import { PlanCard } from "@/components/services/PlanCard";
+import { FoundationNote } from "@/components/services/FoundationNote";
 import type { ServiceCategory } from "@/lib/servicesData";
 
 export function ServiceDetail({ service }: { service: ServiceCategory }) {
@@ -15,11 +15,11 @@ export function ServiceDetail({ service }: { service: ServiceCategory }) {
       <section className="border-b border-night-soft bg-night pb-14 pt-14 sm:pt-16">
         <div className="container-page">
           <Link
-            href="/services"
+            href={service.hubLink ? "/services/search-optimization" : "/services"}
             className="mb-6 inline-flex items-center gap-2 text-[0.88rem] font-medium text-cream-on-dark-soft hover:text-cream-on-dark"
           >
             <ArrowLeft className="size-4" />
-            All services
+            {service.hubLink ? "SEO & AI Search" : "All services"}
           </Link>
 
           <Reveal>
@@ -94,53 +94,7 @@ export function ServiceDetail({ service }: { service: ServiceCategory }) {
             }`}
           >
             {service.tiers.map((tier) => (
-              <div
-                key={tier.name}
-                className={`relative flex flex-col rounded-2xl border bg-white p-6 ${
-                  tier.popular ? "border-2 border-signal" : "border-border"
-                }`}
-              >
-                {tier.popular && (
-                  <span className="absolute -top-3 left-6 rounded-full bg-signal-dim px-2.5 py-1 font-mono text-[0.6rem] tracking-wide text-white">
-                    MOST POPULAR
-                  </span>
-                )}
-                <h3 className="font-display text-[1.15rem] font-bold text-ink">{tier.name}</h3>
-                {tier.sub && <p className="mt-1 text-[0.8rem] text-ink-soft">{tier.sub}</p>}
-                {tier.goal && <p className="mt-2 text-[0.82rem] font-semibold text-signal-dim">{tier.goal}</p>}
-
-                <ul className="mt-4 flex flex-1 flex-col gap-2">
-                  {tier.features.map((f) => (
-                    <li key={f} className="flex gap-2 text-[0.85rem] leading-snug text-ink-soft">
-                      <Check className="mt-0.5 size-3.5 shrink-0 text-signal" strokeWidth={3} />
-                      {f}
-                    </li>
-                  ))}
-                </ul>
-
-                <div className="mt-5 border-t border-border pt-4">
-                  <p className="font-display text-[1.7rem] font-bold text-ink">
-                    ${tier.price} <span className="font-sans text-[0.8rem] font-normal text-ink-soft">/{tier.per}</span>
-                  </p>
-                  {tier.setupFee && <p className="mt-1 text-[0.76rem] font-semibold text-signal-dim">{tier.setupFee}</p>}
-                </div>
-
-                {tier.stripeUrl ? (
-                  <LinkButton
-                    href={tier.stripeUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    variant="primary"
-                    className="mt-4 w-full"
-                  >
-                    Purchase
-                  </LinkButton>
-                ) : (
-                  <CtaLink event="hero_cta_clicked" href="#book" variant="primary" className="mt-4 w-full">
-                    Book a Call
-                  </CtaLink>
-                )}
-              </div>
+              <PlanCard key={tier.name} tier={tier} />
             ))}
           </div>
 
@@ -152,6 +106,19 @@ export function ServiceDetail({ service }: { service: ServiceCategory }) {
             >
               <strong className="font-semibold text-ink">Scope: </strong>
               {service.scopeNote}
+            </p>
+          )}
+
+          {service.hubLink && (
+            <p className={`mt-4 text-[0.92rem] text-ink-soft ${single ? "mx-auto max-w-md text-center" : ""}`}>
+              Want SEO and GEO + AEO together?{" "}
+              <Link
+                href="/services/search-optimization#full-stack"
+                className="font-semibold text-signal-dim underline underline-offset-2"
+              >
+                Compare the Full Search Stack
+              </Link>
+              : one shared foundation, billed once.
             </p>
           )}
 
@@ -187,9 +154,11 @@ export function ServiceDetail({ service }: { service: ServiceCategory }) {
                   <h3 className="font-display text-[1.15rem] font-bold text-ink">
                     {section.title}
                   </h3>
-                  <p className="mt-2 text-[0.9rem] leading-relaxed text-ink-soft">
-                    {section.intro}
-                  </p>
+                  {section.intro && (
+                    <p className="mt-2 text-[0.9rem] leading-relaxed text-ink-soft">
+                      {section.intro}
+                    </p>
+                  )}
                   <ul className="mt-4 flex flex-col gap-2">
                     {section.items.map((item) => (
                       <li key={item} className="flex gap-2 text-[0.86rem] leading-snug text-ink-soft">
@@ -201,6 +170,9 @@ export function ServiceDetail({ service }: { service: ServiceCategory }) {
                 </div>
               ))}
             </div>
+            {service.deliverables.footnote && (
+              <FoundationNote>{service.deliverables.footnote}</FoundationNote>
+            )}
           </div>
         </section>
       )}

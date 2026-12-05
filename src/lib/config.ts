@@ -20,6 +20,7 @@ export const PRIMARY_CTA_SHORT = "See Your AI Visibility";
 export const NAV_LINKS = [
   { label: "How It Works", href: "/#how-it-works" },
   { label: "SEO vs GEO", href: "#what-is-geo" },
+  { label: "SEO & AI Search", href: "/services/search-optimization" },
   { label: "Services", href: "/services" },
   { label: "FAQ", href: "#faq" },
 ] as const;
@@ -31,10 +32,16 @@ export const PHONE_E164 = "+13855033839";
 // crawlers see a real change date instead of "now" on every build.
 export const CONTENT_UPDATED = "2026-12-04";
 
-// GEO + AEO plan: recurring commitments (1 new authority page monthly,
-// ongoing content refinement, monthly progress report, dedicated support).
-// /inject runs on demand; it does not schedule anything by itself. Turn this
-// on only once a real monthly fulfillment process and a named support owner
-// exist. While false, those lines are left off the public card and the
-// detailed sections describe the work without a monthly cadence.
-export const GEO_RECURRING_CONFIRMED = false;
+
+// Service navigation (services pages navbar + mobile strip). SEO and GEO + AEO
+// live under one "SEO & AI Search" item; /services/seo and /services/geo stay
+// as their own landing pages and highlight it.
+export const SERVICE_NAV = [
+  {
+    label: "SEO & AI Search",
+    href: "/services/search-optimization",
+    match: ["search-optimization", "seo", "geo"],
+  },
+  { label: "Google Ads", href: "/services/google-ads", match: ["google-ads"] },
+  { label: "Meta Ads", href: "/services/meta-ads", match: ["meta-ads"] },
+] as const;

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Navbar } from "@/components/Navbar";
 import { ServiceGrid } from "@/components/services/ServiceGrid";
 import { ServiceTabs } from "@/components/services/ServiceTabs";
@@ -58,6 +59,18 @@ export default function ServicesPage() {
         <section className="border-b border-night-soft bg-night-soft py-14">
           <div className="container-page">
             <h2 className="sr-only">Services and plans</h2>
+            <Link
+              href="/services/search-optimization"
+              className="mb-6 flex flex-col gap-1 rounded-2xl border border-signal bg-signal-soft-dark p-5 text-cream-on-dark transition-colors hover:bg-signal/30 sm:flex-row sm:items-center sm:justify-between"
+            >
+              <span>
+                <span className="block font-display text-[1.2rem] font-bold">SEO &amp; AI Search</span>
+                <span className="text-[0.9rem] text-cream-on-dark-soft">
+                  Compare SEO, GEO + AEO and the combined Full Search Stack in one place.
+                </span>
+              </span>
+              <span className="font-display text-[0.95rem] font-bold text-[#ff7e63]">Compare plans &rarr;</span>
+            </Link>
             <ServiceGrid />
           </div>
         </section>

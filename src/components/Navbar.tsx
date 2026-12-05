@@ -3,8 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
-import { BRAND_NAME, NAV_LINKS, PRIMARY_CTA_SHORT } from "@/lib/config";
-import { SERVICES } from "@/lib/servicesData";
+import { BRAND_NAME, NAV_LINKS, PRIMARY_CTA_SHORT, SERVICE_NAV } from "@/lib/config";
 import { CtaLink } from "@/components/ui/CtaLink";
 import { cn } from "@/lib/utils";
 
@@ -71,21 +70,24 @@ export function Navbar({
 
         {hub ? (
           <div className="hidden items-center gap-2 lg:flex">
-            {SERVICES.map((service) => (
+            {SERVICE_NAV.map((item) => {
+              const active = (item.match as readonly string[]).includes(activeSlug ?? "");
+              return (
               <Link
-                key={service.slug}
-                href={`/services/${service.slug}`}
-                aria-current={activeSlug === service.slug ? "page" : undefined}
+                key={item.href}
+                href={item.href}
+                aria-current={active ? "page" : undefined}
                 className={cn(
                   "whitespace-nowrap rounded-full border px-4 py-2 font-display text-[0.92rem] font-bold tracking-tight transition-colors",
-                  activeSlug === service.slug
+                  active
                     ? "border-signal-dim bg-signal-dim text-white"
                     : "border-transparent text-cream-on-dark-soft hover:border-border-on-dark hover:text-cream-on-dark"
                 )}
               >
-                {service.label}
+                {item.label}
               </Link>
-            ))}
+              );
+            })}
           </div>
         ) : (
           <div className="hidden items-center gap-7 lg:flex">

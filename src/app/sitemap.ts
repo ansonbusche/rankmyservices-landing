@@ -10,6 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const pages: { path: string; priority: number; changeFrequency: "weekly" | "monthly" | "yearly" }[] = [
     { path: "", priority: 1, changeFrequency: "weekly" },
     { path: "/services", priority: 0.9, changeFrequency: "monthly" },
+    { path: "/services/search-optimization", priority: 0.9, changeFrequency: "monthly" },
     ...SERVICES.map((s) => ({
       path: `/services/${s.slug}`,
       priority: 0.8,

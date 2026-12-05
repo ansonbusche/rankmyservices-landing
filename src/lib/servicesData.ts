@@ -1,16 +1,15 @@
-import { GEO_RECURRING_CONFIRMED } from "@/lib/config";
+import {
+  FOUNDATION,
+  FOUNDATION_FOOTNOTE,
+  GEO_PLAN,
+  NO_GUARANTEE,
+  SEO_NATIONAL_NOTE,
+  SEO_PLANS,
+  type PricingTier,
+} from "@/lib/plans";
 
-export type PricingTier = {
-  name: string;
-  sub?: string;
-  goal?: string;
-  popular?: boolean;
-  features: string[];
-  price: string;
-  per: string;
-  setupFee?: string;
-  stripeUrl?: string;
-};
+export type { PricingTier };
+
 
 export type CaseStudy = {
   /** Cover-card fields, mirroring the printed case study sheets. */
@@ -29,7 +28,7 @@ export type CaseStudy = {
 
 export type DeliverableSection = {
   title: string;
-  intro: string;
+  intro?: string;
   items: string[];
 };
 
@@ -50,7 +49,14 @@ export type ServiceCategory = {
   /** Shown directly under the pricing card(s), never hidden. */
   scopeNote?: string;
   /** "What's included" detail beneath the pricing. */
-  deliverables?: { heading: string; intro: string; sections: DeliverableSection[] };
+  deliverables?: {
+    heading: string;
+    intro: string;
+    sections: DeliverableSection[];
+    footnote?: string;
+  };
+  /** Link up to the combined SEO & AI Search hub. */
+  hubLink?: boolean;
   tiers: PricingTier[];
 };
 
@@ -70,9 +76,7 @@ export const SERVICES: ServiceCategory[] = [
       "GEO + AEO website audit",
       "Answer-first content",
       "Structured data that matches your pages",
-      ...(GEO_RECURRING_CONFIRMED
-        ? ["1 new authority page monthly"]
-        : ["Technical, mobile & speed testing"]),
+      "1 new authority page monthly",
     ],
     caseStudies: [
       {
@@ -124,11 +128,8 @@ export const SERVICES: ServiceCategory[] = [
           "FAQ content on timelines, permits, and budgeting, plus project portfolios and builder bios, delivered 22% more clicks and 27% growth in impressions.",
       },
     ],
-    scopeNote: `${
-      GEO_RECURRING_CONFIRMED
-        ? "Initial optimization and ongoing monthly improvements."
-        : "Starts with a full initial optimization."
-    } Implementation depends on website access, platform capabilities and verified business information. Search rankings, AI mentions and citations are not guaranteed.`,
+    scopeNote: `Initial optimization and ongoing monthly improvements. ${NO_GUARANTEE}`,
+    hubLink: true,
     deliverables: {
       heading: "What the GEO + AEO plan covers",
       intro:
@@ -193,7 +194,7 @@ export const SERVICES: ServiceCategory[] = [
             "Improvements to existing content",
             "Case studies only with approved project evidence and publication rights",
             "Pricing guidance only from approved facts; otherwise the real cost factors",
-            ...(GEO_RECURRING_CONFIRMED ? ["One new authority content page every month"] : []),
+            "One new authority content page every month",
           ],
         },
         {
@@ -201,51 +202,16 @@ export const SERVICES: ServiceCategory[] = [
           intro:
             "Prioritize useful improvements and document what actually changed.",
           items: [
-            GEO_RECURRING_CONFIRMED
-              ? "Monthly website audits and prioritized issue resolution"
-              : "Repeat website audits and prioritized issue resolution",
+            "Monthly website audits and prioritized issue resolution",
             "Refinement of existing answers and content",
             "Before-and-after technical findings and completed changes",
             "Review of remaining opportunities and missing owner information",
-            ...(GEO_RECURRING_CONFIRMED ? ["A monthly progress report"] : []),
+            "A monthly progress report",
           ],
         },
       ],
     },
-    tiers: [
-      {
-        name: "Full-Service GEO + AEO",
-        sub: "AI Search Visibility & Authority Stack",
-        goal: "Goal: make your business easier for AI to discover, understand and reference",
-        features: [
-          "Comprehensive GEO & AEO Website Audit",
-          "Generative & Answer Engine Optimization",
-          "Conversational Search & Customer Question Research",
-          "Brand Entity & Business Information Optimization",
-          "Answer-First Content Engineering",
-          "Evidence-Backed Content & Authority Strategy",
-          "AI Citation Opportunity Research",
-          "Advanced Structured Data Optimization",
-          "AI Crawler & Indexability Optimization",
-          "Topical Content Mapping & Gap Analysis",
-          "Semantic Website Architecture & Internal Linking",
-          "Industry-Specific Content Optimization",
-          "Technical Website Health Audits",
-          "Mobile, Performance & User Experience Optimization",
-          ...(GEO_RECURRING_CONFIRMED
-            ? [
-                "1 New Authority Content Page Monthly",
-                "Ongoing Existing Content Refinement",
-                "Monthly Optimization & Progress Reporting",
-                "Dedicated Client Support",
-              ]
-            : []),
-        ],
-        price: "985",
-        per: "Month",
-        stripeUrl: "https://buy.stripe.com/aFadR862p7yhgKde7Z63K00",
-      },
-    ],
+    tiers: [GEO_PLAN],
   },
   {
     slug: "seo",
@@ -254,15 +220,15 @@ export const SERVICES: ServiceCategory[] = [
     accent: "Growth",
     icon: "seo",
     shortDescription:
-      "Four tiers of managed local & national SEO, built to scale from your town to multi-state authority.",
+      "Three SEO plans on one shared foundation, scoped from one local market to competitive metro areas.",
     description:
-      "Full-service SEO built to scale from owning your small town to multi-state e-commerce keyword targeting. Technical SEO, content, citations, and Google Business Profile management, running on the same monthly cycle — every tier built to compound.",
+      "Traditional and local SEO scoped to your market, from one primary local market to competitive metro areas. Every plan gets the same technical, on-page and local search foundation; plans differ by monthly content and market scope, not by holding back essential optimization.",
     chips: ["Local SEO", "Technical SEO", "Content", "GBP"],
     highlights: [
-      "Constant client support",
-      "Custom local strategy every tier",
-      "Routine technical audits",
-      "Content silo strategy & internal linking",
+      "Comprehensive Technical SEO Engineering",
+      "Industry-Specific Local Search Strategy",
+      "Recurring Website Health & SEO Audits",
+      "Topical Authority & Content Architecture",
     ],
     caseStudies: [
       {
@@ -326,89 +292,16 @@ export const SERVICES: ServiceCategory[] = [
           "“Near me” and city-specific optimization grew organic users 11% and improved average keyword position from 39.5 to 34.3 while holding #1 for core services.",
       },
     ],
-    tiers: [
-      {
-        name: "Backyard",
-        sub: "1 Town",
-        goal: "Goal: Own their small town",
-        features: [
-          "50 Citation Submissions",
-          "1 New Page of Content Monthly",
-          "Onsite SEO",
-          "CRO Evaluation",
-          "Technical SEO",
-          "Custom Local Strategy",
-          "Internal Linking Strategy",
-          "Routine Audits",
-          "Content Silo Evaluation & Strategy",
-          "GBP Management & Posting",
-        ],
-        price: "858",
-        per: "Month",
-        stripeUrl: "https://buy.stripe.com/aFa8wObmJcSB2Tn7JB63K01",
-      },
-      {
-        name: "Suburbs Takeover",
-        sub: "2 Cities",
-        goal: "Goal: Own a radius around town",
-        features: [
-          "100 Citation Submissions",
-          "2 New Pages of Content Monthly",
-          "Onsite SEO",
-          "CRO Evaluation",
-          "Technical SEO",
-          "Custom Local Strategy",
-          "Internal Linking Strategy",
-          "Routine Audits",
-          "Content Silo Evaluation & Strategy",
-          "GBP Management & Posting",
-        ],
-        price: "1,386",
-        per: "Month",
-        stripeUrl: "https://buy.stripe.com/fZudR8eyV3i11Pj7JB63K02",
-      },
-      {
-        name: "Metropolitan Dominance",
-        sub: "Surrounding areas or 1 major city",
-        goal: "Goal: Dominate metro areas",
-        popular: true,
-        features: [
-          "150 Citation Submissions",
-          "3 New Pages of Content Monthly",
-          "Onsite SEO",
-          "CRO Evaluation",
-          "Technical SEO",
-          "Custom Local Strategy",
-          "Internal Linking Strategy",
-          "Routine Audits",
-          "Content Silo Evaluation & Strategy",
-          "GBP Management & Posting",
-        ],
-        price: "2,231",
-        per: "Month",
-        stripeUrl: "https://buy.stripe.com/dRmdR8gH3cSB1PjbZR63K03",
-      },
-      {
-        name: "National",
-        sub: "Multi-State Authority",
-        goal: "Goal: Broad keyword targeting",
-        features: [
-          "200 Citation Submissions",
-          "4 New Pages of Content Monthly",
-          "Onsite SEO",
-          "CRO Evaluation",
-          "Technical SEO",
-          "Custom Local Strategy",
-          "Internal Linking Strategy",
-          "Routine Audits",
-          "Content Silo Evaluation & Strategy",
-          "AI Optimization (GEO)",
-        ],
-        price: "2,856",
-        per: "Month",
-        stripeUrl: "https://buy.stripe.com/4gM9AS2Qd3i10Lf3tl63K04",
-      },
-    ],
+    scopeNote: `${SEO_NATIONAL_NOTE} ${NO_GUARANTEE}`,
+    hubLink: true,
+    deliverables: {
+      heading: "The shared SEO foundation",
+      intro:
+        "Every SEO and Full Stack plan is built on the same foundation. We do it once, even when you combine SEO with GEO + AEO.",
+      sections: FOUNDATION.map((g) => ({ title: g.title, items: g.items })),
+      footnote: FOUNDATION_FOOTNOTE,
+    },
+    tiers: SEO_PLANS,
   },
   {
     slug: "google-ads",

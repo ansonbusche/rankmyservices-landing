@@ -29,7 +29,7 @@ export const FAQS = [
   },
   {
     q: "How much do SEO and GEO services cost?",
-    a: "Our plans are published on each service page. Full-service GEO + AEO is $985/month. SEO plans run from $858/month for a single local market up to $2,856/month for national coverage. Google Ads management starts at $792/month and Meta Ads management at $630/month, each with a one-time setup fee.",
+    a: "Plans are published on our SEO & AI Search page. SEO is $858, $1,386 or $2,231/month depending on market scope, and national SEO is quoted. GEO + AEO is $985/month. SEO and GEO + AEO together as a Full Search Stack are $1,497, $1,897 or $2,697/month, with the shared foundation billed once. Google Ads management starts at $792/month and Meta Ads at $630/month, each with a one-time setup fee.",
   },
   {
     q: "Which AI platforms do you optimize for?",
