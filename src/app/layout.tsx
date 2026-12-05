@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { Inter, Archivo, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
-import { BRAND_NAME, SITE_URL } from "@/lib/config";
+import { BRAND_NAME, PHONE_DISPLAY, PHONE_E164, SITE_URL } from "@/lib/config";
+import { JsonLd, siteGraph } from "@/lib/schema";
+import { OG_IMAGE } from "@/lib/seo";
 import { ChatWidget } from "@/components/ChatWidget";
 import Script from "next/script";
 
@@ -27,7 +29,7 @@ const ibmPlexMono = IBM_Plex_Mono({
 
 const title = `SEO & GEO Services | Rank Higher & Get Cited by AI | ${BRAND_NAME}`;
 const description =
-  "We combine SEO and GEO to rank you higher in Google search and increase how often ChatGPT, Claude, Gemini, and Perplexity recommend your business.";
+  "SEO and GEO for established businesses: rank higher in Google and get recommended when customers ask ChatGPT, Claude, Gemini, or Perplexity who to hire.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -36,12 +38,22 @@ export const metadata: Metadata = {
     template: `%s | ${BRAND_NAME}`,
   },
   description,
-  alternates: {
-    canonical: "/",
-  },
+  applicationName: BRAND_NAME,
+  authors: [{ name: BRAND_NAME, url: SITE_URL }],
+  creator: BRAND_NAME,
+  publisher: BRAND_NAME,
+  category: "Marketing services",
+  formatDetection: { telephone: false, email: false, address: false },
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-snippet": -1,
+      "max-image-preview": "large",
+      "max-video-preview": -1,
+    },
   },
   verification: {
     google: "3z_jdJWsivBGTcLO7CGeYju3TwEn3mvRHs9Rug_quMM",
@@ -53,47 +65,18 @@ export const metadata: Metadata = {
     title,
     description,
     locale: "en_US",
+    images: [OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
     title,
     description,
+    images: [OG_IMAGE.url],
   },
-};
-
-const organizationSchema = {
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  name: BRAND_NAME,
-  url: SITE_URL,
-  description:
-    "SEO and AI Search Visibility company helping established businesses rank higher on Google and increase how often they are discovered, cited, and recommended by ChatGPT, Claude, Gemini, Perplexity, and AI-powered search.",
-};
-
-const seoServiceSchema = {
-  "@context": "https://schema.org",
-  "@type": "Service",
-  serviceType: "Search Engine Optimization (SEO)",
-  provider: {
-    "@type": "Organization",
-    name: BRAND_NAME,
+  icons: {
+    icon: [{ url: "/favicon.ico" }, { url: "/icon.png", type: "image/png", sizes: "512x512" }],
+    apple: [{ url: "/apple-icon.png", sizes: "180x180" }],
   },
-  areaServed: "US",
-  description:
-    "Technical SEO, on-page optimization, local SEO and Google Business Profile management, citation building, content, and monthly reporting to improve traditional Google search rankings.",
-};
-
-const serviceSchema = {
-  "@context": "https://schema.org",
-  "@type": "Service",
-  serviceType: "Generative Engine Optimization (GEO) / AI Search Visibility",
-  provider: {
-    "@type": "Organization",
-    name: BRAND_NAME,
-  },
-  areaServed: "US",
-  description:
-    "We help established, owner-led businesses improve how frequently they are discovered, mentioned, cited, and recommended when customers ask AI platforms who to hire.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -103,32 +86,21 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${inter.variable} ${archivo.variable} ${ibmPlexMono.variable} h-full`}
     >
       <body className="min-h-full flex flex-col bg-paper text-ink font-sans">
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(seoServiceSchema) }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
-        />
+        <JsonLd data={siteGraph} />
         {children}
         <ChatWidget />
         <a
-          href="tel:+13855033839"
+          href={`tel:${PHONE_E164}`}
           className="fixed bottom-4 left-4 z-50 hidden rounded-full bg-white px-4 py-2 text-sm font-semibold text-ink shadow-lg transition-shadow hover:shadow-xl md:inline-flex"
         >
-          Call us: 385-503-3839
+          Call us: {PHONE_DISPLAY}
         </a>
         <Script
           src="https://widgets.leadconnectorhq.com/loader.js"
           data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js"
           data-widget-id="6a978f29e27858db9ec7c682"
           data-source="WEB_USER"
-          strategy="afterInteractive"
+          strategy="lazyOnload"
         />
       </body>
     </html>

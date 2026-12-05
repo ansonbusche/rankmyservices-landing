@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
 import { CALENDLY_URL } from "@/lib/config";
@@ -10,6 +10,26 @@ export function BookingCTA() {
   const [website, setWebsite] = useState("");
   const [submitted, setSubmitted] = useState(false);
   const [calendarLoaded, setCalendarLoaded] = useState(false);
+  // Calendly + Stripe weigh ~3.5 MB and set third-party cookies, so the
+  // scheduler is only requested once the visitor scrolls near it.
+  const calendarRef = useRef<HTMLDivElement>(null);
+  const [calendarNear, setCalendarNear] = useState(false);
+
+  useEffect(() => {
+    const el = calendarRef.current;
+    if (!el || calendarNear) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setCalendarNear(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: "600px 0px" }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [calendarNear]);
 
   useEffect(() => {
     const onMessage = (event: MessageEvent) => {
@@ -88,22 +108,24 @@ export function BookingCTA() {
               </div>
             )}
 
-            <div className="mt-6 overflow-hidden rounded-2xl border border-border-on-dark bg-night-soft">
+            <div ref={calendarRef} className="relative mt-6 h-[600px] overflow-hidden rounded-2xl border border-border-on-dark bg-night-soft">
               {!calendarLoaded && (
-                <div className="flex h-[600px] w-full animate-pulse items-center justify-center text-[0.85rem] text-cream-on-dark-soft">
+                <div className="absolute inset-0 flex h-[600px] w-full animate-pulse items-center justify-center text-[0.85rem] text-cream-on-dark-soft">
                   Loading scheduler&hellip;
                 </div>
               )}
-              <iframe
-                title="Book your AI Visibility Call"
-                src={CALENDLY_URL}
-                onLoad={() => {
-                  setCalendarLoaded(true);
-                  trackEvent("calendar_opened");
-                }}
-                className="h-[600px] w-full"
-                style={{ display: calendarLoaded ? "block" : "none" }}
-              />
+              {calendarNear && (
+                <iframe
+                  title="Book your AI Visibility Call"
+                  src={CALENDLY_URL}
+                  onLoad={() => {
+                    setCalendarLoaded(true);
+                    trackEvent("calendar_opened");
+                  }}
+                  className="h-[600px] w-full"
+                  style={{ opacity: calendarLoaded ? 1 : 0 }}
+                />
+              )}
             </div>
 
             <p className="mt-5 text-center text-[0.85rem] text-cream-on-dark-soft">

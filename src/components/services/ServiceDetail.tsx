@@ -99,7 +99,7 @@ export function ServiceDetail({ service }: { service: ServiceCategory }) {
                 }`}
               >
                 {tier.popular && (
-                  <span className="absolute -top-3 left-6 rounded-full bg-signal px-2.5 py-1 font-mono text-[0.6rem] tracking-wide text-white">
+                  <span className="absolute -top-3 left-6 rounded-full bg-signal-dim px-2.5 py-1 font-mono text-[0.6rem] tracking-wide text-white">
                     MOST POPULAR
                   </span>
                 )}

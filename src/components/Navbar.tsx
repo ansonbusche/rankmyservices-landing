@@ -13,9 +13,12 @@ import { cn } from "@/lib/utils";
 // up; below that ServiceTabs renders them as a scrollable strip under the bar.
 export function Navbar({
   hub = false,
+  light = false,
   activeSlug,
 }: {
   hub?: boolean;
+  /** Page starts on a light background: use dark text before scrolling. */
+  light?: boolean;
   activeSlug?: string;
 } = {}) {
   const [scrolled, setScrolled] = useState(false);
@@ -37,7 +40,7 @@ export function Navbar({
 
   const solid = scrolled || open;
   // Hub pages keep a permanently dark bar, so content-aware theming is off.
-  const onDark = hub || !solid;
+  const onDark = hub || (!solid && !light);
 
   return (
     <header
@@ -76,7 +79,7 @@ export function Navbar({
                 className={cn(
                   "whitespace-nowrap rounded-full border px-4 py-2 font-display text-[0.92rem] font-bold tracking-tight transition-colors",
                   activeSlug === service.slug
-                    ? "border-signal bg-signal text-white"
+                    ? "border-signal-dim bg-signal-dim text-white"
                     : "border-transparent text-cream-on-dark-soft hover:border-border-on-dark hover:text-cream-on-dark"
                 )}
               >

@@ -9,7 +9,7 @@ const base =
 
 const variants = {
   primary:
-    "bg-signal text-white shadow-[0_8px_24px_-8px_rgba(255,77,46,0.65)] hover:bg-signal-dim hover:shadow-[0_10px_30px_-8px_rgba(255,77,46,0.75)]",
+    "bg-signal-dim text-white shadow-[0_8px_24px_-8px_rgba(255,77,46,0.65)] hover:bg-[#a82e18] hover:shadow-[0_10px_30px_-8px_rgba(255,77,46,0.75)]",
   dark: "bg-night text-cream-on-dark hover:bg-night-soft",
   outline:
     "border border-ink/25 text-ink hover:border-ink hover:bg-ink hover:text-paper",

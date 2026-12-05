@@ -29,21 +29,17 @@ export function SEOHero() {
             </span>
           </Reveal>
 
-          <Reveal delay={80}>
-            <h1 className="mt-6 font-display text-[2.6rem] font-bold leading-[1.02] tracking-tight text-cream-on-dark sm:text-[3.6rem] lg:text-[3.9rem]">
-              Ranked in Google.{" "}
-              <span className="font-accent">Recommended by AI.</span>
-            </h1>
-          </Reveal>
+          <h1 className="mt-6 font-display text-[2.6rem] font-bold leading-[1.02] tracking-tight text-cream-on-dark sm:text-[3.6rem] lg:text-[3.9rem]">
+            Ranked in Google.{" "}
+            <span className="font-accent">Recommended by AI.</span>
+          </h1>
 
-          <Reveal delay={160}>
-            <p className="mt-6 max-w-xl text-[1.1rem] leading-relaxed text-cream-on-dark-soft">
-              Full SEO — technical, on-page, local, content, and citations —
-              fulfilled through our white-label SEO partner, layered with the
-              GEO work we already do. One team, one monthly cycle, both
-              sides of search covered.
-            </p>
-          </Reveal>
+          <p className="mt-6 max-w-xl text-[1.1rem] leading-relaxed text-cream-on-dark-soft">
+            Full SEO — technical, on-page, local, content, and citations —
+            fulfilled through our white-label SEO partner, layered with the
+            GEO work we already do. One team, one monthly cycle, both
+            sides of search covered.
+          </p>
 
           <Reveal delay={240}>
             <div className="mt-9 flex flex-col items-start gap-3 sm:flex-row sm:items-center">
@@ -51,7 +47,7 @@ export function SEOHero() {
                 See How You Rank in Search & AI
               </CtaLink>
             </div>
-            <p className="mt-4 text-[0.88rem] text-cream-on-dark-soft/70">
+            <p className="mt-4 text-[0.88rem] text-cream-on-dark-soft">
               We scope around what you already have &mdash; no need to buy
               SEO and GEO together.
             </p>

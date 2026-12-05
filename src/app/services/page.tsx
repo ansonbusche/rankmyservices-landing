@@ -5,30 +5,36 @@ import { ServiceTabs } from "@/components/services/ServiceTabs";
 import { BookingCTA } from "@/components/BookingCTA";
 import { Footer } from "@/components/Footer";
 import { StickyMobileCta } from "@/components/StickyMobileCta";
-import { BRAND_NAME, SITE_URL } from "@/lib/config";
+import { SERVICES } from "@/lib/servicesData";
+import { pageMetadata } from "@/lib/seo";
+import {
+  JsonLd,
+  breadcrumbSchema,
+  graph,
+  serviceListSchema,
+  webPageSchema,
+} from "@/lib/schema";
 
-const title = "Our Services: SEO & GEO, Every Month";
+const title = "SEO, GEO, Google Ads & Meta Ads Services and Pricing";
 const description =
-  "What we do every month: technical and local SEO, content, and citations, plus the GEO work that keeps you visible in ChatGPT, Claude, Gemini, and Perplexity.";
+  "Compare our monthly SEO, GEO, Google Ads, and Meta Ads plans. SEO from $858/mo, GEO at $985/mo — the work that ranks you in Google and gets you recommended by AI.";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: "/services",
   title,
   description,
-  alternates: { canonical: "/services" },
-  robots: { index: true, follow: true },
-  openGraph: {
-    type: "website",
-    url: `${SITE_URL}/services`,
-    siteName: BRAND_NAME,
-    title,
-    description,
-    locale: "en_US",
-  },
-};
+});
 
 export default function ServicesPage() {
   return (
     <>
+      <JsonLd
+        data={graph(
+          webPageSchema({ path: "/services", name: title, description, type: "CollectionPage" }),
+          serviceListSchema(SERVICES),
+          breadcrumbSchema([{ name: "Services", path: "/services" }])
+        )}
+      />
       <Navbar hub />
       <main className="flex-1 bg-paper pt-[72px]">
         <ServiceTabs />
@@ -51,6 +57,7 @@ export default function ServicesPage() {
 
         <section className="border-b border-night-soft bg-night-soft py-14">
           <div className="container-page">
+            <h2 className="sr-only">Services and plans</h2>
             <ServiceGrid />
           </div>
         </section>

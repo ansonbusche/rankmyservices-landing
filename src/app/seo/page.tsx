@@ -6,37 +6,30 @@ import { SEOServices } from "@/components/SEOServices";
 import { IndustryExamples } from "@/components/IndustryExamples";
 import { AuditSection } from "@/components/AuditSection";
 import { FAQ } from "@/components/FAQ";
-import { faqSchema } from "@/lib/faq-data";
 import { BookingCTA } from "@/components/BookingCTA";
 import { Footer } from "@/components/Footer";
 import { StickyMobileCta } from "@/components/StickyMobileCta";
-import { BRAND_NAME, SITE_URL } from "@/lib/config";
+import { pageMetadata } from "@/lib/seo";
+import { JsonLd, breadcrumbSchema, graph, webPageSchema } from "@/lib/schema";
 
-const title = "SEO Services | Rank Higher on Google";
+const title = "SEO Services That Rank You on Google and in AI Answers";
 const description =
-  "Full-service SEO — technical, on-page, local, content, and citations — fulfilled through our white-label SEO partner and layered with GEO so you show up in Google search and AI answers.";
+  "Full-service SEO — technical, on-page, local SEO, Google Business Profile, content, and citations — layered with GEO so you show up in Google results and AI answers.";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: "/seo",
   title,
   description,
-  alternates: { canonical: "/seo" },
-  robots: { index: true, follow: true },
-  openGraph: {
-    type: "website",
-    url: `${SITE_URL}/seo`,
-    siteName: BRAND_NAME,
-    title,
-    description,
-    locale: "en_US",
-  },
-};
+});
 
 export default function SEOPage() {
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      <JsonLd
+        data={graph(
+          webPageSchema({ path: "/seo", name: title, description }),
+          breadcrumbSchema([{ name: "SEO Services", path: "/seo" }])
+        )}
       />
       <Navbar />
       <main className="flex-1">

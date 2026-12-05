@@ -121,7 +121,7 @@ export function ContactForm() {
           <button
             type="submit"
             disabled={status === "sending"}
-            className="w-full rounded-full bg-signal px-6 py-3.5 text-[0.95rem] font-semibold text-white shadow-[0_8px_24px_-8px_rgba(255,77,46,0.65)] transition-colors hover:bg-signal-dim disabled:opacity-60"
+            className="w-full rounded-full bg-signal-dim px-6 py-3.5 text-[0.95rem] font-semibold text-white shadow-[0_8px_24px_-8px_rgba(255,77,46,0.65)] transition-colors hover:bg-signal-dim disabled:opacity-60"
           >
             {status === "sending" ? "Sending…" : "Send message"}
           </button>

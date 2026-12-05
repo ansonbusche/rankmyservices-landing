@@ -25,9 +25,27 @@ export function VideoPanel() {
       video.pause();
       return;
     }
-    void video.play().catch(() => {
-      // Autoplay refused — the play button below takes over.
-    });
+    // Start the 14 MB explainer only after the page itself has finished
+    // loading, so it never competes with the headline, fonts and scripts.
+    // Until then the poster frame is shown.
+    let cancelled = false;
+    const start = () => {
+      if (cancelled) return;
+      video.preload = "auto";
+      void video.play().catch(() => {
+        // Autoplay refused — the play button below takes over.
+      });
+    };
+    const idle = () =>
+      "requestIdleCallback" in window
+        ? window.requestIdleCallback(start, { timeout: 2500 })
+        : setTimeout(start, 1200);
+    if (document.readyState === "complete") idle();
+    else window.addEventListener("load", idle, { once: true });
+    return () => {
+      cancelled = true;
+      window.removeEventListener("load", idle);
+    };
   }, []);
 
   // Tapping the fallback button is a user gesture, so sound is allowed.
@@ -52,12 +70,11 @@ export function VideoPanel() {
         className="size-full"
         src="/video/rms-hero.mp4"
         poster="/video/rms-hero-poster.jpg"
-        autoPlay
         muted
         loop
         playsInline
         controls
-        preload="auto"
+        preload="none"
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
         onVolumeChange={(e) => setMuted(e.currentTarget.muted)}
@@ -89,7 +106,7 @@ export function VideoPanel() {
           type="button"
           onClick={unmute}
           aria-label="Unmute the explainer"
-          className="absolute left-4 top-4 flex items-center gap-2 rounded-full bg-signal px-4 py-2.5 font-display text-[0.82rem] font-bold tracking-tight text-white shadow-[0_10px_30px_-10px_rgba(255,75,46,0.7)] transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+          className="absolute left-4 top-4 flex items-center gap-2 rounded-full bg-signal-dim px-4 py-2.5 font-display text-[0.82rem] font-bold tracking-tight text-white shadow-[0_10px_30px_-10px_rgba(255,75,46,0.7)] transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
         >
           <Volume2 className="size-4" />
           Tap for sound

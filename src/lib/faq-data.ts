@@ -28,6 +28,22 @@ export const FAQS = [
     a: "Early movement typically shows in 3–6 months, with most campaigns reaching full maturity in 6–12 months as content and authority compound. We won't promise a faster timeline just to close the call.",
   },
   {
+    q: "How much do SEO and GEO services cost?",
+    a: "Our plans are published on each service page. Full-service GEO is $985/month. SEO plans run from $858/month for a single local market up to $2,856/month for national coverage. Google Ads management starts at $792/month and Meta Ads management at $630/month, each with a one-time setup fee.",
+  },
+  {
+    q: "Which AI platforms do you track?",
+    a: "Every month we track how your business shows up in ChatGPT, Claude, Gemini, and Perplexity, alongside Google AI Overviews and your regular Google rankings.",
+  },
+  {
+    q: "What's in the free AI visibility snapshot?",
+    a: "We test the high-intent questions customers ask before hiring a business like yours, then show you where you appear in ChatGPT, Claude, Gemini, and Perplexity, which competitors AI recommends instead, your share of voice, your authority gaps, and your biggest opportunities. We walk through it with you on a short strategy call.",
+  },
+  {
+    q: "Who is SEO + GEO a good fit for?",
+    a: "Established businesses with real credibility, where one new customer is worth meaningful revenue and buyers research before hiring. It's not a fit if you want guaranteed #1 placement, overnight results, or fake reviews.",
+  },
+  {
     q: "What do you need from us to get started?",
     a: "Website access and sign-off on new content before it publishes. We work with the photos and video you already have.",
   },

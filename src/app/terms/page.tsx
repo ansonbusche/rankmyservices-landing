@@ -1,25 +1,28 @@
 import type { Metadata } from "next";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+import { pageMetadata } from "@/lib/seo";
 import { BRAND_NAME, CONTACT_EMAIL } from "@/lib/config";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: "/terms",
   title: "Terms of Service",
-  robots: { index: true, follow: true },
-};
+  description:
+    "The terms that govern use of the RankMyServices website and our SEO, GEO, and paid advertising services.",
+});
 
 export default function TermsOfService() {
   const updated = "August 16, 2026";
 
   return (
     <>
-      <Navbar />
+      <Navbar light />
       <main className="flex-1 bg-paper pb-24 pt-40 sm:pt-48">
         <div className="container-page max-w-3xl">
           <h1 className="font-display text-[2.2rem] font-bold tracking-tight text-ink sm:text-[2.8rem]">
             Terms of Service
           </h1>
-          <p className="mt-3 text-[0.9rem] text-ink-faint">
+          <p className="mt-3 text-[0.9rem] text-ink-soft">
             Last updated: {updated}
           </p>
 
@@ -121,7 +124,7 @@ export default function TermsOfService() {
                 Questions about these terms? Reach us at{" "}
                 <a
                   href={`mailto:${CONTACT_EMAIL}`}
-                  className="text-signal underline underline-offset-2"
+                  className="text-signal-dim underline underline-offset-2"
                 >
                   {CONTACT_EMAIL}
                 </a>

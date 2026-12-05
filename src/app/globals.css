@@ -23,7 +23,7 @@
 
   /* The one committed accent: a signal flare, not a gradient */
   --color-signal: #ff4b2e;
-  --color-signal-dim: #d63c22;
+  --color-signal-dim: #c4381f;
   --color-signal-soft: rgba(255, 75, 46, 0.14);
   --color-signal-soft-dark: rgba(255, 75, 46, 0.22);
 

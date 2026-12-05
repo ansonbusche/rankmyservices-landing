@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
 
 const TAB_BASE =
   "shrink-0 rounded-full border px-4 py-2 font-display text-[0.92rem] font-bold tracking-tight transition-colors";
-const TAB_ACTIVE = "border-signal bg-signal text-white";
+const TAB_ACTIVE = "border-signal-dim bg-signal-dim text-white";
 const TAB_IDLE =
   "border-transparent text-cream-on-dark-soft hover:border-border-on-dark hover:text-cream-on-dark";
 

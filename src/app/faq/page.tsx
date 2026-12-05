@@ -5,35 +5,25 @@ import { faqSchema } from "@/lib/faq-data";
 import { BookingCTA } from "@/components/BookingCTA";
 import { Footer } from "@/components/Footer";
 import { StickyMobileCta } from "@/components/StickyMobileCta";
-import { BRAND_NAME, SITE_URL } from "@/lib/config";
+import { pageMetadata } from "@/lib/seo";
+import { JsonLd, breadcrumbSchema, graph } from "@/lib/schema";
 
 const title = "FAQ: SEO & GEO Questions Answered";
 const description =
-  "Answers to the most common questions about SEO, GEO, and AI search visibility — what it costs, how it works, and what to expect.";
+  "Straight answers about SEO, GEO, and AI search visibility: what GEO is, how it differs from SEO, what it costs, how long it takes, and what we need from you.";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: "/faq",
   title,
   description,
-  alternates: { canonical: "/faq" },
-  robots: { index: true, follow: true },
-  openGraph: {
-    type: "website",
-    url: `${SITE_URL}/faq`,
-    siteName: BRAND_NAME,
-    title,
-    description,
-    locale: "en_US",
-  },
-};
+});
 
 export default function FAQPage() {
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-      />
-      <Navbar />
+      <JsonLd data={faqSchema} />
+      <JsonLd data={graph(breadcrumbSchema([{ name: "FAQ", path: "/faq" }]))} />
+      <Navbar light />
       <main className="flex-1 bg-paper pb-24 pt-40 sm:pt-48">
         <div className="container-page max-w-3xl">
           <h1 className="font-display text-[2.2rem] font-bold tracking-tight text-ink sm:text-[2.8rem]">

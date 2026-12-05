@@ -81,6 +81,7 @@ export function ChatWidget() {
 
       <div
         aria-hidden={!open}
+        inert={!open}
         className={cn(
           "fixed bottom-36 right-5 z-[90] flex w-[min(22rem,calc(100vw-2.5rem))] flex-col overflow-hidden rounded-3xl border border-night-soft bg-night shadow-[0_40px_90px_-30px_rgba(0,0,0,0.6)] transition-all duration-200",
           open

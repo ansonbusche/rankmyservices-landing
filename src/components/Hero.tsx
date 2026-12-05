@@ -3,6 +3,7 @@ import { LinkButton } from "@/components/ui/Button";
 import { VideoPanel } from "@/components/VideoPanel";
 import { Reveal } from "@/components/ui/Reveal";
 import { Phone } from "lucide-react";
+import { PHONE_DISPLAY, PHONE_E164 } from "@/lib/config";
 
 export function Hero() {
   return (
@@ -26,21 +27,17 @@ export function Hero() {
             </span>
           </Reveal>
 
-          <Reveal delay={80}>
-            <h1 className="mt-6 font-display text-[2.6rem] font-bold leading-[1.02] tracking-tight text-cream-on-dark sm:text-[3.6rem] lg:text-[4rem]">
+          <h1 className="mt-6 font-display text-[2.6rem] font-bold leading-[1.02] tracking-tight text-cream-on-dark sm:text-[3.6rem] lg:text-[4rem]">
               When customers Google you &mdash; or ask ChatGPT{" "}
               <span className="font-bold text-signal">who to hire</span> &mdash; does
               your business show up?
-            </h1>
-          </Reveal>
+          </h1>
 
-          <Reveal delay={160}>
-            <p className="mt-6 max-w-xl text-[1.1rem] leading-relaxed text-cream-on-dark-soft">
+          <p className="mt-6 max-w-xl text-[1.1rem] leading-relaxed text-cream-on-dark-soft">
               We run both sides of the search battlefield: SEO to keep you
               ranking in Google, and GEO to get you recommended by ChatGPT,
               Claude, Gemini, and Perplexity.
-            </p>
-          </Reveal>
+          </p>
 
           <Reveal delay={240}>
             <div className="mt-9 flex flex-col items-start gap-3 sm:flex-row sm:items-center">
@@ -57,11 +54,11 @@ export function Hero() {
               </LinkButton>
             </div>
             <a
-              href="tel:+13855033839"
-              className="mt-4 inline-flex items-center gap-2 text-[0.88rem] text-cream-on-dark-soft/70 transition-colors hover:text-cream-on-dark"
+              href={`tel:${PHONE_E164}`}
+              className="mt-4 inline-flex items-center gap-2 text-[0.88rem] text-cream-on-dark-soft transition-colors hover:text-cream-on-dark"
             >
               <Phone className="size-3.5" />
-              Call us: 385-503-3839
+              Call us: {PHONE_DISPLAY}
             </a>
           </Reveal>
         </div>

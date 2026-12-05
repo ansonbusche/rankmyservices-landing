@@ -7,7 +7,32 @@ import { StickyMobileCta } from "@/components/StickyMobileCta";
 import { ServiceDetail } from "@/components/services/ServiceDetail";
 import { ServiceTabs } from "@/components/services/ServiceTabs";
 import { SERVICES, getServiceBySlug } from "@/lib/servicesData";
-import { BRAND_NAME, SITE_URL } from "@/lib/config";
+import type { ServiceCategory } from "@/lib/servicesData";
+import { pageMetadata } from "@/lib/seo";
+import {
+  JsonLd,
+  breadcrumbSchema,
+  graph,
+  serviceSchema,
+  webPageSchema,
+} from "@/lib/schema";
+
+function lowestPrice(service: ServiceCategory) {
+  const prices = service.tiers.map((t) => Number(t.price.replace(/[^0-9.]/g, "")));
+  return Math.min(...prices).toLocaleString("en-US");
+}
+
+/** e.g. "GEO Services: AI Search Visibility Plans from $985/mo" */
+function serviceTitle(service: ServiceCategory) {
+  const what: Record<string, string> = {
+    geo: "GEO Services: AI Search Visibility Plans",
+    seo: "SEO Services: Local to National Plans",
+    "google-ads": "Google Ads Management Plans",
+    "meta-ads": "Facebook & Instagram Ads Plans",
+  };
+  const base = what[service.slug] ?? `${service.name} ${service.accent}`;
+  return `${base} from $${lowestPrice(service)}/mo`;
+}
 
 export function generateStaticParams() {
   return SERVICES.map((service) => ({ slug: service.slug }));
@@ -22,27 +47,11 @@ export async function generateMetadata({
   const service = getServiceBySlug(slug);
   if (!service) return {};
 
-  // The root layout sets title.template = "%s | BRAND", so this must NOT
-  // append the brand itself or the tag renders "... | Brand | Brand".
-  // openGraph.title is not templated, so it carries the full string.
-  const title = `${service.name} ${service.accent}`;
-  const titleWithBrand = `${title} | ${BRAND_NAME}`;
-  const description = service.description;
-
-  return {
-    title,
-    description,
-    alternates: { canonical: `/services/${service.slug}` },
-    robots: { index: true, follow: true },
-    openGraph: {
-      type: "website",
-      url: `${SITE_URL}/services/${service.slug}`,
-      siteName: BRAND_NAME,
-      title: titleWithBrand,
-      description,
-      locale: "en_US",
-    },
-  };
+  return pageMetadata({
+    path: `/services/${service.slug}`,
+    title: serviceTitle(service),
+    description: service.description,
+  });
 }
 
 export default async function ServiceDetailPage({
@@ -56,6 +65,20 @@ export default async function ServiceDetailPage({
 
   return (
     <>
+      <JsonLd
+        data={graph(
+          webPageSchema({
+            path: `/services/${service.slug}`,
+            name: serviceTitle(service),
+            description: service.description,
+          }),
+          serviceSchema(service),
+          breadcrumbSchema([
+            { name: "Services", path: "/services" },
+            { name: `${service.name} ${service.accent}`, path: `/services/${service.slug}` },
+          ])
+        )}
+      />
       <Navbar hub activeSlug={service.slug} />
       <main className="flex-1 pt-[72px]">
         <ServiceTabs activeSlug={service.slug} />

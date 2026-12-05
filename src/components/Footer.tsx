@@ -27,12 +27,12 @@ export function Footer() {
         </div>
 
         <div className="mt-8 border-t border-border-on-dark pt-6">
-          <p className="max-w-3xl text-[0.78rem] leading-relaxed text-cream-on-dark-soft/70">
+          <p className="max-w-3xl text-[0.78rem] leading-relaxed text-cream-on-dark-soft">
             AI-generated recommendations vary by model, prompt, user context,
             location, and available information. We do not guarantee
             placement or rankings on third-party AI platforms.
           </p>
-          <p className="mt-3 text-[0.78rem] text-cream-on-dark-soft/70">
+          <p className="mt-3 text-[0.78rem] text-cream-on-dark-soft">
             &copy; {year} {BRAND_NAME}. All rights reserved.
           </p>
         </div>

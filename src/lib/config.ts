@@ -23,3 +23,10 @@ export const NAV_LINKS = [
   { label: "Services", href: "/services" },
   { label: "FAQ", href: "#faq" },
 ] as const;
+
+export const PHONE_DISPLAY = "385-503-3839";
+export const PHONE_E164 = "+13855033839";
+
+// Date of the last substantive content release. Used for sitemap lastmod so
+// crawlers see a real change date instead of "now" on every build.
+export const CONTENT_UPDATED = "2026-12-04";
