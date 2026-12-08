@@ -44,7 +44,7 @@ export function SearchShift() {
           }
         />
 
-        <div className="mt-16 grid gap-10 rounded-[2rem] border border-border bg-paper p-6 sm:grid-cols-2 sm:gap-6 sm:p-10 lg:gap-10">
+        <div className="mt-16 grid gap-10 rounded-[2rem] glass p-6 sm:grid-cols-2 sm:gap-6 sm:p-10 lg:gap-10">
           <Reveal>
             <p className="mb-5 text-center text-[0.8rem] font-semibold uppercase tracking-[0.14em] text-ink-faint sm:text-left">
               Before

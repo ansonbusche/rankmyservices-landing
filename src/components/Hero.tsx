@@ -9,11 +9,14 @@ export function Hero() {
   return (
     <section
       id="top"
-      className="relative overflow-hidden bg-night pb-24 pt-40 sm:pb-32 sm:pt-48"
+      className="relative isolate overflow-hidden bg-night pb-24 pt-40 sm:pb-32 sm:pt-48"
     >
       {/* Signature motion: one beacon sweep, the page's only rotating element */}
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
-        <div className="beacon-sweep" />
+        <div className="aurora aurora-a" />
+        <div className="aurora aurora-b" />
+        <div className="hero-grid" />
+        <div className="beacon-sweep opacity-35" />
         <div className="absolute inset-0 bg-[radial-gradient(60%_45%_at_18%_0%,rgba(255,77,46,0.16),transparent_70%)]" />
         <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_60%,var(--color-night)_100%)]" />
       </div>
@@ -21,7 +24,7 @@ export function Hero() {
       <div className="container-page grid items-center gap-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10">
         <div>
           <Reveal>
-            <span className="inline-flex items-center gap-2 rounded-full border border-border-on-dark bg-white/[0.04] px-3.5 py-1.5 text-[0.78rem] font-semibold tracking-tight text-cream-on-dark-soft">
+            <span className="inline-flex items-center gap-2 glass-dark rounded-full px-3.5 py-1.5 text-[0.78rem] font-semibold tracking-tight text-cream-on-dark-soft">
               <span className="size-1.5 animate-pulse-slow rounded-full bg-signal" />
               SEO + GEO — search engines and AI search, covered
             </span>
@@ -29,7 +32,7 @@ export function Hero() {
 
           <h1 className="mt-6 font-display text-[2.6rem] font-bold leading-[1.02] tracking-tight text-cream-on-dark sm:text-[3.6rem] lg:text-[4rem]">
               When customers Google you &mdash; or ask ChatGPT{" "}
-              <span className="font-bold text-signal">who to hire</span> &mdash; does
+              <span className="text-ember font-bold">who to hire</span> &mdash; does
               your business show up?
           </h1>
 

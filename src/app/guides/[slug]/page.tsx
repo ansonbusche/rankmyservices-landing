@@ -121,7 +121,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
                 </section>
               )}
 
-              <section className="rounded-2xl border border-border bg-white p-6">
+              <section className="rounded-2xl glass p-6">
                 <h2 className="font-display text-[1.2rem] font-bold text-ink">Keep reading</h2>
                 <ul className="mt-3 space-y-2">
                   {g.related.map((r) => (

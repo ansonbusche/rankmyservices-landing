@@ -38,7 +38,7 @@ export function ROICalculator() {
         </div>
 
         <Reveal delay={120}>
-          <div className="rounded-2xl border border-border-strong bg-white p-7 sm:p-8">
+          <div className="rounded-2xl glass p-7 sm:p-8">
             <label htmlFor="customer-value" className="text-[0.85rem] font-medium text-ink-soft">
               What&rsquo;s one new customer worth to you?
             </label>

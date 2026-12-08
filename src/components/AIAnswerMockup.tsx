@@ -84,7 +84,7 @@ export function AIAnswerMockup() {
                 <li
                   key={name}
                   className={cn(
-                    "flex items-center justify-between gap-3 rounded-xl border border-border bg-white px-3.5 py-2.5 transition-opacity duration-500",
+                    "flex items-center justify-between gap-3 rounded-xl glass px-3.5 py-2.5 transition-opacity duration-500",
                     stage >= 3 + i ? "opacity-100" : "opacity-0"
                   )}
                 >

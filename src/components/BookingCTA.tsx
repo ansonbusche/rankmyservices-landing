@@ -78,7 +78,7 @@ export function BookingCTA() {
         </div>
 
         <Reveal delay={160}>
-          <div className="mx-auto mt-14 max-w-3xl rounded-3xl border border-border-on-dark bg-white/[0.04] p-6 backdrop-blur-sm sm:p-8">
+          <div className="mx-auto mt-14 max-w-3xl rounded-3xl glass-dark p-6 backdrop-blur-sm sm:p-8">
             {!submitted ? (
               <form onSubmit={handleSubmit} className="flex flex-col gap-3 sm:flex-row">
                 <label htmlFor="website-check" className="sr-only">

@@ -120,7 +120,7 @@ export function RoofingPreCallView() {
         <section className="pb-6 pt-14 text-center">
           <div className="container-page mx-auto max-w-2xl">
             <Reveal>
-              <span className="inline-flex items-center gap-2 rounded-full border border-border-on-dark bg-white/[0.04] px-3.5 py-1.5 text-[0.78rem] font-semibold tracking-tight text-cream-on-dark-soft">
+              <span className="inline-flex items-center gap-2 rounded-full glass-dark px-3.5 py-1.5 text-[0.78rem] font-semibold tracking-tight text-cream-on-dark-soft">
                 <span className="size-1.5 animate-pulse-slow rounded-full bg-signal" />
                 SEO + GEO for roofing companies
               </span>

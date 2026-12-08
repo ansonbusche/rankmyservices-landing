@@ -67,7 +67,7 @@ export function PricingTabs({
       <div
         role="tablist"
         aria-label={label}
-        className="mx-auto grid max-w-3xl grid-cols-3 gap-1.5 rounded-full border border-border bg-white p-1.5"
+        className="mx-auto grid max-w-3xl grid-cols-3 gap-1.5 rounded-full glass p-1.5"
       >
         {tabs.map((t, i) => {
           const selected = t.id === active;

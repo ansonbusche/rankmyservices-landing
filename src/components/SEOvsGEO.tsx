@@ -31,7 +31,7 @@ export function SEOvsGEO() {
 
         <div className="mx-auto mt-14 grid max-w-4xl gap-6 lg:grid-cols-2">
           <Reveal>
-            <div className="h-full rounded-2xl border-2 border-ink bg-paper p-8">
+            <div className="h-full rounded-2xl glass glass-hover p-8">
               <p className="text-[0.78rem] font-semibold uppercase tracking-[0.14em] text-ink">
                 SEO
               </p>
@@ -50,7 +50,7 @@ export function SEOvsGEO() {
           </Reveal>
 
           <Reveal delay={120}>
-            <div className="h-full rounded-2xl border-2 border-signal bg-white p-8 shadow-[0_25px_55px_-30px_rgba(255,77,46,0.55)]">
+            <div className="h-full rounded-2xl glass glass-hover border-signal/60 p-8 shadow-[0_30px_60px_-30px_rgba(255,77,46,0.55)]">
               <p className="text-[0.78rem] font-semibold uppercase tracking-[0.14em] text-signal">
                 GEO / AI Search Visibility
               </p>

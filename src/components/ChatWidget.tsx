@@ -61,7 +61,7 @@ export function ChatWidget() {
         onClick={() => setOpen((v) => !v)}
         aria-label={open ? "Close chat assistant" : "Open chat assistant"}
         className={cn(
-          "fixed bottom-20 right-5 z-[90] flex size-14 items-center justify-center rounded-full bg-signal text-white shadow-[0_10px_30px_-8px_rgba(255,77,46,0.7)] transition-transform hover:scale-105"
+          "fixed bottom-20 right-5 z-[90] flex size-14 items-center justify-center rounded-full bg-[linear-gradient(160deg,#ff6a3d,#d0401f)] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_0_0_6px_rgba(255,75,46,0.14),0_14px_34px_-8px_rgba(255,77,46,0.8)] transition-transform hover:scale-105"
         )}
       >
         {open ? (
@@ -83,7 +83,7 @@ export function ChatWidget() {
         aria-hidden={!open}
         inert={!open}
         className={cn(
-          "fixed bottom-36 right-5 z-[90] flex w-[min(22rem,calc(100vw-2.5rem))] flex-col overflow-hidden rounded-3xl border border-night-soft bg-night shadow-[0_40px_90px_-30px_rgba(0,0,0,0.6)] transition-all duration-200",
+          "fixed bottom-36 right-5 z-[90] flex w-[min(22rem,calc(100vw-2.5rem))] flex-col overflow-hidden glass-dark rounded-3xl bg-night/90 shadow-[0_40px_90px_-30px_rgba(0,0,0,0.6)] transition-all duration-200",
           open
             ? "pointer-events-auto translate-y-0 opacity-100"
             : "pointer-events-none translate-y-3 opacity-0"

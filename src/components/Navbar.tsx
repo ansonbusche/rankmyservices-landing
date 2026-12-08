@@ -39,20 +39,28 @@ export function Navbar({
 
   const solid = scrolled || open;
   // Hub pages keep a permanently dark bar, so content-aware theming is off.
-  const onDark = hub || (!solid && !light);
+  const onDark = hub || solid || !light;
 
   return (
     <header
       className={cn(
         "fixed inset-x-0 top-0 z-50 transition-all duration-300",
         hub
-          ? "bg-night/95 backdrop-blur-md border-b border-border-on-dark"
+          ? "border-b border-white/10 bg-night/70 shadow-[inset_0_-1px_0_rgba(255,255,255,0.04)] backdrop-blur-xl backdrop-saturate-150"
           : solid
-            ? "bg-paper/95 backdrop-blur-md border-b border-border"
-            : "bg-transparent border-b border-transparent"
+            ? "px-3 pt-3 sm:px-4"
+            : "border-b border-transparent bg-transparent"
       )}
     >
-      <nav className="container-page flex h-[72px] items-center justify-between">
+      {/* Scrolled: the bar lifts off the page into a floating glass pill. */}
+      <nav
+        className={cn(
+          "flex items-center justify-between transition-all duration-300",
+          !hub && solid
+            ? "glass-dark mx-auto h-[60px] max-w-[1180px] rounded-full bg-night/75 px-4 sm:px-6"
+            : "container-page h-[72px]"
+        )}
+      >
         <Link
           href="/"
           className={cn(
@@ -133,7 +141,7 @@ export function Navbar({
       </nav>
 
       {open && (
-        <div className="border-t border-border bg-paper px-6 pb-8 pt-4 md:hidden">
+        <div className={cn("glass px-6 pb-8 pt-4 md:hidden", hub ? "" : "mx-auto mt-2 max-w-[1180px] rounded-3xl")}>
           <div className="flex flex-col gap-1">
             {hub && (
               <Link

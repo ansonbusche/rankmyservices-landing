@@ -55,7 +55,7 @@ export default function GuidesIndex() {
               <Link
                 key={g.slug}
                 href={`/guides/${g.slug}`}
-                className="group flex flex-col rounded-2xl border border-border bg-white p-6 transition-colors hover:border-signal-dim focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
+                className="group flex flex-col rounded-2xl glass p-6 transition-colors hover:border-signal-dim focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
               >
                 <h2 className="font-display text-[1.25rem] font-bold text-ink">{g.label}</h2>
                 <p className="mt-2 flex-1 text-[0.92rem] leading-relaxed text-ink-soft">{g.description}</p>

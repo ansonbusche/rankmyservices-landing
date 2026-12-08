@@ -64,7 +64,7 @@ export function VideoPanel() {
   }
 
   return (
-    <div className="relative aspect-video overflow-hidden rounded-2xl border border-border-on-dark bg-night-soft shadow-[0_30px_60px_-30px_rgba(0,0,0,0.6)]">
+    <div className="glow-frame relative aspect-video overflow-hidden rounded-2xl bg-night-soft shadow-[0_40px_80px_-30px_rgba(0,0,0,0.8),0_0_90px_-30px_rgba(255,75,46,0.55)]">
       <video
         ref={videoRef}
         className="size-full"

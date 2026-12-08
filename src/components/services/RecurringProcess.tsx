@@ -15,7 +15,7 @@ export function RecurringProcess() {
   return (
     <ol className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {STEPS.map((s, i) => (
-        <li key={s.t} className="rounded-2xl border border-border bg-white p-6">
+        <li key={s.t} className="rounded-2xl glass p-6">
           <span className="font-display text-[0.85rem] font-bold text-signal-dim">
             {String(i + 1).padStart(2, "0")}
           </span>

@@ -41,7 +41,7 @@ function Value({ v }: { v: Cell }) {
 export function PlanComparison() {
   return (
     <div
-      className="overflow-x-auto rounded-2xl border border-border bg-white"
+      className="overflow-x-auto rounded-2xl glass"
       tabIndex={0}
       role="region"
       aria-label="What each plan includes"

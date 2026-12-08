@@ -88,7 +88,7 @@ export default function AmericanForkPage() {
               </p>
               <ul className="mt-8 flex flex-col gap-4">
                 {PLANS.map((p) => (
-                  <li key={p.name} className="rounded-2xl border border-border bg-white p-5">
+                  <li key={p.name} className="rounded-2xl glass p-5">
                     <div className="flex flex-wrap items-baseline justify-between gap-2">
                       <h3 className="font-display text-[1.15rem] font-bold text-ink">{p.name}</h3>
                       <Link href={p.href} className="text-[0.9rem] font-semibold text-signal-dim underline-offset-2 hover:underline">
@@ -102,7 +102,7 @@ export default function AmericanForkPage() {
               <p className="mt-5 text-[0.84rem] leading-relaxed text-ink-soft">{NO_GUARANTEE}</p>
             </div>
             <div className="flex flex-col gap-6">
-              <div className="rounded-2xl border border-border bg-white p-6 sm:p-8">
+              <div className="rounded-2xl glass p-6 sm:p-8">
                 <h2 className="font-display text-[1.25rem] font-bold text-ink">Utah County areas we serve</h2>
                 <ul className="mt-4 flex flex-wrap gap-2">
                   {UTAH_COUNTY_AREAS.map((a) => (
@@ -119,7 +119,7 @@ export default function AmericanForkPage() {
                   .
                 </p>
               </div>
-              <div className="rounded-2xl border border-border bg-white p-6 sm:p-8">
+              <div className="rounded-2xl glass p-6 sm:p-8">
                 <h2 className="font-display text-[1.25rem] font-bold text-ink">Which RankMyServices?</h2>
                 <p className="mt-3 text-[0.9rem] leading-relaxed text-ink-soft">
                   RankMyServices.io is the American Fork, Utah agency at rankmyservices.io. We are not affiliated
@@ -148,7 +148,7 @@ export default function AmericanForkPage() {
                 <li key={g.slug}>
                   <Link
                     href={`/guides/${g.slug}`}
-                    className="flex items-center justify-between gap-3 rounded-xl border border-border bg-white px-5 py-4 text-[0.95rem] font-semibold text-ink hover:border-signal-dim"
+                    className="flex items-center justify-between gap-3 rounded-xl glass px-5 py-4 text-[0.95rem] font-semibold text-ink hover:border-signal-dim"
                   >
                     {g.h1}
                     <ArrowRight aria-hidden="true" className="size-4 shrink-0 text-signal-dim" />

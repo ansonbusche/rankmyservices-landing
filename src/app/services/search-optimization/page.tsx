@@ -47,7 +47,7 @@ const regional = savings(SCOPE_ROWS[1])!;
 
 function ScopeNote({ children }: { children: React.ReactNode }) {
   return (
-    <p className="mx-auto mt-6 max-w-3xl rounded-xl border border-border bg-white/60 px-5 py-4 text-[0.88rem] leading-relaxed text-ink-soft">
+    <p className="mx-auto mt-6 max-w-3xl rounded-xl glass px-5 py-4 text-[0.88rem] leading-relaxed text-ink-soft">
       {children}
     </p>
   );
@@ -56,7 +56,7 @@ function ScopeNote({ children }: { children: React.ReactNode }) {
 function ComparisonTable() {
   return (
     <div
-      className="mt-10 overflow-x-auto rounded-2xl border border-border bg-white"
+      className="mt-10 overflow-x-auto rounded-2xl glass"
       tabIndex={0}
       role="region"
       aria-label="Monthly price by market scope"
@@ -152,7 +152,7 @@ export default function SearchOptimizationHub() {
               <PlanCard key={t.name} tier={t} />
             ))}
           </div>
-          <div className="mt-8 rounded-2xl border border-border bg-white p-6 sm:p-8">
+          <div className="mt-8 rounded-2xl glass p-6 sm:p-8">
             <h3 className="font-display text-[1.15rem] font-bold text-ink">Every stack includes</h3>
             <ul className="mt-4 grid grid-cols-1 gap-x-8 gap-y-2.5 md:grid-cols-2">
               {STACK_INCLUDES.map((f) => (
@@ -262,7 +262,7 @@ export default function SearchOptimizationHub() {
             </div>
             <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
               {FOUNDATION.map((g) => (
-                <div key={g.title} className="rounded-2xl border border-border bg-white p-6">
+                <div key={g.title} className="rounded-2xl glass p-6">
                   <h3 className="font-display text-[1.15rem] font-bold text-ink">{g.title}</h3>
                   <ul className="mt-4 flex flex-col gap-2">
                     {g.items.map((item) => (

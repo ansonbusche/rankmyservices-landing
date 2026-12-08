@@ -42,7 +42,7 @@ export function ServiceDetail({ service }: { service: ServiceCategory }) {
               {service.highlights.map((h) => (
                 <span
                   key={h}
-                  className="inline-flex items-center gap-2 rounded-full border border-border-on-dark bg-white/[0.04] px-3.5 py-2 text-[0.82rem] text-cream-on-dark"
+                  className="inline-flex items-center gap-2 rounded-full glass-dark px-3.5 py-2 text-[0.82rem] text-cream-on-dark"
                 >
                   <Check className="size-3.5 text-signal" strokeWidth={3} />
                   {h}
@@ -100,7 +100,7 @@ export function ServiceDetail({ service }: { service: ServiceCategory }) {
 
           {service.scopeNote && (
             <p
-              className={`mt-6 rounded-xl border border-border bg-white/60 px-5 py-4 text-[0.88rem] leading-relaxed text-ink-soft ${
+              className={`mt-6 rounded-xl glass px-5 py-4 text-[0.88rem] leading-relaxed text-ink-soft ${
                 single ? "mx-auto max-w-md" : "max-w-3xl"
               }`}
             >
@@ -149,7 +149,7 @@ export function ServiceDetail({ service }: { service: ServiceCategory }) {
               {service.deliverables.sections.map((section) => (
                 <div
                   key={section.title}
-                  className="flex flex-col rounded-2xl border border-border bg-white p-6"
+                  className="flex flex-col rounded-2xl glass p-6"
                 >
                   <h3 className="font-display text-[1.15rem] font-bold text-ink">
                     {section.title}

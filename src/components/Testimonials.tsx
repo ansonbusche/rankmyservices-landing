@@ -15,7 +15,7 @@ export function Testimonials() {
         />
 
         <Reveal delay={100}>
-          <div className="mt-8 flex max-w-2xl items-start gap-3 rounded-xl border border-border-on-dark bg-white/[0.04] p-5">
+          <div className="mt-8 flex max-w-2xl items-start gap-3 rounded-xl glass-dark p-5">
             <ShieldCheck className="mt-0.5 size-5 shrink-0 text-signal" />
             <p className="text-[0.92rem] leading-relaxed text-cream-on-dark-soft">
               The GEO team behind {BRAND_NAME} has already helped businesses

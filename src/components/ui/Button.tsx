@@ -9,12 +9,12 @@ const base =
 
 const variants = {
   primary:
-    "bg-signal-dim text-white shadow-[0_8px_24px_-8px_rgba(255,77,46,0.65)] hover:bg-[#a82e18] hover:shadow-[0_10px_30px_-8px_rgba(255,77,46,0.75)]",
+    "btn-sheen bg-[linear-gradient(180deg,#cf3f20_0%,#b8341c_100%)] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_10px_30px_-10px_rgba(255,77,46,0.75)] hover:-translate-y-px hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.32),0_16px_40px_-10px_rgba(255,77,46,0.85)]",
   dark: "bg-night text-cream-on-dark hover:bg-night-soft",
   outline:
     "border border-ink/25 text-ink hover:border-ink hover:bg-ink hover:text-paper",
   "outline-on-dark":
-    "border border-border-on-dark text-cream-on-dark hover:border-cream-on-dark/60 hover:bg-white/5",
+    "glass-dark text-cream-on-dark hover:border-cream-on-dark/40 hover:bg-white/10",
 } as const;
 
 type Variant = keyof typeof variants;

@@ -34,7 +34,7 @@ export function IndustryExamples() {
         <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
           {EXAMPLES.map((ex, i) => (
             <Reveal key={ex.industry} delay={i * 70}>
-              <div className="flex h-full flex-col justify-between rounded-2xl border border-border-strong bg-white p-5 shadow-[0_20px_45px_-32px_rgba(20,18,15,0.4)]">
+              <div className="flex h-full flex-col justify-between rounded-2xl glass glass-hover p-5">
                 <p className="text-[0.72rem] font-semibold uppercase tracking-[0.12em] text-signal">
                   {ex.industry}
                 </p>

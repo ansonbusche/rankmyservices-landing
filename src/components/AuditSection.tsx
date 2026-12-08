@@ -18,7 +18,7 @@ export function AuditSection() {
   return (
     <section className="border-t border-border bg-paper-alt py-24 sm:py-32">
       <div className="container-page">
-        <div className="relative mx-auto max-w-2xl overflow-hidden rounded-[2rem] border border-night-soft bg-night p-8 text-center shadow-[0_40px_90px_-40px_rgba(0,0,0,0.6)] sm:p-14">
+        <div className="glow-frame relative mx-auto max-w-2xl overflow-hidden rounded-[2rem] bg-night p-8 text-center shadow-[0_50px_100px_-40px_rgba(255,75,46,0.45)] sm:p-14">
           <div
             aria-hidden
             className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_50%_at_50%_0%,rgba(255,77,46,0.18),transparent_70%)]"
@@ -37,7 +37,7 @@ export function AuditSection() {
           </Reveal>
 
           <Reveal delay={140}>
-            <div className="relative mt-9 rounded-2xl border border-border-on-dark bg-white/[0.04] p-6 text-left sm:p-7">
+            <div className="relative mt-9 rounded-2xl glass-dark p-6 text-left sm:p-7">
               <p className="text-[0.8rem] font-semibold uppercase tracking-[0.12em] text-cream-on-dark-soft">
                 Your AI Visibility Snapshot
               </p>

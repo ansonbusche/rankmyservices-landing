@@ -33,7 +33,7 @@ export function FitSection() {
 
         <div className="mx-auto mt-14 grid max-w-4xl gap-6 lg:grid-cols-2">
           <Reveal>
-            <div className="h-full rounded-2xl border border-good/40 bg-good/[0.05] p-7 sm:p-8">
+            <div className="h-full rounded-2xl glass border-good/40 p-7 sm:p-8">
               <p className="text-[0.95rem] font-semibold text-ink">
                 This is for you if:
               </p>
@@ -49,7 +49,7 @@ export function FitSection() {
           </Reveal>
 
           <Reveal delay={120}>
-            <div className="h-full rounded-2xl border border-bad/35 bg-bad/[0.04] p-7 sm:p-8">
+            <div className="h-full rounded-2xl glass border-bad/35 p-7 sm:p-8">
               <p className="text-[0.95rem] font-semibold text-ink">
                 This is not for you if:
               </p>

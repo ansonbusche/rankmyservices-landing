@@ -23,7 +23,7 @@ export function SEOHero() {
       <div className="container-page grid items-center gap-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10">
         <div>
           <Reveal>
-            <span className="inline-flex items-center gap-2 rounded-full border border-border-on-dark bg-white/[0.04] px-3.5 py-1.5 text-[0.78rem] font-semibold tracking-tight text-cream-on-dark-soft">
+            <span className="inline-flex items-center gap-2 rounded-full glass-dark px-3.5 py-1.5 text-[0.78rem] font-semibold tracking-tight text-cream-on-dark-soft">
               <span className="size-1.5 animate-pulse-slow rounded-full bg-signal" />
               SEO Services
             </span>
@@ -55,7 +55,7 @@ export function SEOHero() {
         </div>
 
         <Reveal delay={200} className="lg:pl-4">
-          <div className="rounded-2xl border border-border-on-dark bg-white/[0.04] p-7 sm:p-8">
+          <div className="rounded-2xl glass-dark p-7 sm:p-8">
             <p className="text-[0.78rem] font-semibold uppercase tracking-[0.14em] text-cream-on-dark-soft">
               Wherever you&rsquo;re starting from
             </p>

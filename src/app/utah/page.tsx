@@ -139,7 +139,7 @@ export default function UtahPage() {
             </div>
             <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
               {OFFERS.map((o) => (
-                <div key={o.name} className="flex flex-col rounded-2xl border border-border bg-white p-6">
+                <div key={o.name} className="flex flex-col rounded-2xl glass p-6">
                   <h3 className="font-display text-[1.3rem] font-bold text-ink">{o.name}</h3>
                   <p className="mt-1 text-[0.9rem] text-ink-soft">{o.line}</p>
                   <ul className="mt-4 flex flex-1 flex-col gap-2">
@@ -183,7 +183,7 @@ export default function UtahPage() {
                 ))}
               </ol>
             </div>
-            <div className="rounded-2xl border border-border bg-white p-6 sm:p-8">
+            <div className="rounded-2xl glass p-6 sm:p-8">
               <h2 className="font-display text-[1.25rem] font-bold text-ink">What we won&rsquo;t do</h2>
               <ul className="mt-4 flex flex-col gap-2.5">
                 {WONT.map((w) => (
@@ -225,7 +225,7 @@ export default function UtahPage() {
                 <li key={g.slug}>
                   <Link
                     href={`/guides/${g.slug}`}
-                    className="flex items-center justify-between gap-3 rounded-xl border border-border bg-white px-5 py-4 text-[0.95rem] font-semibold text-ink hover:border-signal-dim"
+                    className="flex items-center justify-between gap-3 rounded-xl glass px-5 py-4 text-[0.95rem] font-semibold text-ink hover:border-signal-dim"
                   >
                     {g.h1}
                     <ArrowRight aria-hidden="true" className="size-4 shrink-0 text-signal-dim" />
