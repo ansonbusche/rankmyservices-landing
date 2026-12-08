@@ -45,6 +45,9 @@ export const organization = {
     addressRegion: "UT",
     addressCountry: "US",
   },
+  // Verified company profiles only (owner-approved fact ids). gbp-profile:
+  // the existing Google Business Profile.
+  sameAs: ["https://www.google.com/maps?cid=6911365878538925676"],
   areaServed: [
     { "@type": "Country", name: "United States" },
     { "@type": "State", name: "Utah" },
