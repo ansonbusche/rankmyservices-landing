@@ -8,6 +8,7 @@ import { SEOvsGEO } from "@/components/SEOvsGEO";
 import { VisibilityProblem } from "@/components/VisibilityProblem";
 import { HowGEOWorks } from "@/components/HowGEOWorks";
 import { GEOServices } from "@/components/GEOServices";
+import { PriceStrip } from "@/components/PriceStrip";
 import { AuditSection } from "@/components/AuditSection";
 import { IndustryExamples } from "@/components/IndustryExamples";
 import { Testimonials } from "@/components/Testimonials";
@@ -53,6 +54,7 @@ export default function Home() {
         <VisibilityProblem />
         <HowGEOWorks />
         <GEOServices />
+        <PriceStrip />
         <AuditSection />
         <IndustryExamples />
         <Testimonials />

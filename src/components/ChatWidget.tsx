@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { MessageCircle, Send, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { BRAND_NAME } from "@/lib/config";
+import { STICKY_REVEAL_Y } from "@/components/StickyMobileCta";
 
 interface Message {
   role: "user" | "assistant";
@@ -22,6 +23,16 @@ export function ChatWidget() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const listRef = useRef<HTMLDivElement>(null);
+  // On phones the launcher waits until the visitor scrolls past the hero, so it
+  // never sits on top of the hero's primary button.
+  const [pastHero, setPastHero] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setPastHero(window.scrollY > STICKY_REVEAL_Y);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     listRef.current?.scrollTo({ top: listRef.current.scrollHeight, behavior: "smooth" });
@@ -61,7 +72,8 @@ export function ChatWidget() {
         onClick={() => setOpen((v) => !v)}
         aria-label={open ? "Close chat assistant" : "Open chat assistant"}
         className={cn(
-          "fixed bottom-20 right-5 z-[90] flex size-14 items-center justify-center rounded-full bg-[linear-gradient(160deg,#ff6a3d,#d0401f)] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_0_0_6px_rgba(255,75,46,0.14),0_14px_34px_-8px_rgba(255,77,46,0.8)] transition-transform hover:scale-105"
+          "fixed bottom-20 right-5 z-[90] flex size-14 items-center justify-center rounded-full bg-[linear-gradient(160deg,#ff6a3d,#d0401f)] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_0_0_6px_rgba(255,75,46,0.14),0_14px_34px_-8px_rgba(255,77,46,0.8)] transition-transform hover:scale-105",
+          !pastHero && !open && "max-md:hidden"
         )}
       >
         {open ? (

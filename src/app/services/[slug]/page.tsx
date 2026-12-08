@@ -9,6 +9,9 @@ import { ServiceTabs } from "@/components/services/ServiceTabs";
 import { SERVICES, getServiceBySlug } from "@/lib/servicesData";
 import type { ServiceCategory } from "@/lib/servicesData";
 import { pageMetadata } from "@/lib/seo";
+import { QaList } from "@/components/services/QaList";
+import { faqPageNode } from "@/lib/qa";
+import { serviceFaqs } from "@/lib/service-faqs";
 import {
   JsonLd,
   breadcrumbSchema,
@@ -62,6 +65,8 @@ export default async function ServiceDetailPage({
   const { slug } = await params;
   const service = getServiceBySlug(slug);
   if (!service) notFound();
+  const path = `/services/${service.slug}`;
+  const faqs = serviceFaqs(service.slug, service.tiers, service.pricingNote);
 
   return (
     <>
@@ -76,13 +81,24 @@ export default async function ServiceDetailPage({
           breadcrumbSchema([
             { name: "Services", path: "/services" },
             { name: `${service.name} ${service.accent}`, path: `/services/${service.slug}` },
-          ])
+          ]),
+          ...(faqs.length ? [faqPageNode(path, faqs)] : [])
         )}
       />
       <Navbar hub activeSlug={service.slug} />
       <main className="flex-1 pt-[72px]">
         <ServiceTabs activeSlug={service.slug} />
         <ServiceDetail service={service} />
+        {faqs.length > 0 && (
+          <section className="border-b border-border bg-paper py-20 sm:py-24">
+            <div className="container-page">
+              <h2 className="mb-10 max-w-2xl font-display text-[1.7rem] font-bold tracking-tight text-ink sm:text-[2.1rem]">
+                {service.label} questions, answered
+              </h2>
+              <QaList items={faqs} />
+            </div>
+          </section>
+        )}
       </main>
       <BookingCTA />
       <Footer />

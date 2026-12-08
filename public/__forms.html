@@ -1,9 +1,10 @@
 <!doctype html>
 <!--
   This file exists only so Netlify's build-time form detector can find the
-  "contact" form. It is never rendered to visitors; the real form lives in
-  src/components/ContactModal.tsx, which posts submissions directly to this
-  file's path. See https://opennext.js.org/netlify/forms
+  "contact" and "contact-page" forms. It is never rendered to visitors; the
+  real forms live in src/components/ContactModal.tsx and ContactForm.tsx, which
+  post submissions directly to this file's path. Every field a form posts must
+  be listed here, or Netlify drops it. See https://opennext.js.org/netlify/forms
 -->
 <html>
   <head></head>
@@ -12,6 +13,15 @@
       <input type="hidden" name="form-name" value="contact" />
       <input name="name" type="text" />
       <input name="email" type="text" />
+      <input name="phone" type="text" />
+      <input name="message" type="text" />
+      <input name="bot-field" type="text" />
+    </form>
+    <form name="contact-page" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input type="hidden" name="form-name" value="contact-page" />
+      <input name="name" type="text" />
+      <input name="email" type="text" />
+      <input name="phone" type="text" />
       <input name="message" type="text" />
       <input name="bot-field" type="text" />
     </form>

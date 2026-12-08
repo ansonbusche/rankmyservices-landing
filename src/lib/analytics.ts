@@ -9,7 +9,8 @@ export type AnalyticsEvent =
   | "calendar_opened"
   | "call_booked"
   | "faq_opened"
-  | "roi_calculated";
+  | "roi_calculated"
+  | "phone_clicked";
 
 type EventPayload = Record<string, string | number | boolean | undefined>;
 

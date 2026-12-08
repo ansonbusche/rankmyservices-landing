@@ -20,6 +20,7 @@ export function ContactModal({
 }) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
+  const [phone, setPhone] = useState("");
   const [message, setMessage] = useState("");
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
 
@@ -30,7 +31,7 @@ export function ContactModal({
       const res = await fetch("/__forms.html", {
         method: "POST",
         headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body: encode({ "form-name": "contact", name, email, message }),
+        body: encode({ "form-name": "contact", name, email, phone, message }),
       });
       if (!res.ok) throw new Error("Form submission failed");
       setStatus("sent");
@@ -42,6 +43,7 @@ export function ContactModal({
   const reset = () => {
     setName("");
     setEmail("");
+    setPhone("");
     setMessage("");
     setStatus("idle");
     onClose();
@@ -145,6 +147,22 @@ export function ContactModal({
                   placeholder="you@company.com"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
+                  className="w-full rounded-xl border border-border bg-paper-alt px-4 py-3 text-[0.95rem] text-ink outline-none focus:border-signal"
+                />
+              </div>
+
+              <div>
+                <label htmlFor="contact-phone" className="sr-only">
+                  Phone (optional)
+                </label>
+                <input
+                  id="contact-phone"
+                  name="phone"
+                  type="tel"
+                  autoComplete="tel"
+                  placeholder="Phone (optional)"
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
                   className="w-full rounded-xl border border-border bg-paper-alt px-4 py-3 text-[0.95rem] text-ink outline-none focus:border-signal"
                 />
               </div>
