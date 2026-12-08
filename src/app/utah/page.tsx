@@ -130,7 +130,11 @@ export default function UtahPage() {
               </h2>
               <p className="mt-3 text-[0.98rem] leading-relaxed text-ink-soft">
                 The same plans and prices we publish for every client. Pick the channel your
-                customers use, or both.
+                customers use, or both. Near our base?{" "}
+                <Link href="/american-fork" className="font-semibold text-signal-dim underline underline-offset-2">
+                  SEO and AI search in American Fork
+                </Link>
+                .
               </p>
             </div>
             <div className="grid grid-cols-1 gap-5 md:grid-cols-3">

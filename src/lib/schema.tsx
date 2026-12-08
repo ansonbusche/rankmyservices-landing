@@ -25,6 +25,10 @@ export const organization = {
   "@type": "ProfessionalService",
   "@id": ORG_ID,
   name: BRAND_NAME,
+  // Distinguishes this business from similarly named companies (e.g. rankmyservices.com).
+  alternateName: ["RankMyServices.io", "Rank My Services"],
+  disambiguatingDescription:
+    "RankMyServices.io: the SEO, GEO and AEO agency based in American Fork, Utah, at rankmyservices.io. Not affiliated with similarly named businesses.",
   url: SITE_URL,
   logo: {
     "@type": "ImageObject",
@@ -34,7 +38,7 @@ export const organization = {
   },
   image: `${SITE_URL}/og-image.png`,
   description:
-    "RankMyServices is an SEO and AI search visibility (GEO) company that helps established, owner-led businesses rank higher on Google and get discovered, cited, and recommended by ChatGPT, Claude, Gemini, and Perplexity.",
+    "RankMyServices is an SEO and AI search visibility (GEO) company based in American Fork, Utah that helps established, owner-led businesses rank higher on Google and get discovered, cited, and recommended by ChatGPT, Claude, Gemini, and Perplexity.",
   slogan: "SEO + GEO — search engines and AI search, covered.",
   email: CONTACT_EMAIL,
   telephone: PHONE_E164,
@@ -52,6 +56,8 @@ export const organization = {
   areaServed: [
     { "@type": "Country", name: "United States" },
     { "@type": "State", name: "Utah" },
+    { "@type": "AdministrativeArea", name: "Utah County, Utah" },
+    { "@type": "City", name: "American Fork, Utah" },
   ],
   knowsAbout: [
     "Search engine optimization",
@@ -179,6 +185,19 @@ export function utahServiceSchema(path: string, description: string) {
       name: "SEO & AI Search plans",
       itemListElement: [...SEO_PLANS, GEO_PLAN, ...STACK_PLANS].map((t) => offer(t, `${SITE_URL}/services/search-optimization`)),
     },
+  };
+}
+
+export function americanForkServiceSchema(path: string, description: string) {
+  const url = `${SITE_URL}${path}`;
+  return {
+    ...utahServiceSchema(path, description),
+    "@id": `${url}#service`,
+    name: "SEO, GEO & AEO in American Fork, Utah",
+    areaServed: [
+      { "@type": "City", name: "American Fork, Utah" },
+      { "@type": "AdministrativeArea", name: "Utah County, Utah" },
+    ],
   };
 }
 

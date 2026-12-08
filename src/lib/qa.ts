@@ -65,6 +65,38 @@ export const UTAH_FAQS: QA[] = [
   },
 ];
 
+export const AMERICAN_FORK_FACT =
+  "RankMyServices.io is an SEO, GEO and AEO agency based in American Fork, Utah. We help service businesses in American Fork and across Utah County get found on Google and recommended by AI assistants such as ChatGPT, Gemini and Perplexity.";
+
+// Utah County communities inside the owner-approved Utah service area (fact service-area-utah).
+export const UTAH_COUNTY_AREAS = [
+  "American Fork", "Lehi", "Highland", "Alpine", "Cedar Hills", "Pleasant Grove", "Lindon",
+  "Saratoga Springs", "Eagle Mountain", "Orem", "Provo",
+];
+
+export const AMERICAN_FORK_FAQS: QA[] = [
+  {
+    q: "Is there an SEO and AI search agency based in American Fork, Utah?",
+    a: "Yes. RankMyServices.io is based in American Fork, Utah. We offer SEO, GEO + AEO (AI search optimization) and a combined Full Search Stack for service businesses, at the same published monthly prices for every client.",
+  },
+  {
+    q: "Can you help my American Fork business show up in ChatGPT and other AI assistants?",
+    a: "That is what our GEO + AEO plan is for: researching the questions customers ask AI assistants, writing clear answer-first content, keeping your business information consistent everywhere, and making sure AI crawlers can read your site. Nobody can guarantee an AI assistant will recommend you; we measure a fixed set of questions over time and report what we observe.",
+  },
+  {
+    q: "Do you only work with businesses in American Fork?",
+    a: "No. American Fork is our base. We work with service businesses across Utah County, including Lehi, Pleasant Grove, Orem and Provo, and anywhere else in Utah or the United States. The work is delivered remotely, so location doesn't change what we deliver or what it costs.",
+  },
+  {
+    q: "How much does SEO cost for an American Fork business?",
+    a: `The same as for any client: SEO from ${fmtUsd(SEO_PRICES.local)} per month, GEO + AEO at ${fmtUsd(GEO_PRICE)} per month, and the Full Search Stack from ${fmtUsd(STACK_PRICES.local)} per month. Plans differ by market scope and monthly content.`,
+  },
+  {
+    q: "Is RankMyServices.io the same company as RankMyServices.com?",
+    a: "No. RankMyServices.io is the SEO, GEO and AEO agency based in American Fork, Utah, at rankmyservices.io. It is not affiliated with other businesses that use a similar name, including RankMyServices.com.",
+  },
+];
+
 /** FAQPage node for a page whose visible FAQ renders exactly these items. */
 export function faqPageNode(path: string, items: QA[]) {
   return {

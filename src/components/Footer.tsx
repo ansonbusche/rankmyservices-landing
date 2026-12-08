@@ -19,6 +19,7 @@ export function Footer() {
             <Link href="/services" className="py-2 hover:text-cream-on-dark">Services</Link>
             <Link href="/seo" className="py-2 hover:text-cream-on-dark">SEO Services</Link>
             <Link href="/utah" className="py-2 hover:text-cream-on-dark">Utah SEO &amp; AI Search</Link>
+            <Link href="/american-fork" className="py-2 hover:text-cream-on-dark">American Fork</Link>
             <Link href="/guides" className="py-2 hover:text-cream-on-dark">Guides</Link>
             <Link href="/faq" className="py-2 hover:text-cream-on-dark">FAQ</Link>
             <Link href="/about" className="py-2 hover:text-cream-on-dark">About</Link>
@@ -46,7 +47,7 @@ export function Footer() {
             placement or rankings on third-party AI platforms.
           </p>
           <p className="mt-3 text-[0.78rem] text-cream-on-dark-soft">
-            &copy; {year} {BRAND_NAME}. All rights reserved.
+            &copy; {year} {BRAND_NAME}.io &middot; American Fork, Utah. All rights reserved.
           </p>
         </div>
       </div>
