@@ -28,6 +28,11 @@ export const NAV_LINKS = [
 export const PHONE_DISPLAY = "385-503-3839";
 export const PHONE_E164 = "+13855033839";
 
+// Verified company profiles (owner-approved fact ids). Used for visible links
+// and Organization sameAs. Add a profile here only once it is verified.
+export const GBP_URL = "https://www.google.com/maps?cid=6911365878538925676"; // fact gbp-profile
+export const COMPANY_PROFILES = [{ label: "Google Business Profile", href: GBP_URL }] as const;
+
 // Date of the last substantive content release. Used for sitemap lastmod so
 // crawlers see a real change date instead of "now" on every build.
 export const CONTENT_UPDATED = "2026-12-08";

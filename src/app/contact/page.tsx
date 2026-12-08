@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Mail, Phone } from "lucide-react";
+import { Mail, MapPin, Phone } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { StickyMobileCta } from "@/components/StickyMobileCta";
 import { ContactForm } from "@/components/ContactForm";
-import { CONTACT_EMAIL, PHONE_DISPLAY, PHONE_E164 } from "@/lib/config";
+import { CONTACT_EMAIL, GBP_URL, PHONE_DISPLAY, PHONE_E164 } from "@/lib/config";
 import { pageMetadata } from "@/lib/seo";
 import { JsonLd, breadcrumbSchema, graph, webPageSchema } from "@/lib/schema";
 
@@ -53,6 +53,15 @@ export default function ContactPage() {
             >
               <Phone className="size-4" />
               {PHONE_DISPLAY}
+            </a>
+            <a
+              href={GBP_URL}
+              target="_blank"
+              rel="noopener"
+              className="inline-flex items-center gap-2 text-[0.95rem] font-medium text-signal-dim"
+            >
+              <MapPin className="size-4" />
+              Find us on Google
             </a>
           </div>
 

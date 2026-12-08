@@ -8,6 +8,7 @@
 
 import {
   BRAND_NAME,
+  COMPANY_PROFILES,
   CONTACT_EMAIL,
   PHONE_E164,
   SITE_URL,
@@ -47,7 +48,7 @@ export const organization = {
   },
   // Verified company profiles only (owner-approved fact ids). gbp-profile:
   // the existing Google Business Profile.
-  sameAs: ["https://www.google.com/maps?cid=6911365878538925676"],
+  sameAs: COMPANY_PROFILES.map((p) => p.href),
   areaServed: [
     { "@type": "Country", name: "United States" },
     { "@type": "State", name: "Utah" },

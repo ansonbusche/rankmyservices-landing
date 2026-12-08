@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { BRAND_NAME } from "@/lib/config";
+import { BRAND_NAME, COMPANY_PROFILES } from "@/lib/config";
 
 export function Footer() {
   const year = new Date().getFullYear();
@@ -25,6 +25,17 @@ export function Footer() {
             <Link href="/privacy" className="py-2 hover:text-cream-on-dark">Privacy Policy</Link>
             <Link href="/terms" className="py-2 hover:text-cream-on-dark">Terms</Link>
             <Link href="/contact" className="py-2 hover:text-cream-on-dark">Contact</Link>
+            {COMPANY_PROFILES.map((p) => (
+              <a
+                key={p.href}
+                href={p.href}
+                target="_blank"
+                rel="noopener"
+                className="py-2 hover:text-cream-on-dark"
+              >
+                {p.label}
+              </a>
+            ))}
           </div>
         </div>
 
