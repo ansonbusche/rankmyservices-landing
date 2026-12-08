@@ -34,7 +34,7 @@ export default function Home() {
         data={graph(
           webPageSchema({
             path: "/",
-            name: "SEO & GEO Services | Rank Higher & Get Cited by AI",
+            name: "SEO & GEO Services: Rank Higher, Get Cited by AI",
             description:
               "SEO and GEO for established businesses: rank higher in Google and get recommended by ChatGPT, Claude, Gemini, and Perplexity.",
           }),

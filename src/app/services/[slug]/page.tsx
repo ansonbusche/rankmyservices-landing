@@ -25,8 +25,8 @@ function lowestPrice(service: ServiceCategory) {
 /** e.g. "GEO Services: AI Search Visibility Plans from $985/mo" */
 function serviceTitle(service: ServiceCategory) {
   const what: Record<string, string> = {
-    geo: "GEO + AEO Services: AI Search Visibility",
-    seo: "SEO Services: Local to National Plans",
+    geo: "GEO + AEO Services: AI Search",
+    seo: "SEO Services: Local to National",
     "google-ads": "Google Ads Management Plans",
     "meta-ads": "Facebook & Instagram Ads Plans",
   };
@@ -50,7 +50,7 @@ export async function generateMetadata({
   return pageMetadata({
     path: `/services/${service.slug}`,
     title: serviceTitle(service),
-    description: service.description,
+    description: service.metaDescription ?? service.description,
   });
 }
 

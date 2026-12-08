@@ -50,7 +50,7 @@ export default function AboutPage() {
             </p>
 
             <h2 className="pt-4 font-display text-[1.4rem] font-bold text-ink">
-              What we actually do each month
+              Our monthly work
             </h2>
             <ul className="list-disc space-y-2 pl-5">
               <li>
@@ -73,7 +73,7 @@ export default function AboutPage() {
             </ul>
 
             <h2 className="pt-4 font-display text-[1.4rem] font-bold text-ink">
-              What we won&rsquo;t do
+              Lines we don&rsquo;t cross
             </h2>
             <p>
               We don&rsquo;t pay AI platforms for placement, buy sponsored
@@ -85,7 +85,7 @@ export default function AboutPage() {
             </p>
 
             <h2 className="pt-4 font-display text-[1.4rem] font-bold text-ink">
-              Who we work with
+              The businesses we work with
             </h2>
             <p>
               Established businesses with real-world credibility, where one

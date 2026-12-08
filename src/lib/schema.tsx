@@ -36,7 +36,10 @@ export const organization = {
   slogan: "SEO + GEO — search engines and AI search, covered.",
   email: CONTACT_EMAIL,
   telephone: PHONE_E164,
-  areaServed: { "@type": "Country", name: "United States" },
+  areaServed: [
+    { "@type": "Country", name: "United States" },
+    { "@type": "State", name: "Utah" },
+  ],
   knowsAbout: [
     "Search engine optimization",
     "Generative engine optimization",
@@ -142,6 +145,26 @@ export function hubServiceSchema() {
       "@type": "OfferCatalog",
       name: "SEO & AI Search plans",
       itemListElement: [...SEO_PLANS, GEO_PLAN, ...STACK_PLANS].map((t) => offer(t, url)),
+    },
+  };
+}
+
+/** Utah landing page: the same SEO / GEO + AEO / Stack offer, Utah service area. */
+export function utahServiceSchema(path: string, description: string) {
+  const url = `${SITE_URL}${path}`;
+  return {
+    "@type": "Service",
+    "@id": `${url}#service`,
+    name: "SEO, GEO & AEO for Utah businesses",
+    serviceType: "Search engine optimization and generative/answer engine optimization",
+    url,
+    description,
+    provider: { "@id": ORG_ID },
+    areaServed: { "@type": "State", name: "Utah" },
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "SEO & AI Search plans",
+      itemListElement: [...SEO_PLANS, GEO_PLAN, ...STACK_PLANS].map((t) => offer(t, `${SITE_URL}/services/search-optimization`)),
     },
   };
 }

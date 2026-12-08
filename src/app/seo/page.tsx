@@ -11,8 +11,9 @@ import { Footer } from "@/components/Footer";
 import { StickyMobileCta } from "@/components/StickyMobileCta";
 import { pageMetadata } from "@/lib/seo";
 import { JsonLd, breadcrumbSchema, graph, webPageSchema } from "@/lib/schema";
+import { faqSchema } from "@/lib/faq-data";
 
-const title = "SEO Services That Rank You on Google and in AI Answers";
+const title = "SEO Services for Google and AI Answers";
 const description =
   "Full-service SEO — technical, on-page, local SEO, Google Business Profile, content, and citations — layered with GEO so you show up in Google results and AI answers.";
 
@@ -31,6 +32,7 @@ export default function SEOPage() {
           breadcrumbSchema([{ name: "SEO Services", path: "/seo" }])
         )}
       />
+      <JsonLd data={faqSchema} />
       <Navbar />
       <main className="flex-1">
         <SEOHero />

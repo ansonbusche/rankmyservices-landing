@@ -1,7 +1,7 @@
 export const FAQS = [
   {
     q: "Do you only do GEO, or regular SEO too?",
-    a: "Both. We run full SEO — technical audits, on-page optimization, local SEO and Google Business Profile management, citations, and content — through our fulfillment partner, layered with GEO so you show up in classic Google results and AI answers.",
+    a: "Both. Our SEO plans cover technical audits, on-page optimization, local SEO, Google Business Profile recommendations, citation research and new content, and our GEO + AEO plan covers AI search. Buy either one, or both together as the Full Search Stack.",
   },
   {
     q: "Do I have to buy SEO and GEO together?",

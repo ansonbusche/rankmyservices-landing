@@ -9,6 +9,10 @@ import { ServiceTabs } from "@/components/services/ServiceTabs";
 import { PlanCard } from "@/components/services/PlanCard";
 import { PricingTabs } from "@/components/services/PricingTabs";
 import { FoundationNote } from "@/components/services/FoundationNote";
+import { PlanComparison } from "@/components/services/PlanComparison";
+import { RecurringProcess } from "@/components/services/RecurringProcess";
+import { QaList } from "@/components/services/QaList";
+import { HUB_FACT, HUB_FAQS, faqPageNode } from "@/lib/qa";
 import {
   FLAGSHIP_STACK,
   FOUNDATION,
@@ -27,9 +31,9 @@ import { pageMetadata } from "@/lib/seo";
 import { JsonLd, breadcrumbSchema, graph, hubServiceSchema, webPageSchema } from "@/lib/schema";
 
 const PATH = "/services/search-optimization";
-const title = "SEO & AI Search Optimization: SEO, GEO + AEO and Full Stack Plans";
+const title = "SEO, GEO + AEO & Full Stack Plans and Pricing";
 const description =
-  "One strategy for Google, local search and AI-powered discovery. Compare SEO plans from $858/mo, GEO + AEO at $985/mo, or the combined Full Search Stack from $1,497/mo.";
+  "Compare SEO plans from $858/mo, GEO + AEO for AI search at $985/mo, or the Full Search Stack from $1,497/mo: one strategy for Google, local and AI search.";
 
 export const metadata: Metadata = pageMetadata({ path: PATH, title, description });
 
@@ -170,6 +174,7 @@ export default function SearchOptimizationHub() {
         data={graph(
           webPageSchema({ path: PATH, name: title, description }),
           hubServiceSchema(),
+          faqPageNode(PATH, HUB_FAQS),
           breadcrumbSchema([
             { name: "Services", path: "/services" },
             { name: "SEO & AI Search", path: PATH },
@@ -190,8 +195,11 @@ export default function SearchOptimizationHub() {
               <span className="text-signal">Become the Answer.</span>
             </h1>
             <p className="mt-5 max-w-2xl text-[1.05rem] leading-relaxed text-cream-on-dark-soft">
-              One integrated strategy for Google, local search and AI-powered discovery. Choose
-              traditional SEO, AI search optimization, or the complete stack.
+              {HUB_FACT}
+            </p>
+            <p className="mt-3 max-w-2xl text-[0.98rem] leading-relaxed text-cream-on-dark-soft">
+              Your customers search on Google and ask AI assistants who to hire. Through market
+              research, website optimization and monthly improvements, we help you compete on both.
             </p>
 
             <div className="mt-9 grid grid-cols-1 gap-4 sm:grid-cols-3">
@@ -263,6 +271,54 @@ export default function SearchOptimizationHub() {
               ))}
             </div>
             <FoundationNote>{FOUNDATION_FOOTNOTE}</FoundationNote>
+          </div>
+        </section>
+
+        <section id="compare" className="border-b border-border bg-paper py-20 sm:py-24">
+          <div className="container-page">
+            <div className="mb-10 max-w-2xl">
+              <h2 className="font-display text-[1.7rem] font-bold tracking-tight text-ink sm:text-[2.1rem]">
+                What each plan includes
+              </h2>
+              <p className="mt-3 text-[0.98rem] leading-relaxed text-ink-soft">
+                SEO covers Google Search and local results. GEO + AEO covers AI assistants and
+                answer-ready content. The Full Stack covers both, with shared work done once.
+              </p>
+            </div>
+            <PlanComparison />
+          </div>
+        </section>
+
+        <section id="process" className="border-b border-border bg-paper-alt py-20 sm:py-24">
+          <div className="container-page">
+            <div className="mb-10 max-w-2xl">
+              <h2 className="font-display text-[1.7rem] font-bold tracking-tight text-ink sm:text-[2.1rem]">
+                We don&rsquo;t optimize once. We keep competing.
+              </h2>
+              <p className="mt-3 text-[0.98rem] leading-relaxed text-ink-soft">
+                Search changes every month, and so do your competitors. Every plan includes this
+                monthly cycle.
+              </p>
+            </div>
+            <RecurringProcess />
+          </div>
+        </section>
+
+        <section className="border-b border-border bg-paper py-20 sm:py-24">
+          <div className="container-page">
+            <div className="mb-10 max-w-2xl">
+              <h2 className="font-display text-[1.7rem] font-bold tracking-tight text-ink sm:text-[2.1rem]">
+                SEO and AI search questions, answered
+              </h2>
+              <p className="mt-3 text-[0.98rem] leading-relaxed text-ink-soft">
+                Working with a Utah business?{" "}
+                <Link href="/utah" className="font-semibold text-signal-dim underline underline-offset-2">
+                  See SEO, GEO &amp; AEO for Utah businesses
+                </Link>
+                .
+              </p>
+            </div>
+            <QaList items={HUB_FAQS} id="questions" />
           </div>
         </section>
       </main>

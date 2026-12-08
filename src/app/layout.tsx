@@ -27,7 +27,7 @@ const ibmPlexMono = IBM_Plex_Mono({
   display: "swap",
 });
 
-const title = `SEO & GEO Services | Rank Higher & Get Cited by AI | ${BRAND_NAME}`;
+const title = `SEO & GEO Services: Rank Higher, Get Cited by AI | ${BRAND_NAME}`;
 const description =
   "SEO and GEO for established businesses: rank higher in Google and get recommended when customers ask ChatGPT, Claude, Gemini, or Perplexity who to hire.";
 

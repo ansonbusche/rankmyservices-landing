@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Mail, Phone } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
@@ -58,6 +59,45 @@ export default function ContactPage() {
           <div className="mt-10">
             <ContactForm />
           </div>
+
+          <section className="mt-14">
+            <h2 className="font-display text-[1.4rem] font-bold tracking-tight text-ink">
+              What happens after you reach out
+            </h2>
+            <ol className="mt-4 list-decimal space-y-2 pl-5 text-[0.98rem] leading-relaxed text-ink-soft">
+              <li>We reply by email or phone to set up a short call at a time that suits you.</li>
+              <li>
+                On the call we look at how your business currently shows up in Google and in AI
+                assistants such as ChatGPT, and which customers you want more of.
+              </li>
+              <li>
+                If one of our plans fits, we explain which one and why. If none does, we tell you
+                that instead.
+              </li>
+            </ol>
+          </section>
+
+          <section className="mt-10">
+            <h2 className="font-display text-[1.4rem] font-bold tracking-tight text-ink">
+              Helpful to have ready
+            </h2>
+            <ul className="mt-4 list-disc space-y-2 pl-5 text-[0.98rem] leading-relaxed text-ink-soft">
+              <li>Your website address and the services that matter most to your business.</li>
+              <li>The towns or regions you actually serve.</li>
+              <li>A few competitors you often lose jobs to, if you know them.</li>
+            </ul>
+            <p className="mt-5 text-[0.95rem] leading-relaxed text-ink-soft">
+              Prefer to compare plans first? See our{" "}
+              <Link href="/services/search-optimization" className="font-semibold text-signal-dim underline underline-offset-2">
+                SEO &amp; AI search plans and pricing
+              </Link>{" "}
+              or{" "}
+              <Link href="/utah" className="font-semibold text-signal-dim underline underline-offset-2">
+                how we work with Utah businesses
+              </Link>
+              .
+            </p>
+          </section>
         </div>
       </main>
       <Footer />

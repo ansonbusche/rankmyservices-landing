@@ -30,7 +30,7 @@ export const PHONE_E164 = "+13855033839";
 
 // Date of the last substantive content release. Used for sitemap lastmod so
 // crawlers see a real change date instead of "now" on every build.
-export const CONTENT_UPDATED = "2026-12-04";
+export const CONTENT_UPDATED = "2026-12-08";
 
 
 // Service navigation (services pages navbar + mobile strip). SEO and GEO + AEO

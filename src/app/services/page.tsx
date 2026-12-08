@@ -16,7 +16,7 @@ import {
   webPageSchema,
 } from "@/lib/schema";
 
-const title = "SEO, GEO, Google Ads & Meta Ads Services and Pricing";
+const title = "SEO, GEO, Google Ads & Meta Ads Services";
 const description =
   "Compare our monthly SEO, GEO, Google Ads, and Meta Ads plans. SEO from $858/mo, GEO at $985/mo — the work that ranks you in Google and gets you recommended by AI.";
 

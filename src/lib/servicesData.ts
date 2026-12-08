@@ -42,6 +42,8 @@ export type ServiceCategory = {
   icon: ServiceIcon;
   shortDescription: string;
   description: string;
+  /** Search-result snippet (≤160 chars). Falls back to `description`. */
+  metaDescription?: string;
   chips: string[];
   highlights: string[];
   caseStudies: CaseStudy[];
@@ -63,6 +65,8 @@ export type ServiceCategory = {
 export const SERVICES: ServiceCategory[] = [
   {
     slug: "geo",
+    metaDescription:
+      "GEO + AEO from $985/mo: make your business easier for ChatGPT, Gemini, Perplexity and Google AI to understand, reference and recommend. No guarantees.",
     label: "GEO",
     name: "GEO + AEO",
     accent: "Visibility",
@@ -215,6 +219,8 @@ export const SERVICES: ServiceCategory[] = [
   },
   {
     slug: "seo",
+    metaDescription:
+      "SEO plans from $858/mo: technical, on-page and local SEO on one shared foundation, scoped from one local market to competitive metro areas.",
     label: "SEO",
     name: "SEO",
     accent: "Growth",
@@ -305,6 +311,8 @@ export const SERVICES: ServiceCategory[] = [
   },
   {
     slug: "google-ads",
+    metaDescription:
+      "Done-for-you Google Ads from $792/mo: copywriting, retargeting, weekly optimization and conversion tracking, scaled to your monthly ad spend.",
     label: "Google Ads",
     name: "Google",
     accent: "Ads",
@@ -442,6 +450,8 @@ export const SERVICES: ServiceCategory[] = [
   },
   {
     slug: "meta-ads",
+    metaDescription:
+      "Facebook & Instagram ads from $630/mo: campaigns built from your customer's perspective, with fresh creatives every month and creative testing.",
     label: "Meta Ads",
     name: "Meta",
     accent: "Ads",

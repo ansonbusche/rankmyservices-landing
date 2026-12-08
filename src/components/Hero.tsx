@@ -34,9 +34,9 @@ export function Hero() {
           </h1>
 
           <p className="mt-6 max-w-xl text-[1.1rem] leading-relaxed text-cream-on-dark-soft">
-              We run both sides of the search battlefield: SEO to keep you
-              ranking in Google, and GEO to get you recommended by ChatGPT,
-              Claude, Gemini, and Perplexity.
+              RankMyServices is an SEO and AI search agency for established
+              service businesses. We help you rank in Google and get
+              recommended by ChatGPT, Claude, Gemini, and Perplexity.
           </p>
 
           <Reveal delay={240}>
