@@ -10,6 +10,7 @@ import { QaList } from "@/components/services/QaList";
 import { GEO_PRICE, NO_GUARANTEE, SEO_PRICES, STACK_PRICES, fmtUsd } from "@/lib/plans";
 import { GBP_URL, PHONE_DISPLAY, PHONE_E164 } from "@/lib/config";
 import { GUIDES } from "@/lib/guides";
+import { TOWNS } from "@/lib/towns";
 import { AMERICAN_FORK_FACT, AMERICAN_FORK_FAQS, UTAH_COUNTY_AREAS, faqPageNode } from "@/lib/qa";
 import { pageMetadata } from "@/lib/seo";
 import { JsonLd, americanForkServiceSchema, breadcrumbSchema, graph, webPageSchema } from "@/lib/schema";
@@ -106,11 +107,20 @@ export default function AmericanForkPage() {
               <div className="rounded-2xl glass p-6 sm:p-8">
                 <h2 className="font-display text-[1.25rem] font-bold text-ink">Utah County areas we serve</h2>
                 <ul className="mt-4 flex flex-wrap gap-2">
-                  {UTAH_COUNTY_AREAS.map((a) => (
-                    <li key={a} className="rounded-full border border-border px-3 py-1 text-[0.85rem] text-ink-soft">
-                      {a}
-                    </li>
-                  ))}
+                  {UTAH_COUNTY_AREAS.map((a) => {
+                    const town = TOWNS.find((t) => t.name === a);
+                    return (
+                      <li key={a}>
+                        {town ? (
+                          <Link href={`/utah/${town.slug}`} className="inline-block rounded-full border border-border px-3 py-1 text-[0.85rem] text-signal-dim hover:border-signal-dim">
+                            {a}
+                          </Link>
+                        ) : (
+                          <span className="inline-block rounded-full border border-border px-3 py-1 text-[0.85rem] text-ink-soft">{a}</span>
+                        )}
+                      </li>
+                    );
+                  })}
                 </ul>
                 <p className="mt-4 text-[0.88rem] leading-relaxed text-ink-soft">
                   Plus the rest of Utah and the United States. Work is delivered remotely. See{" "}

@@ -215,6 +215,19 @@ export function americanForkServiceSchema(path: string, description: string) {
   };
 }
 
+export function townServiceSchema(path: string, description: string, town: string, county: string) {
+  const url = `${SITE_URL}${path}`;
+  return {
+    ...utahServiceSchema(path, description),
+    "@id": `${url}#service`,
+    name: `SEO, GEO & AEO in ${town}, Utah`,
+    areaServed: [
+      { "@type": "City", name: `${town}, Utah` },
+      { "@type": "AdministrativeArea", name: `${county}, Utah` },
+    ],
+  };
+}
+
 /** Lightweight service list for the homepage and /services hub. */
 export function serviceListSchema(services: ServiceCategory[]) {
   return {

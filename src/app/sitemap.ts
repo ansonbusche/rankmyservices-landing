@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { CONTENT_UPDATED, SITE_URL } from "@/lib/config";
 import { SERVICES } from "@/lib/servicesData";
 import { GUIDES } from "@/lib/guides";
+import { TOWNS } from "@/lib/towns";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   // A fixed release date, not `new Date()`: a lastmod that changes on every
@@ -19,6 +20,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     { path: "/utah", priority: 0.8, changeFrequency: "monthly" },
     { path: "/american-fork", priority: 0.8, changeFrequency: "monthly" },
+    ...TOWNS.map((t) => ({ path: `/utah/${t.slug}`, priority: 0.7, changeFrequency: "monthly" as const })),
     { path: "/guides", priority: 0.6, changeFrequency: "monthly" },
     ...GUIDES.map((g) => ({ path: `/guides/${g.slug}`, priority: 0.7, changeFrequency: "monthly" as const })),
     { path: "/seo", priority: 0.8, changeFrequency: "monthly" },

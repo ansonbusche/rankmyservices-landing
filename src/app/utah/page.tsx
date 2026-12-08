@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { CaseStudyStrip } from "@/components/CaseStudyStrip";
+import { TOWNS } from "@/lib/towns";
 import { Footer } from "@/components/Footer";
 import { BookingCTA } from "@/components/BookingCTA";
 import { StickyMobileCta } from "@/components/StickyMobileCta";
@@ -77,6 +78,13 @@ const WONT = [
   "Build copy-paste pages for every Utah city",
   "Promise you'll rank #1",
 ];
+
+// Town pages grouped by county; American Fork (the home base) keeps its own page.
+const TOWN_GROUPS: [string, { name: string; href: string }[]][] = Object.entries(
+  [{ name: "American Fork", href: "/american-fork", county: "Utah County" }, ...TOWNS.map((t) => ({ name: t.name, href: `/utah/${t.slug}`, county: t.county }))].reduce<
+    Record<string, { name: string; href: string }[]>
+  >((acc, t) => ({ ...acc, [t.county]: [...(acc[t.county] ?? []), { name: t.name, href: t.href }] }), {})
+);
 
 export default function UtahPage() {
   return (
@@ -243,6 +251,33 @@ export default function UtahPage() {
               Questions from Utah business owners
             </h2>
             <QaList items={UTAH_FAQS} />
+          </div>
+        </section>
+        <section id="towns" className="scroll-mt-24 border-t border-border bg-paper-alt py-20 sm:py-24">
+          <div className="container-page">
+            <h2 className="max-w-2xl font-display text-[1.7rem] font-bold tracking-tight text-ink sm:text-[2.1rem]">
+              Utah towns we serve
+            </h2>
+            <p className="mt-3 max-w-2xl text-[0.98rem] leading-relaxed text-ink-soft">
+              We&rsquo;re based in American Fork and deliver every plan remotely, so we work with service
+              businesses anywhere in Utah, and across the United States.
+            </p>
+            <div className="mt-8 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
+              {TOWN_GROUPS.map(([county, towns]) => (
+                <div key={county}>
+                  <h3 className="font-display text-[1.05rem] font-bold text-ink">{county}</h3>
+                  <ul className="mt-3 flex flex-col gap-2">
+                    {towns.map((t) => (
+                      <li key={t.href}>
+                        <Link href={t.href} className="inline-flex items-center gap-2 text-[0.95rem] font-semibold text-signal-dim underline-offset-2 hover:underline">
+                          {t.name} <ArrowRight aria-hidden="true" className="size-3.5" />
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
           </div>
         </section>
         <section className="border-t border-border bg-paper py-20 sm:py-24">
