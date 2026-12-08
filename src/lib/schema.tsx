@@ -3,7 +3,8 @@
 // Every entity gets a stable @id so pages can reference the same
 // Organization / WebSite instead of re-declaring disconnected copies.
 // Only facts already published on this site are used here: no invented
-// addresses, ratings, reviews or social profiles.
+// addresses, ratings, reviews or social profiles. The organization's
+// address is city/region only (American Fork, UT), never a street.
 
 import {
   BRAND_NAME,
@@ -36,6 +37,14 @@ export const organization = {
   slogan: "SEO + GEO — search engines and AI search, covered.",
   email: CONTACT_EMAIL,
   telephone: PHONE_E164,
+  // City/region only (owner-reported base, fact id rms-base-american-fork);
+  // no street address is published.
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "American Fork",
+    addressRegion: "UT",
+    addressCountry: "US",
+  },
   areaServed: [
     { "@type": "Country", name: "United States" },
     { "@type": "State", name: "Utah" },

@@ -9,11 +9,13 @@ import { PlanComparison } from "@/components/services/PlanComparison";
 import { QaList } from "@/components/services/QaList";
 import { GEO_PRICE, NO_GUARANTEE, SEO_PRICES, STACK_PRICES, fmtUsd } from "@/lib/plans";
 import { PHONE_DISPLAY, PHONE_E164 } from "@/lib/config";
+import { GUIDES } from "@/lib/guides";
 import { UTAH_FACT, UTAH_FAQS, faqPageNode } from "@/lib/qa";
 import { pageMetadata } from "@/lib/seo";
 import { JsonLd, breadcrumbSchema, graph, utahServiceSchema, webPageSchema } from "@/lib/schema";
 
-// Utah landing page. Facts: Utah service area (owner-confirmed objective),
+// Utah landing page. Facts: American Fork base (owner-reported, city only),
+// Utah service area (owner-confirmed objective),
 // published prices and plan scope. Deliberately NOT claimed: an office or
 // street address, Utah client results, reviews, or rankings. Add Utah case
 // studies here only with client consent, dates and measured baselines.
@@ -209,7 +211,28 @@ export default function UtahPage() {
           </div>
         </section>
 
-        <section className="border-b border-border bg-paper-alt py-20 sm:py-24">
+        <section className="border-b border-border bg-paper-alt py-16 sm:py-20">
+          <div className="container-page">
+            <h2 className="max-w-2xl font-display text-[1.5rem] font-bold tracking-tight text-ink sm:text-[1.8rem]">
+              Before you hire anyone, read these
+            </h2>
+            <ul className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
+              {GUIDES.map((g) => (
+                <li key={g.slug}>
+                  <Link
+                    href={`/guides/${g.slug}`}
+                    className="flex items-center justify-between gap-3 rounded-xl border border-border bg-white px-5 py-4 text-[0.95rem] font-semibold text-ink hover:border-signal-dim"
+                  >
+                    {g.h1}
+                    <ArrowRight aria-hidden="true" className="size-4 shrink-0 text-signal-dim" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        <section className="border-b border-border bg-paper py-20 sm:py-24">
           <div className="container-page">
             <h2 className="mb-10 max-w-2xl font-display text-[1.7rem] font-bold tracking-tight text-ink sm:text-[2.1rem]">
               Questions from Utah business owners

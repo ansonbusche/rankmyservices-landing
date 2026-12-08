@@ -19,6 +19,7 @@ export function Footer() {
             <Link href="/services" className="py-2 hover:text-cream-on-dark">Services</Link>
             <Link href="/seo" className="py-2 hover:text-cream-on-dark">SEO Services</Link>
             <Link href="/utah" className="py-2 hover:text-cream-on-dark">Utah SEO &amp; AI Search</Link>
+            <Link href="/guides" className="py-2 hover:text-cream-on-dark">Guides</Link>
             <Link href="/faq" className="py-2 hover:text-cream-on-dark">FAQ</Link>
             <Link href="/about" className="py-2 hover:text-cream-on-dark">About</Link>
             <Link href="/privacy" className="py-2 hover:text-cream-on-dark">Privacy Policy</Link>

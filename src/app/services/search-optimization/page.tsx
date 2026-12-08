@@ -315,6 +315,14 @@ export default function SearchOptimizationHub() {
                 <Link href="/utah" className="font-semibold text-signal-dim underline underline-offset-2">
                   See SEO, GEO &amp; AEO for Utah businesses
                 </Link>
+                . Comparing options?{" "}
+                <Link href="/guides/seo-cost" className="font-semibold text-signal-dim underline underline-offset-2">
+                  What SEO costs
+                </Link>{" "}
+                and{" "}
+                <Link href="/guides/seo-vs-geo-vs-aeo" className="font-semibold text-signal-dim underline underline-offset-2">
+                  SEO vs GEO vs AEO
+                </Link>
                 .
               </p>
             </div>

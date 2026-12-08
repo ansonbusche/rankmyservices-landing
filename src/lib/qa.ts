@@ -40,12 +40,12 @@ export const HUB_FAQS: QA[] = [
 ];
 
 export const UTAH_FACT =
-  "RankMyServices helps Utah service businesses get found on Google and recommended by AI assistants. We offer SEO, GEO + AEO and a combined Full Search Stack at the same published monthly prices for every client, Utah included.";
+  "Based in American Fork, Utah, RankMyServices helps Utah service businesses get found on Google and recommended by AI assistants. We offer SEO, GEO + AEO and a combined Full Search Stack at the same published monthly prices for every client, Utah included.";
 
 export const UTAH_FAQS: QA[] = [
   {
     q: "Do you work with businesses across Utah?",
-    a: "Yes. We work with service businesses anywhere in Utah, including Salt Lake County and Utah County, and the work is done remotely, so your location within the state doesn't change what we deliver or what it costs.",
+    a: "Yes. We're based in American Fork in Utah County and work with service businesses anywhere in Utah, including Salt Lake County and Utah County. The work is done remotely, so your location within the state doesn't change what we deliver or what it costs.",
   },
   {
     q: "Is SEO or GEO better for a Utah home service business?",
