@@ -5,7 +5,6 @@ import { BRAND_NAME, PHONE_DISPLAY, PHONE_E164, SITE_URL } from "@/lib/config";
 import { JsonLd, siteGraph } from "@/lib/schema";
 import { OG_IMAGE } from "@/lib/seo";
 import { ChatWidget } from "@/components/ChatWidget";
-import Script from "next/script";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -95,13 +94,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Call us: {PHONE_DISPLAY}
         </a>
-        <Script
-          src="https://widgets.leadconnectorhq.com/loader.js"
-          data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js"
-          data-widget-id="6a978f29e27858db9ec7c682"
-          data-source="WEB_USER"
-          strategy="lazyOnload"
-        />
       </body>
     </html>
   );
