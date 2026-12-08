@@ -7,7 +7,7 @@ export const SITE_URL = "https://rankmyservices.io";
 
 export const CALENDLY_URL = "https://calendly.com/rankmyservices/30min";
 
-export const CONTACT_EMAIL = "christian@rankmyservices.io";
+export const CONTACT_EMAIL = "anson@rankmyservices.io";
 
 export const PRIMARY_CTA = "See How You Rank in AI Search";
 export const PRIMARY_CTA_SHORT = "See Your AI Visibility";
