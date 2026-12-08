@@ -90,12 +90,21 @@ function CoverCard({
         aria-hidden
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(70%_55%_at_85%_10%,rgba(255,75,46,0.14),transparent_65%)]"
       />
+      {/* Thumbnail of the real case study sheet; the button's label names it. */}
+      <Image
+        src={study.image}
+        alt=""
+        width={1128}
+        height={1400}
+        sizes="96px"
+        className="pointer-events-none absolute right-5 top-5 w-[84px] rotate-[4deg] rounded-md border border-border-on-dark shadow-lg transition-transform duration-300 group-hover:rotate-0"
+      />
 
       <span className="relative flex h-full flex-col">
-        <span className="font-display text-[1.75rem] font-bold leading-[1.1] tracking-tight text-cream-on-dark">
+        <span className="pr-24 font-display text-[1.75rem] font-bold leading-[1.1] tracking-tight text-cream-on-dark">
           {study.title}
         </span>
-        <span className="mt-1 font-display text-[1.05rem] font-bold text-signal">
+        <span className="mt-1 pr-24 font-display text-[1.05rem] font-bold text-signal">
           {study.kicker}
         </span>
 

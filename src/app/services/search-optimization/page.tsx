@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
+import { CaseStudyStrip } from "@/components/CaseStudyStrip";
 import { Footer } from "@/components/Footer";
 import { BookingCTA } from "@/components/BookingCTA";
 import { StickyMobileCta } from "@/components/StickyMobileCta";
@@ -332,6 +333,11 @@ export default function SearchOptimizationHub() {
               </p>
             </div>
             <QaList items={HUB_FAQS} id="questions" />
+          </div>
+        </section>
+        <section className="border-t border-border bg-paper py-20 sm:py-24">
+          <div className="container-page">
+            <CaseStudyStrip ids={["commercial-hvac-seo", "landscaping-geo", "roofing-seo"]} />
           </div>
         </section>
       </main>

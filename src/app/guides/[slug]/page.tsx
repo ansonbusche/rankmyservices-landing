@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
+import { CaseStudyStrip } from "@/components/CaseStudyStrip";
 import { Footer } from "@/components/Footer";
 import { BookingCTA } from "@/components/BookingCTA";
 import { StickyMobileCta } from "@/components/StickyMobileCta";
@@ -12,6 +13,15 @@ import { faqPageNode } from "@/lib/qa";
 import { pageMetadata } from "@/lib/seo";
 import { BRAND_NAME, SITE_URL } from "@/lib/config";
 import { JsonLd, ORG_ID, breadcrumbSchema, graph, webPageSchema } from "@/lib/schema";
+
+// Real case study sheets most relevant to each guide's topic.
+const GUIDE_PROOF: Record<string, string[]> = {
+  "seo-cost": ["commercial-hvac-seo", "roofing-seo"],
+  "chatgpt-visibility": ["roofing-geo", "landscaping-geo"],
+  "seo-vs-geo-vs-aeo": ["commercial-hvac-seo", "plumbing-geo"],
+  "how-to-choose-an-seo-agency": ["roofing-exterior-seo", "construction-geo"],
+  default: ["commercial-hvac-seo", "roofing-geo"],
+};
 
 export const dynamicParams = false;
 
@@ -139,6 +149,11 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
             </div>
           </div>
         </article>
+        <section className="border-t border-border bg-paper py-20 sm:py-24">
+          <div className="container-page">
+            <CaseStudyStrip ids={GUIDE_PROOF[g.slug] ?? GUIDE_PROOF.default} />
+          </div>
+        </section>
       </main>
       <BookingCTA />
       <Footer />

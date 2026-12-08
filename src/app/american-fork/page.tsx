@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, MapPin } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
+import { CaseStudyStrip } from "@/components/CaseStudyStrip";
 import { Footer } from "@/components/Footer";
 import { BookingCTA } from "@/components/BookingCTA";
 import { StickyMobileCta } from "@/components/StickyMobileCta";
@@ -165,6 +166,11 @@ export default function AmericanForkPage() {
               Questions from American Fork business owners
             </h2>
             <QaList items={AMERICAN_FORK_FAQS} />
+          </div>
+        </section>
+        <section className="border-t border-border bg-paper py-20 sm:py-24">
+          <div className="container-page">
+            <CaseStudyStrip ids={["lawn-care-seo", "construction-geo", "hvac-paid-search"]} description="Reported results from client campaigns in other U.S. markets (locations shown on each sheet). Client names are withheld; results vary by market and account, and past performance doesn't guarantee future results." />
           </div>
         </section>
       </main>

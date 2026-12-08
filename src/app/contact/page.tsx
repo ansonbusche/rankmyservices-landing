@@ -5,7 +5,7 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { StickyMobileCta } from "@/components/StickyMobileCta";
 import { ContactForm } from "@/components/ContactForm";
-import { CONTACT_EMAIL, GBP_URL, PHONE_DISPLAY, PHONE_E164 } from "@/lib/config";
+import { BUSINESS_HOURS, CONTACT_EMAIL, GBP_URL, PHONE_DISPLAY, PHONE_E164, REPLY_PROMISE } from "@/lib/config";
 import { pageMetadata } from "@/lib/seo";
 import { JsonLd, breadcrumbSchema, graph, webPageSchema } from "@/lib/schema";
 
@@ -65,6 +65,10 @@ export default function ContactPage() {
             </a>
           </div>
 
+          <p className="mt-5 text-[0.98rem] font-medium text-ink">
+            {REPLY_PROMISE} Office hours: {BUSINESS_HOURS.display}.
+          </p>
+
           <div className="mt-10">
             <ContactForm />
           </div>
@@ -74,7 +78,7 @@ export default function ContactPage() {
               What happens after you reach out
             </h2>
             <ol className="mt-4 list-decimal space-y-2 pl-5 text-[0.98rem] leading-relaxed text-ink-soft">
-              <li>We reply by email or phone to set up a short call at a time that suits you.</li>
+              <li>We reply by email or phone within one business day to set up a short call at a time that suits you.</li>
               <li>
                 On the call we look at how your business currently shows up in Google and in AI
                 assistants such as ChatGPT, and which customers you want more of.

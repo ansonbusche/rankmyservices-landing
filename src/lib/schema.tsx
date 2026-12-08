@@ -8,6 +8,7 @@
 
 import {
   BRAND_NAME,
+  BUSINESS_HOURS,
   COMPANY_PROFILES,
   CONTACT_EMAIL,
   PHONE_E164,
@@ -53,6 +54,13 @@ export const organization = {
   // Verified company profiles only (owner-approved fact ids). gbp-profile:
   // the existing Google Business Profile.
   sameAs: COMPANY_PROFILES.map((p) => p.href),
+  // Owner-provided hours (Mountain Time; the business is in American Fork, UT).
+  openingHoursSpecification: {
+    "@type": "OpeningHoursSpecification",
+    dayOfWeek: [...BUSINESS_HOURS.days],
+    opens: BUSINESS_HOURS.opens,
+    closes: BUSINESS_HOURS.closes,
+  },
   areaServed: [
     { "@type": "Country", name: "United States" },
     { "@type": "State", name: "Utah" },
@@ -77,6 +85,12 @@ export const organization = {
     email: CONTACT_EMAIL,
     areaServed: "US",
     availableLanguage: "English",
+    hoursAvailable: {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: [...BUSINESS_HOURS.days],
+      opens: BUSINESS_HOURS.opens,
+      closes: BUSINESS_HOURS.closes,
+    },
   },
 };
 

@@ -4,6 +4,7 @@ import { Navbar } from "@/components/Navbar";
 import { ServiceGrid } from "@/components/services/ServiceGrid";
 import { ServiceTabs } from "@/components/services/ServiceTabs";
 import { BookingCTA } from "@/components/BookingCTA";
+import { CaseStudyStrip } from "@/components/CaseStudyStrip";
 import { Footer } from "@/components/Footer";
 import { StickyMobileCta } from "@/components/StickyMobileCta";
 import { SERVICES } from "@/lib/servicesData";
@@ -72,6 +73,11 @@ export default function ServicesPage() {
               <span className="font-display text-[0.95rem] font-bold text-[#ff7e63]">Compare plans &rarr;</span>
             </Link>
             <ServiceGrid />
+          </div>
+        </section>
+        <section className="border-t border-border bg-paper py-20 sm:py-24">
+          <div className="container-page">
+            <CaseStudyStrip ids={["commercial-hvac-seo", "roofing-geo", "roofing-paid-search"]} />
           </div>
         </section>
       </main>

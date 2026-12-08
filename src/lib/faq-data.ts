@@ -1,5 +1,9 @@
 export const FAQS = [
   {
+    q: "How fast will you get back to me?",
+    a: "We reply within one business day. Our hours are Monday to Friday, 9am to 5pm Mountain Time, and the free AI visibility call can be booked online at any time.",
+  },
+  {
     q: "Do you only do GEO, or regular SEO too?",
     a: "Both. Our SEO plans cover technical audits, on-page optimization, local SEO, Google Business Profile recommendations, citation research and new content, and our GEO + AEO plan covers AI search. Buy either one, or both together as the Full Search Stack.",
   },

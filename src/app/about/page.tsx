@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Navbar } from "@/components/Navbar";
 import { BookingCTA } from "@/components/BookingCTA";
+import { CaseStudyStrip } from "@/components/CaseStudyStrip";
 import { Footer } from "@/components/Footer";
 import { StickyMobileCta } from "@/components/StickyMobileCta";
 import Link from "next/link";
@@ -135,6 +136,11 @@ export default function AboutPage() {
             </p>
           </div>
         </div>
+        <section className="border-t border-border bg-paper py-20 sm:py-24">
+          <div className="container-page">
+            <CaseStudyStrip ids={["roofing-seo", "landscaping-geo", "multi-market-roofing-paid-search"]} title="Our track record" />
+          </div>
+        </section>
       </main>
       <BookingCTA />
       <Footer />

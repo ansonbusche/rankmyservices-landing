@@ -546,3 +546,16 @@ export const SERVICES: ServiceCategory[] = [
 export function getServiceBySlug(slug: string): ServiceCategory | undefined {
   return SERVICES.find((service) => service.slug === slug);
 }
+
+
+/** Every published case study, tagged with the service page it belongs to. */
+export const ALL_CASE_STUDIES: (CaseStudy & { serviceSlug: string; serviceLabel: string })[] = SERVICES.flatMap((svc) =>
+  svc.caseStudies.map((c) => ({ ...c, serviceSlug: svc.slug, serviceLabel: svc.label })),
+);
+
+/** Pick case studies by their sheet image file name (e.g. "roofing-seo"), in that order. */
+export function caseStudies(...ids: string[]) {
+  return ids
+    .map((id) => ALL_CASE_STUDIES.find((c) => c.image === `/case-studies/${id}.jpg`))
+    .filter((c): c is (typeof ALL_CASE_STUDIES)[number] => Boolean(c));
+}

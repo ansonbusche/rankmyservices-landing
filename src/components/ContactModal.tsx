@@ -3,7 +3,7 @@
 import { useState, type FormEvent } from "react";
 import { CheckCircle2, Mail, X } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { CONTACT_EMAIL } from "@/lib/config";
+import { BUSINESS_HOURS, CONTACT_EMAIL, REPLY_PROMISE } from "@/lib/config";
 
 function encode(data: Record<string, string>) {
   return Object.keys(data)
@@ -197,6 +197,9 @@ export function ContactModal({
               >
                 {status === "sending" ? "Sending…" : "Send message"}
               </button>
+              <p className="text-center text-[0.84rem] text-ink-soft">
+                {REPLY_PROMISE} Hours: {BUSINESS_HOURS.display}.
+              </p>
             </form>
           </>
         )}

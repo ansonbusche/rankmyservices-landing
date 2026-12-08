@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { BRAND_NAME, COMPANY_PROFILES } from "@/lib/config";
+import { BRAND_NAME, BUSINESS_HOURS, COMPANY_PROFILES } from "@/lib/config";
 
 export function Footer() {
   const year = new Date().getFullYear();
@@ -47,7 +47,7 @@ export function Footer() {
             placement or rankings on third-party AI platforms.
           </p>
           <p className="mt-3 text-[0.78rem] text-cream-on-dark-soft">
-            &copy; {year} {BRAND_NAME}.io &middot; American Fork, Utah. All rights reserved.
+            &copy; {year} {BRAND_NAME}.io &middot; American Fork, Utah &middot; {BUSINESS_HOURS.display}. All rights reserved.
           </p>
         </div>
       </div>

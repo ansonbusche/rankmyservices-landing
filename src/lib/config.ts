@@ -30,6 +30,15 @@ export const PHONE_E164 = "+13855033839";
 
 // Verified company profiles (owner-approved fact ids). Used for visible links
 // and Organization sameAs. Add a profile here only once it is verified.
+// Owner-provided 2026-12-08 (in chat): business hours and reply-time promise.
+export const BUSINESS_HOURS = {
+  days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+  opens: "09:00",
+  closes: "17:00",
+  display: "Mon–Fri, 9am–5pm Mountain Time",
+} as const;
+export const REPLY_PROMISE = "We reply within one business day.";
+
 export const GBP_URL = "https://www.google.com/maps?cid=6911365878538925676"; // fact gbp-profile
 export const COMPANY_PROFILES = [{ label: "Google Business Profile", href: GBP_URL }] as const;
 
