@@ -4,19 +4,51 @@ import { BookingCTA } from "@/components/BookingCTA";
 import { Footer } from "@/components/Footer";
 import { StickyMobileCta } from "@/components/StickyMobileCta";
 import Link from "next/link";
-import { BRAND_NAME } from "@/lib/config";
+import { BRAND_NAME, CONTACT_EMAIL, PHONE_DISPLAY, PHONE_E164 } from "@/lib/config";
+import { NO_GUARANTEE } from "@/lib/plans";
 import { pageMetadata } from "@/lib/seo";
 import { JsonLd, breadcrumbSchema, graph, webPageSchema } from "@/lib/schema";
 
-const title = "About Us: An SEO + AI Search Visibility Company";
+// Company-first About page. Every statement describes the company, its
+// published plans or how it works; no staff, credentials, client results or
+// histories are claimed. Add verified company profiles (sameAs) and genuine,
+// permissioned case studies here only once they exist.
+
+const title = "About Us: SEO & AI Search Agency in Utah";
 const description =
-  "RankMyServices helps established, owner-led businesses rank higher on Google and get discovered, cited, and recommended by ChatGPT, Claude, Gemini, and Perplexity.";
+  "RankMyServices is an SEO, GEO and AEO agency based in American Fork, Utah, helping service businesses get found on Google and recommended by AI search.";
 
 export const metadata: Metadata = pageMetadata({
   path: "/about",
   title,
   description,
 });
+
+const METHOD = [
+  {
+    t: "Research",
+    d: "We start from the searches and AI questions your customers actually use, for the services and areas you really serve.",
+  },
+  {
+    t: "Compare",
+    d: "We look at which competitors appear in Google, local results and AI answers for those searches, and why.",
+  },
+  {
+    t: "Improve",
+    d: "We make approved, tested changes to pages, content, business information and structured data, one coherent change at a time.",
+  },
+  {
+    t: "Measure and report",
+    d: "Each month we report the work completed, what was measured, and what couldn't be measured, then set the next priorities.",
+  },
+];
+
+const VALUES = [
+  "Accurate business information everywhere, the same on every page and profile",
+  "No fake reviews, bought links, invented results or copy-paste city pages",
+  "Published prices and named monthly deliverables",
+  "Your website, accounts and data stay in your name",
+];
 
 export default function AboutPage() {
   return (
@@ -34,65 +66,72 @@ export default function AboutPage() {
             About {BRAND_NAME}
           </h1>
           <div className="mt-8 space-y-5 text-[1.05rem] leading-relaxed text-ink-soft">
-            <p>
-              {BRAND_NAME} is an SEO and AI Search Visibility company. We
-              help established, owner-led businesses rank higher on Google
-              search while also increasing how often they&rsquo;re
-              discovered, cited, and recommended by ChatGPT, Claude, Gemini,
-              Perplexity, and other AI-powered search tools.
+            <p className="text-ink">
+              {BRAND_NAME} is a search optimization agency based in American Fork, Utah. We help
+              service businesses get found on Google and recommended by AI assistants such as
+              ChatGPT, Claude, Gemini and Perplexity.
             </p>
             <p>
-              We run SEO and GEO together as one monthly program instead of
-              two disconnected services &mdash; technical and local SEO,
-              content, and citations on one side, and the schema, authority
-              signals, and AI-visibility tracking that AI platforms look for
-              on the other.
+              We combine SEO, GEO and AEO with competitive research, website optimization and ongoing
+              performance analysis. Our RankMaster framework organizes that work: it tracks the
+              searches that matter to each client, the competitors that show up for them, and the
+              improvements worth making next. We work with businesses across Utah and the rest of the
+              United States, and all of our work is delivered remotely.
             </p>
 
-            <h2 className="pt-4 font-display text-[1.4rem] font-bold text-ink">
-              Our monthly work
-            </h2>
+            <h2 className="pt-4 font-display text-[1.4rem] font-bold text-ink">How we work</h2>
+            <ol className="space-y-3">
+              {METHOD.map((m, i) => (
+                <li key={m.t} className="flex gap-3">
+                  <span className="font-display font-bold text-signal-dim">{String(i + 1).padStart(2, "0")}</span>
+                  <span>
+                    <strong className="text-ink">{m.t}.</strong> {m.d}
+                  </span>
+                </li>
+              ))}
+            </ol>
+
+            <h2 className="pt-4 font-display text-[1.4rem] font-bold text-ink">Our monthly plans</h2>
             <ul className="list-disc space-y-2 pl-5">
               <li>
-                <strong className="text-ink">SEO:</strong> technical audits,
-                on-page optimization, local SEO and Google Business Profile
-                management, citations, and content &mdash; see{" "}
+                <strong className="text-ink">SEO:</strong> technical and on-page SEO, local search,
+                Google Business Profile recommendations, citation research and new content each
+                month. See{" "}
                 <Link href="/services/seo" className="text-signal-dim underline">SEO plans</Link>.
               </li>
               <li>
-                <strong className="text-ink">GEO:</strong> authority content,
-                FAQ and article schema, author credentials and citations that
-                AI systems can trust &mdash; see{" "}
-                <Link href="/services/geo" className="text-signal-dim underline">GEO plans</Link>.
+                <strong className="text-ink">GEO + AEO:</strong> conversational query research,
+                answer-first content, entity consistency, structured data and AI crawler
+                accessibility. See{" "}
+                <Link href="/services/geo" className="text-signal-dim underline">GEO + AEO</Link>.
               </li>
               <li>
-                <strong className="text-ink">AEO:</strong> answer-first pages
-                and genuine FAQs built around the questions customers
-                actually ask before they hire.
+                <strong className="text-ink">Full Search Stack:</strong> both, on one shared
+                foundation. Compare all plans on the{" "}
+                <Link href="/services/search-optimization" className="text-signal-dim underline">
+                  plans and pricing page
+                </Link>
+                .
               </li>
             </ul>
 
-            <h2 className="pt-4 font-display text-[1.4rem] font-bold text-ink">
-              Lines we don&rsquo;t cross
-            </h2>
-            <p>
-              We don&rsquo;t pay AI platforms for placement, buy sponsored
-              rankings, write fake reviews, or promise a guaranteed #1 spot.
-              AI answers change by prompt, platform, and user, so we optimize
-              what&rsquo;s within our control and report what actually
-              changes. Early movement typically shows in 3&ndash;6 months,
-              with most campaigns maturing in 6&ndash;12.
-            </p>
+            <h2 className="pt-4 font-display text-[1.4rem] font-bold text-ink">What we stand for</h2>
+            <ul className="list-disc space-y-2 pl-5">
+              {VALUES.map((v) => (
+                <li key={v}>{v}</li>
+              ))}
+            </ul>
+            <p className="text-[0.95rem]">{NO_GUARANTEE}</p>
 
-            <h2 className="pt-4 font-display text-[1.4rem] font-bold text-ink">
-              The businesses we work with
-            </h2>
+            <h2 className="pt-4 font-display text-[1.4rem] font-bold text-ink">Learn more or get in touch</h2>
             <p>
-              Established businesses with real-world credibility, where one
-              new customer is worth meaningful revenue and buyers research
-              before they hire. Have questions first? Read our{" "}
-              <Link href="/faq" className="text-signal-dim underline">FAQ</Link>{" "}
-              or <Link href="/contact" className="text-signal-dim underline">contact us</Link>.
+              Read our{" "}
+              <Link href="/guides" className="text-signal-dim underline">guides</Link> on SEO costs,
+              AI search and choosing an agency, see{" "}
+              <Link href="/utah" className="text-signal-dim underline">how we work with Utah businesses</Link>, or
+              contact us at{" "}
+              <a href={`tel:${PHONE_E164}`} className="text-signal-dim underline">{PHONE_DISPLAY}</a> or{" "}
+              <a href={`mailto:${CONTACT_EMAIL}`} className="text-signal-dim underline">email</a>.
             </p>
           </div>
         </div>
