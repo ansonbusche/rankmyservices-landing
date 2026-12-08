@@ -40,7 +40,12 @@ function Value({ v }: { v: Cell }) {
 
 export function PlanComparison() {
   return (
-    <div className="overflow-x-auto rounded-2xl border border-border bg-white">
+    <div
+      className="overflow-x-auto rounded-2xl border border-border bg-white"
+      tabIndex={0}
+      role="region"
+      aria-label="What each plan includes"
+    >
       <table className="w-full min-w-[36rem] border-collapse text-left text-[0.9rem]">
         <caption className="sr-only">What each plan includes</caption>
         <thead>

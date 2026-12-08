@@ -55,7 +55,12 @@ function ScopeNote({ children }: { children: React.ReactNode }) {
 
 function ComparisonTable() {
   return (
-    <div className="mt-10 overflow-x-auto rounded-2xl border border-border bg-white">
+    <div
+      className="mt-10 overflow-x-auto rounded-2xl border border-border bg-white"
+      tabIndex={0}
+      role="region"
+      aria-label="Monthly price by market scope"
+    >
       <table className="w-full min-w-[34rem] border-collapse text-left text-[0.9rem]">
         <caption className="sr-only">Monthly price by market scope</caption>
         <thead>
