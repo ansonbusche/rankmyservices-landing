@@ -21,8 +21,8 @@ export const BOOKING_EMBED_URL =
 
 export const META_PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID ?? "1174471494979220";
 
-export const PRIMARY_CTA = "See How You Rank in AI Search";
-export const PRIMARY_CTA_SHORT = "See Your AI Visibility";
+export const PRIMARY_CTA = "Get Started";
+export const PRIMARY_CTA_SHORT = "Get Started";
 
 // Section links use an absolute "/#..." path (not a bare "#...") for any
 // section that only exists on the homepage, so they still work correctly
@@ -38,7 +38,7 @@ export const NAV_LINKS = [
 ] as const;
 
 // Business line: people can call or text it.
-export const PHONE_DISPLAY = "385-550-7726";
+export const PHONE_DISPLAY = "(385) 550-7726";
 export const PHONE_E164 = "+13855507726";
 export const TEL_HREF = `tel:${PHONE_E164}`;
 export const SMS_HREF = `sms:${PHONE_E164}`;

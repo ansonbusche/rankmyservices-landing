@@ -32,11 +32,11 @@ export function StickyMobileCta() {
       <a
         href={`tel:${PHONE_E164}`}
         onClick={() => trackEvent("phone_clicked", { location: "sticky_mobile" })}
-        aria-label="Call RankMyServices"
+        aria-label="Call or text RankMyServices"
         className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-full border border-border-strong bg-white px-5 text-[0.95rem] font-semibold text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
       >
         <Phone className="size-4" aria-hidden="true" />
-        Call
+        Call / Text
       </a>
       <CtaLink event="hero_cta_clicked" variant="primary" className="flex-1">
         {PRIMARY_CTA_SHORT}

@@ -44,7 +44,7 @@ export function SEOHero() {
           <Reveal delay={240}>
             <div className="mt-9 flex flex-col items-start gap-3 sm:flex-row sm:items-center">
               <CtaLink event="hero_cta_clicked" variant="primary" className="w-full sm:w-auto">
-                See How You Rank in Search & AI
+                Get Started
               </CtaLink>
             </div>
             <p className="mt-4 text-[0.88rem] text-cream-on-dark-soft">

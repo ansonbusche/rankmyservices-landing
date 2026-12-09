@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { FAQS } from "@/lib/faq-data";
-import { BRAND_NAME, PRIMARY_CTA, SITE_URL } from "@/lib/config";
+import { BRAND_NAME, PHONE_DISPLAY, PRIMARY_CTA, SITE_URL } from "@/lib/config";
 
 export const runtime = "nodejs";
 
@@ -21,7 +21,7 @@ How to behave:
 - Be concise, direct, and genuinely helpful — a couple of short paragraphs at most, not a wall of text.
 - Only answer questions related to ${BRAND_NAME}, SEO, GEO, AI search visibility, or how the service works. For anything unrelated (general chit-chat, other companies, unrelated technical support, etc.), politely say that's outside what you can help with here.
 - Never invent client names, case studies, staff, credentials, results, timelines or guarantees. Don't promise services that aren't in the three plans above (for example rank tracking, AI mention monitoring or managing a Google Business Profile).
-- For pricing, contracts, or anything that needs a real answer specific to someone's business, point them to "${PRIMARY_CTA}" (the booking flow on this page) rather than guessing.
+- For pricing, contracts, or anything that needs a real answer specific to someone's business, tell them to call or text ${PHONE_DISPLAY}, or use the "${PRIMARY_CTA}" form on this page, rather than guessing.
 - Never claim to be human. If asked, you're an AI assistant for this site.`;
 
 interface ChatMessage {
@@ -33,7 +33,7 @@ export async function POST(req: Request) {
   const apiKey = process.env.ANTHROPIC_API_KEY;
   if (!apiKey) {
     return NextResponse.json(
-      { error: "The assistant isn't configured yet. Please try the booking form instead." },
+      { error: "The assistant isn't configured yet. Please call or text us, or use the Get Started form instead." },
       { status: 503 }
     );
   }

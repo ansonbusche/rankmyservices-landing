@@ -9,9 +9,9 @@ import { BUSINESS_HOURS, CONTACT_EMAIL, GBP_URL, PHONE_DISPLAY, PHONE_E164, REPL
 import { pageMetadata } from "@/lib/seo";
 import { JsonLd, breadcrumbSchema, graph, webPageSchema } from "@/lib/schema";
 
-const title = "Contact Us: Book an SEO & AI Visibility Call";
+const title = "Contact Us: Call, Text or Message About SEO & AI Search";
 const description =
-  "Talk to RankMyServices about SEO and AI search visibility. Call 385-503-3839, email us, or send us a message.";
+  `Talk to RankMyServices about SEO and AI search visibility. Call or text ${PHONE_DISPLAY}, email us, or send us a message.`;
 
 export const metadata: Metadata = pageMetadata({
   path: "/contact",
@@ -52,7 +52,7 @@ export default function ContactPage() {
               className="inline-flex items-center gap-2 text-[0.95rem] font-medium text-signal-dim"
             >
               <Phone className="size-4" />
-              {PHONE_DISPLAY}
+              {PHONE_DISPLAY} (call or text)
             </a>
             <a
               href={GBP_URL}

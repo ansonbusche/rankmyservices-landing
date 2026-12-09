@@ -113,7 +113,7 @@ export default function SearchOptimizationHub() {
           <ScopeNote>
             <strong className="font-semibold text-ink">National &amp; multi-state: </strong>
             {SEO_NATIONAL_NOTE.replace("National & multi-state SEO is ", "")}{" "}
-            <Link href="#book" className="font-semibold text-signal-dim underline underline-offset-2">Book a call</Link>.
+            <Link href="#book" className="font-semibold text-signal-dim underline underline-offset-2">Get in touch</Link>.
             <span className="mt-2 block">
               More on what SEO covers:{" "}
               <Link href="/services/seo" className="font-semibold text-signal-dim underline underline-offset-2">SEO plans &amp; case studies</Link>.

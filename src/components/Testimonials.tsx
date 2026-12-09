@@ -34,7 +34,7 @@ export function Testimonials() {
               Every service page has the full set of case studies.
             </p>
             <CtaLink event="audit_cta_clicked" variant="outline-on-dark">
-              Book Your AI Visibility Call
+              Get Started
             </CtaLink>
           </div>
         </Reveal>

@@ -45,7 +45,7 @@ export function Hero() {
           <Reveal delay={240}>
             <div className="mt-9 flex flex-col items-start gap-3 sm:flex-row sm:items-center">
               <CtaLink event="hero_cta_clicked" variant="primary" className="w-full sm:w-auto">
-                See How You Rank in AI Search
+                Get Started
               </CtaLink>
               <LinkButton
                 href="#video"
@@ -61,7 +61,7 @@ export function Hero() {
               className="mt-4 inline-flex items-center gap-2 text-[0.88rem] text-cream-on-dark-soft transition-colors hover:text-cream-on-dark"
             >
               <Phone className="size-3.5" />
-              Call us: {PHONE_DISPLAY}
+              Call or text: {PHONE_DISPLAY}
             </a>
           </Reveal>
         </div>
