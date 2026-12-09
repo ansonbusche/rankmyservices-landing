@@ -10,7 +10,9 @@ export type AnalyticsEvent =
   | "call_booked"
   | "faq_opened"
   | "roi_calculated"
-  | "phone_clicked";
+  | "phone_clicked"
+  | "text_clicked"
+  | "lead_submitted";
 
 type EventPayload = Record<string, string | number | boolean | undefined>;
 

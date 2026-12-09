@@ -9,8 +9,8 @@ export const CALENDLY_URL = "https://calendly.com/rankmyservices/30min";
 
 export const CONTACT_EMAIL = "anson@rankmyservices.io";
 
-export const PRIMARY_CTA = "See How You Rank in AI Search";
-export const PRIMARY_CTA_SHORT = "See Your AI Visibility";
+export const PRIMARY_CTA = "Get Started";
+export const PRIMARY_CTA_SHORT = "Get Started";
 
 // Section links use an absolute "/#..." path (not a bare "#...") for any
 // section that only exists on the homepage, so they still work correctly
@@ -25,8 +25,9 @@ export const NAV_LINKS = [
   { label: "FAQ", href: "#faq" },
 ] as const;
 
-export const PHONE_DISPLAY = "385-503-3839";
-export const PHONE_E164 = "+13855033839";
+// Business line: people can call or text it.
+export const PHONE_DISPLAY = "(385) 550-7726";
+export const PHONE_E164 = "+13855507726";
 
 // Verified company profiles (owner-approved fact ids). Used for visible links
 // and Organization sameAs. Add a profile here only once it is verified.

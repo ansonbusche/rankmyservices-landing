@@ -79,7 +79,7 @@ export default async function TownPage({ params }: { params: Promise<{ town: str
                 href="#book"
                 className="inline-flex items-center justify-center gap-2 rounded-full bg-signal px-6 py-3 text-[0.95rem] font-semibold text-night transition-colors hover:bg-signal-dim focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
               >
-                Book a call <ArrowRight aria-hidden="true" className="size-4" />
+                Get started <ArrowRight aria-hidden="true" className="size-4" />
               </a>
               <a
                 href={`tel:${PHONE_E164}`}

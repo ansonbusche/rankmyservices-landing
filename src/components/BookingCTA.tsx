@@ -1,53 +1,86 @@
 "use client";
 
-import { useEffect, useRef, useState, type FormEvent } from "react";
-import { ArrowRight, CheckCircle2 } from "lucide-react";
+import { useState, type FormEvent } from "react";
+import { CheckCircle2, MessageSquare, Phone } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
-import { CALENDLY_URL } from "@/lib/config";
+import { Button, LinkButton } from "@/components/ui/Button";
+import { PHONE_DISPLAY, PHONE_E164, REPLY_PROMISE } from "@/lib/config";
 import { trackEvent } from "@/lib/analytics";
+import { cn } from "@/lib/utils";
+
+// Lead form, submitted to Netlify Forms as "get-started". The matching
+// hidden form in public/__forms.html registers these field names at build
+// time: keep the two in step. Email alerts for new submissions are switched
+// on in Netlify (Site configuration → Forms → Form notifications).
+const FORM_NAME = "get-started";
+const TEL_HREF = `tel:${PHONE_E164}`;
+const SMS_HREF = `sms:${PHONE_E164}`;
+
+const GOALS = [
+  "Rank higher on Google",
+  "Show up in AI search (ChatGPT, etc.)",
+  "Google Business Profile / Maps",
+  "A new or better website",
+  "Not sure yet",
+] as const;
+
+const CURRENT_SETUP = [
+  "Nothing yet",
+  "A website, no marketing",
+  "Website plus some SEO or ads",
+  "Working with another agency",
+] as const;
+
+const CONTACT_METHODS = ["Call", "Text", "Email"] as const;
+
+function encode(data: Record<string, string>) {
+  return Object.keys(data)
+    .map((key) => `${encodeURIComponent(key)}=${encodeURIComponent(data[key])}`)
+    .join("&");
+}
+
+const input =
+  "w-full rounded-xl border border-border-on-dark bg-white/[0.06] px-4 py-3 text-[0.95rem] text-cream-on-dark placeholder:text-cream-on-dark-soft/60 outline-none focus:border-signal";
+const legend = "mb-2.5 text-[0.88rem] font-semibold text-cream-on-dark";
+const chip =
+  "cursor-pointer rounded-full border border-border-on-dark px-3.5 py-2 text-[0.85rem] text-cream-on-dark-soft transition-colors hover:border-cream-on-dark/50 has-[:checked]:border-signal has-[:checked]:bg-signal/15 has-[:checked]:text-cream-on-dark has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-signal";
 
 export function BookingCTA() {
-  const [website, setWebsite] = useState("");
-  const [submitted, setSubmitted] = useState(false);
-  const [calendarLoaded, setCalendarLoaded] = useState(false);
-  // Calendly + Stripe weigh ~3.5 MB and set third-party cookies, so the
-  // scheduler is only requested once the visitor scrolls near it.
-  const calendarRef = useRef<HTMLDivElement>(null);
-  const [calendarNear, setCalendarNear] = useState(false);
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  const [firstName, setFirstName] = useState("");
 
-  useEffect(() => {
-    const el = calendarRef.current;
-    if (!el || calendarNear) return;
-    const io = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((e) => e.isIntersecting)) {
-          setCalendarNear(true);
-          io.disconnect();
-        }
-      },
-      { rootMargin: "600px 0px" }
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, [calendarNear]);
-
-  useEffect(() => {
-    const onMessage = (event: MessageEvent) => {
-      if (typeof event.data !== "object" || !event.data?.event) return;
-      if (String(event.data.event).indexOf("calendly") !== 0) return;
-      if (event.data.event === "calendly.event_scheduled") {
-        trackEvent("call_booked");
-      }
-    };
-    window.addEventListener("message", onMessage);
-    return () => window.removeEventListener("message", onMessage);
-  }, []);
-
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!website.trim()) return;
-    trackEvent("website_submitted", { website });
-    setSubmitted(true);
+    const fd = new FormData(e.currentTarget);
+    const get = (k: string) => String(fd.get(k) ?? "").trim();
+    const name = get("name");
+    const data: Record<string, string> = {
+      "form-name": FORM_NAME,
+      "bot-field": get("bot-field"),
+      name,
+      phone: get("phone"),
+      email: get("email"),
+      website: get("website"),
+      goals: fd.getAll("goals").map(String).join(", "),
+      current_setup: get("current_setup"),
+      contact_method: get("contact_method"),
+      message: get("message"),
+    };
+
+    setStatus("sending");
+    try {
+      const res = await fetch("/__forms.html", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: encode(data),
+      });
+      if (!res.ok) throw new Error("Form submission failed");
+      trackEvent("lead_submitted", { goals: data.goals, contact_method: data.contact_method });
+      setFirstName(name.split(" ")[0] ?? "");
+      setStatus("sent");
+    } catch {
+      setStatus("error");
+    }
   };
 
   return (
@@ -70,68 +103,175 @@ export function BookingCTA() {
           </Reveal>
           <Reveal delay={80}>
             <p className="mx-auto mt-5 max-w-lg text-[1.02rem] leading-relaxed text-cream-on-dark-soft">
-              Your competitors are already building digital authority. Find
-              out where you stand before AI search becomes even more
-              competitive.
+              Interested? The fastest way to reach us is a call or a text.
+              Prefer we reach out? Answer a few quick questions below.
             </p>
           </Reveal>
         </div>
 
+        <Reveal delay={120}>
+          <div className="mx-auto mt-10 flex max-w-xl flex-col gap-3 sm:flex-row">
+            <LinkButton
+              href={TEL_HREF}
+              variant="primary"
+              showArrow={false}
+              onClick={() => trackEvent("phone_clicked", { location: "book_section" })}
+              className="flex-1 py-4 text-[1rem]"
+            >
+              <Phone className="size-4" aria-hidden="true" />
+              Call {PHONE_DISPLAY}
+            </LinkButton>
+            <LinkButton
+              href={SMS_HREF}
+              variant="outline-on-dark"
+              showArrow={false}
+              onClick={() => trackEvent("text_clicked", { location: "book_section" })}
+              className="flex-1 py-4 text-[1rem]"
+            >
+              <MessageSquare className="size-4" aria-hidden="true" />
+              Text us
+            </LinkButton>
+          </div>
+        </Reveal>
+
         <Reveal delay={160}>
-          <div className="mx-auto mt-14 max-w-3xl rounded-3xl glass-dark p-6 backdrop-blur-sm sm:p-8">
-            {!submitted ? (
-              <form onSubmit={handleSubmit} className="flex flex-col gap-3 sm:flex-row">
-                <label htmlFor="website-check" className="sr-only">
-                  What’s your website?
-                </label>
-                <input
-                  id="website-check"
-                  type="text"
-                  placeholder="companywebsite.com"
-                  value={website}
-                  onChange={(e) => setWebsite(e.target.value)}
-                  className="w-full rounded-full border border-border-on-dark bg-white/[0.06] px-5 py-3.5 text-[0.95rem] text-cream-on-dark placeholder:text-cream-on-dark-soft/60 outline-none focus:border-signal"
-                />
-                <button
-                  type="submit"
-                  className="group inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-signal px-6 py-3.5 text-[0.9rem] font-semibold text-white shadow-[0_8px_24px_-8px_rgba(255,77,46,0.65)] transition-colors hover:bg-signal-dim"
-                >
-                  Check My AI Visibility
-                  <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
-                </button>
-              </form>
-            ) : (
-              <div className="flex items-center gap-3 rounded-full border border-good/50 bg-good/10 px-5 py-3.5 text-[0.92rem] text-cream-on-dark">
-                <CheckCircle2 className="size-[18px] shrink-0 text-good" />
-                Got it — we’ll take a look at {website} on your call.
-                Pick a time below.
+          <div className="mx-auto mt-12 max-w-3xl rounded-3xl glass-dark p-6 backdrop-blur-sm sm:p-8">
+            {status === "sent" ? (
+              <div className="py-8 text-center">
+                <span className="mx-auto flex size-12 items-center justify-center rounded-full bg-good/15 text-good">
+                  <CheckCircle2 className="size-6" />
+                </span>
+                <h3 className="mt-4 font-display text-[1.4rem] font-bold text-cream-on-dark">
+                  Got it{firstName ? `, ${firstName}` : ""}. We&rsquo;ll be in touch.
+                </h3>
+                <p className="mx-auto mt-2 max-w-md text-[0.95rem] leading-relaxed text-cream-on-dark-soft">
+                  {REPLY_PROMISE} Want to talk sooner? Call or text{" "}
+                  <a href={TEL_HREF} className="font-semibold text-signal">
+                    {PHONE_DISPLAY}
+                  </a>
+                  .
+                </p>
               </div>
-            )}
-
-            <div ref={calendarRef} className="relative mt-6 h-[600px] overflow-hidden rounded-2xl border border-border-on-dark bg-night-soft">
-              {!calendarLoaded && (
-                <div className="absolute inset-0 flex h-[600px] w-full animate-pulse items-center justify-center text-[0.85rem] text-cream-on-dark-soft">
-                  Loading scheduler&hellip;
+            ) : (
+              <form
+                name={FORM_NAME}
+                method="POST"
+                data-netlify="true"
+                netlify-honeypot="bot-field"
+                onSubmit={handleSubmit}
+                className="space-y-7"
+              >
+                <div>
+                  <h3 className="font-display text-[1.35rem] font-bold text-cream-on-dark">
+                    Tell us about your business
+                  </h3>
+                  <p className="mt-1 text-[0.9rem] text-cream-on-dark-soft">
+                    Takes about a minute. We&rsquo;ll reach out the way you prefer.
+                  </p>
                 </div>
-              )}
-              {calendarNear && (
-                <iframe
-                  title="Book your AI Visibility Call"
-                  src={CALENDLY_URL}
-                  onLoad={() => {
-                    setCalendarLoaded(true);
-                    trackEvent("calendar_opened");
-                  }}
-                  className="h-[600px] w-full"
-                  style={{ opacity: calendarLoaded ? 1 : 0 }}
-                />
-              )}
-            </div>
 
-            <p className="mt-5 text-center text-[0.85rem] text-cream-on-dark-soft">
-              No generic marketing audit. We’ll look specifically at
-              your company, your market, and your AI-search visibility.
-            </p>
+                <input type="hidden" name="form-name" value={FORM_NAME} />
+                <p className="hidden">
+                  <label>
+                    Don&rsquo;t fill this out: <input name="bot-field" tabIndex={-1} autoComplete="off" />
+                  </label>
+                </p>
+
+                <div className="grid gap-3 sm:grid-cols-2">
+                  <div>
+                    <label htmlFor="lead-name" className="sr-only">Your name</label>
+                    <input id="lead-name" name="name" type="text" required autoComplete="name" placeholder="Your name *" className={input} />
+                  </div>
+                  <div>
+                    <label htmlFor="lead-phone" className="sr-only">Phone number</label>
+                    <input
+                      id="lead-phone"
+                      name="phone"
+                      type="tel"
+                      required
+                      autoComplete="tel"
+                      placeholder="Phone number *"
+                      pattern="[^0-9]*([0-9][^0-9]*){10,}"
+                      title="Please enter a phone number with at least 10 digits."
+                      className={input}
+                    />
+                  </div>
+                  <div>
+                    <label htmlFor="lead-email" className="sr-only">Email</label>
+                    <input id="lead-email" name="email" type="email" required autoComplete="email" placeholder="Email *" className={input} />
+                  </div>
+                  <div>
+                    <label htmlFor="lead-website" className="sr-only">Website (optional)</label>
+                    <input id="lead-website" name="website" type="text" autoComplete="url" placeholder="Website (optional)" className={input} />
+                  </div>
+                </div>
+
+                <fieldset>
+                  <legend className={legend}>What are you looking to get done?</legend>
+                  <div className="flex flex-wrap gap-2">
+                    {GOALS.map((g) => (
+                      <label key={g} className={chip}>
+                        <input type="checkbox" name="goals" value={g} className="sr-only" />
+                        {g}
+                      </label>
+                    ))}
+                  </div>
+                </fieldset>
+
+                <fieldset>
+                  <legend className={legend}>What do you have in place now?</legend>
+                  <div className="flex flex-wrap gap-2">
+                    {CURRENT_SETUP.map((c) => (
+                      <label key={c} className={chip}>
+                        <input type="radio" name="current_setup" value={c} className="sr-only" />
+                        {c}
+                      </label>
+                    ))}
+                  </div>
+                </fieldset>
+
+                <div>
+                  <label htmlFor="lead-message" className={cn(legend, "block")}>
+                    Anything else we should know? <span className="font-normal text-cream-on-dark-soft">(optional)</span>
+                  </label>
+                  <textarea
+                    id="lead-message"
+                    name="message"
+                    rows={3}
+                    placeholder="Your trade, service area, what's not working…"
+                    className={cn(input, "resize-none")}
+                  />
+                </div>
+
+                <fieldset>
+                  <legend className={legend}>Best way to reach you?</legend>
+                  <div className="flex flex-wrap gap-2">
+                    {CONTACT_METHODS.map((m, i) => (
+                      <label key={m} className={chip}>
+                        <input type="radio" name="contact_method" value={m} defaultChecked={i === 0} className="sr-only" />
+                        {m}
+                      </label>
+                    ))}
+                  </div>
+                </fieldset>
+
+                {status === "error" && (
+                  <p role="alert" className="text-[0.88rem] text-bad">
+                    Something went wrong sending that. Try again, or just call
+                    or text us at {PHONE_DISPLAY}.
+                  </p>
+                )}
+
+                <Button
+                  type="submit"
+                  disabled={status === "sending"}
+                  showArrow={status !== "sending"}
+                  className="w-full py-4 text-[1rem] disabled:opacity-60"
+                >
+                  {status === "sending" ? "Sending…" : "Send, and we’ll reach out"}
+                </Button>
+              </form>
+            )}
           </div>
         </Reveal>
       </div>

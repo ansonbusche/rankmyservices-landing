@@ -55,7 +55,7 @@ export function AuditSection() {
           <Reveal delay={200}>
             <div className="relative mt-9 flex flex-col items-center gap-3">
               <CtaLink event="audit_cta_clicked" variant="primary">
-                See How You Rank in AI Search
+                Get Started
               </CtaLink>
               <p className="text-[0.85rem] text-cream-on-dark-soft/70">
                 Book a short strategy call and we&rsquo;ll walk through what

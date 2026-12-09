@@ -68,7 +68,7 @@ export function PlanCard({ tier, className }: { tier: PricingTier; className?: s
           variant="primary"
           className="mt-4 w-full"
         >
-          {tier.ctaLabel ?? "Book a Call"}
+          {tier.ctaLabel ?? "Get Started"}
         </CtaLink>
       )}
       {tier.ctaNote && (
