@@ -25,8 +25,9 @@ export const NAV_LINKS = [
   { label: "FAQ", href: "#faq" },
 ] as const;
 
-export const PHONE_DISPLAY = "385-503-3839";
-export const PHONE_E164 = "+13855033839";
+// Business line: people can call or text it.
+export const PHONE_DISPLAY = "385-550-7726";
+export const PHONE_E164 = "+13855507726";
 
 // Verified company profiles (owner-approved fact ids). Used for visible links
 // and Organization sameAs. Add a profile here only once it is verified.
