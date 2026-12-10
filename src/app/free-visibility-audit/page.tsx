@@ -34,7 +34,7 @@ const DELIVERABLES = [
 const FAQS = [
   {
     q: "Is the audit actually free?",
-    a: "Yes. There is no cost, no credit card and no obligation. We review your online visibility, walk you through what we found, and you decide whether you want any help. If you do, we’ll explain options and pricing clearly — you’re never committed to anything by booking.",
+    a: "Yes. There is no cost, no credit card and no obligation. Once you book a call, we review your online visibility before it, walk you through what we found, and you decide whether you want any help. If you do, we’ll explain options and pricing clearly — you’re never committed to anything by booking.",
   },
   {
     q: "What is AI search visibility?",
@@ -46,7 +46,7 @@ const FAQS = [
   },
   {
     q: "What will happen during my consultation?",
-    a: "It’s a 25-minute call. We walk you through your personalized findings, explain what’s affecting your visibility, point out the improvements we’d prioritize, and answer your questions. There’s no pressure to buy anything.",
+    a: "It’s a 30-minute call. We walk you through your personalized findings, explain what’s affecting your visibility, point out the improvements we’d prioritize, and answer your questions. There’s no pressure to buy anything.",
   },
   {
     q: "Do I need an existing website?",
@@ -76,15 +76,15 @@ export default function FreeVisibilityAuditPage() {
                 When Customers Ask AI Who to Hire, Does Your Business Show Up?
               </h1>
               <p className="mt-6 max-w-xl text-[1.08rem] leading-relaxed text-cream-on-dark-soft">
-                Discover how visible your business is across Google and AI-powered search with a free, personalized
-                online visibility audit.
+                Book a free 30-minute call. Before it, we run a personalized audit of how visible your business is
+                across Google and AI-powered search, then walk you through what we found.
               </p>
               <a href="#get-audit" className="mt-7 inline-flex w-full items-center justify-center rounded-full bg-signal px-6 py-4 text-[1rem] font-semibold text-white shadow-[0_8px_24px_-8px_rgba(255,77,46,0.65)] sm:w-auto lg:hidden">
-                Get My Free Visibility Audit
+                Book My Free Visibility Call
               </a>
               <p className="mt-3 text-[0.85rem] text-cream-on-dark-soft lg:hidden">For local service-based businesses. Free audit. No obligation.</p>
               <ul className="mt-7 space-y-2.5 text-[0.98rem] text-cream-on-dark">
-                {["Free audit. No obligation.", "Personalized to your business and market", "Reviewed with you on a 25-minute call"].map((t) => (
+                {["Book a free 30-minute call in about a minute", "We run your personalized audit before the call", "Free. No obligation."].map((t) => (
                   <li key={t} className="flex items-center gap-2.5">
                     <Check className="size-4 text-signal" /> {t}
                   </li>
@@ -154,9 +154,9 @@ export default function FreeVisibilityAuditPage() {
             <h2 className="font-display text-[1.9rem] font-bold tracking-tight text-ink sm:text-[2.3rem]">How it works</h2>
             <ol className="mt-10 grid gap-5 md:grid-cols-3">
               {[
-                ["Tell us about your business", "A short form — about a minute."],
-                ["Schedule a free consultation", "Pick a time that works from our real calendar."],
-                ["Review your findings", "We walk you through your personalized visibility findings and improvement opportunities."],
+                ["Tell us about your business", "A short form. About a minute."],
+                ["Book your free call", "Pick a 30-minute time from our live calendar."],
+                ["We audit, then walk you through it", "We run your audit before the call and go through the findings and what we’d fix first."],
               ].map(([t, d], i) => (
                 <li key={t} className="rounded-2xl border border-border bg-white p-6">
                   <span className="font-mono text-[0.8rem] font-semibold text-signal">STEP {i + 1}</span>
@@ -207,7 +207,7 @@ export default function FreeVisibilityAuditPage() {
             </div>
             <div className="mt-12 text-center">
               <a href="#get-audit" className="inline-flex items-center justify-center rounded-full bg-signal px-8 py-4 text-[1rem] font-semibold text-white shadow-[0_8px_24px_-8px_rgba(255,77,46,0.65)] transition-colors hover:bg-signal-dim">
-                Get My Free Visibility Audit
+                Book My Free Visibility Call
               </a>
               <p className="mt-3 text-[0.85rem] text-ink-soft">For local service-based businesses. Free audit. No obligation.</p>
             </div>

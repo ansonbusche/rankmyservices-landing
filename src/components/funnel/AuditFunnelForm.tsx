@@ -3,10 +3,10 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, CalendarCheck, Loader2, Lock } from "lucide-react";
+import { ArrowLeft, ArrowRight, CalendarCheck, CheckCircle2, ExternalLink, Loader2, Lock } from "lucide-react";
 import { GOALS, INDUSTRIES, ROLES } from "@/lib/funnel/shared";
 import { adTrackingOptedOut, getAttribution, metaCookies, pixelTrackOnce } from "@/lib/funnel/client";
-import { BOOKING_URL, PHONE_DISPLAY, SMS_HREF, TEL_HREF } from "@/lib/config";
+import { BOOKING_EMBED_URL, BOOKING_URL, PHONE_DISPLAY, SMS_HREF, TEL_HREF } from "@/lib/config";
 import { cn } from "@/lib/utils";
 
 type Step = 1 | 2 | 3 | 4;
@@ -45,15 +45,18 @@ const EMPTY: Form = {
   botField: "",
 };
 
-const STEP_FIELDS: Record<1 | 2 | 3, (keyof Form)[]> = {
-  1: ["businessName", "website", "industry", "city", "state"],
-  2: ["firstName", "lastName", "role"],
-  3: ["email", "phone", "consent"],
+// Step 1: who you are and the business. Step 2: everything else we need (the lead is saved here).
+// Step 3: book the call. Step 4: confirmation; the audit is prepared for booked calls.
+const STEP_FIELDS: Record<1 | 2, (keyof Form)[]> = {
+  1: ["firstName", "lastName", "businessName", "website", "industry", "city", "state"],
+  2: ["role", "email", "phone", "consent"],
 };
 
-function validate(f: Form, step: 1 | 2 | 3): Partial<Record<keyof Form, string>> {
+function validate(f: Form, step: 1 | 2): Partial<Record<keyof Form, string>> {
   const e: Partial<Record<keyof Form, string>> = {};
   if (step === 1) {
+    if (!f.firstName.trim()) e.firstName = "Enter your first name.";
+    if (!f.lastName.trim()) e.lastName = "Enter your last name.";
     if (!f.businessName.trim()) e.businessName = "Enter your business name.";
     if (!f.noWebsite && !f.website.trim()) e.website = "Enter your website, or tick “I don’t have a website”.";
     if (!f.industry) e.industry = "Choose your industry.";
@@ -61,11 +64,7 @@ function validate(f: Form, step: 1 | 2 | 3): Partial<Record<keyof Form, string>>
     if (!f.state.trim()) e.state = "Enter your state.";
   }
   if (step === 2) {
-    if (!f.firstName.trim()) e.firstName = "Enter your first name.";
-    if (!f.lastName.trim()) e.lastName = "Enter your last name.";
     if (!f.role) e.role = "Choose your role.";
-  }
-  if (step === 3) {
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.email.trim())) e.email = "Enter a valid email address.";
     if (f.phone.replace(/\D/g, "").length < 10) e.phone = "Enter a 10-digit phone number.";
     if (!f.consent) e.consent = "Please confirm we can contact you about your audit.";
@@ -123,6 +122,7 @@ export function AuditFunnelForm() {
   const [picked, setPicked] = useState<string>("");
   const [booking, setBooking] = useState(false);
   const [bookError, setBookError] = useState("");
+  const [calendarLoaded, setCalendarLoaded] = useState(false);
   const headingRef = useRef<HTMLHeadingElement>(null);
 
   const set = <K extends keyof Form>(k: K, v: Form[K]) => {
@@ -138,7 +138,7 @@ export function AuditFunnelForm() {
   }, [step]);
 
   useEffect(() => {
-    if (step !== 4) return;
+    if (step !== 3) return;
     fetch("/api/funnel/slots", { cache: "no-store" })
       .then((r) => r.json())
       .then((d: { configured: boolean; slots: string[]; timeZone?: string; error?: string }) => {
@@ -174,14 +174,14 @@ export function AuditFunnelForm() {
 
   function next(e: FormEvent) {
     e.preventDefault();
-    const s = step as 1 | 2 | 3;
+    const s = step as 1 | 2;
     const v = validate(f, s);
     setErrors(v);
     if (Object.keys(v).length) {
       document.getElementById(`f-${STEP_FIELDS[s].find((k) => v[k])}`)?.focus();
       return;
     }
-    if (s < 3) setStep((s + 1) as Step);
+    if (s < 2) setStep(2);
     else void submitLead();
   }
 
@@ -201,7 +201,7 @@ export function AuditFunnelForm() {
       pixelTrackOnce("Lead", d.eventId);
       setLead({ leadId: d.leadId });
       sessionStorage.setItem("rms_funnel_lead", JSON.stringify({ firstName: f.firstName.trim() }));
-      setStep(4);
+      setStep(3);
     } catch {
       setSubmitError(`Something went wrong saving your request. Please try again, or call or text ${PHONE_DISPLAY}.`);
     } finally {
@@ -267,10 +267,10 @@ export function AuditFunnelForm() {
   });
 
   const titles: Record<Step, string> = {
-    1: "Tell us about your business",
-    2: "Who are we preparing this for?",
-    3: "Where should we send your findings?",
-    4: "Schedule your free consultation",
+    1: "Tell us about you and your business",
+    2: "A few more details",
+    3: "Book your free 30-minute call",
+    4: "You’re all set",
   };
 
   return (
@@ -294,7 +294,7 @@ export function AuditFunnelForm() {
         {titles[step]}
       </h2>
 
-      {step < 4 ? (
+      {step < 3 ? (
         <form onSubmit={next} noValidate className="mt-6 space-y-4">
           {/* Honeypot */}
           <div className="hidden" aria-hidden>
@@ -306,6 +306,14 @@ export function AuditFunnelForm() {
 
           {step === 1 && (
             <>
+              <div className="grid gap-3 sm:grid-cols-2">
+                <Field id="f-firstName" label="First name" error={err("firstName")}>
+                  <input {...aria("firstName")} className={cn(inputCls, err("firstName") ? "border-bad" : "border-border")} autoComplete="given-name" value={f.firstName} onChange={(e) => set("firstName", e.target.value)} />
+                </Field>
+                <Field id="f-lastName" label="Last name" error={err("lastName")}>
+                  <input {...aria("lastName")} className={cn(inputCls, err("lastName") ? "border-bad" : "border-border")} autoComplete="family-name" value={f.lastName} onChange={(e) => set("lastName", e.target.value)} />
+                </Field>
+              </div>
               <Field id="f-businessName" label="Business name" error={err("businessName")}>
                 <input {...aria("businessName")} className={cn(inputCls, err("businessName") ? "border-bad" : "border-border")} autoComplete="organization" value={f.businessName} onChange={(e) => set("businessName", e.target.value)} />
               </Field>
@@ -344,14 +352,6 @@ export function AuditFunnelForm() {
 
           {step === 2 && (
             <>
-              <div className="grid gap-3 sm:grid-cols-2">
-                <Field id="f-firstName" label="First name" error={err("firstName")}>
-                  <input {...aria("firstName")} className={cn(inputCls, err("firstName") ? "border-bad" : "border-border")} autoComplete="given-name" value={f.firstName} onChange={(e) => set("firstName", e.target.value)} />
-                </Field>
-                <Field id="f-lastName" label="Last name" error={err("lastName")}>
-                  <input {...aria("lastName")} className={cn(inputCls, err("lastName") ? "border-bad" : "border-border")} autoComplete="family-name" value={f.lastName} onChange={(e) => set("lastName", e.target.value)} />
-                </Field>
-              </div>
               <fieldset>
                 <legend className="text-[0.88rem] font-semibold text-ink">Your role in the business</legend>
                 <div id="f-role" tabIndex={-1} className="mt-2 grid gap-2 outline-none" role="radiogroup" aria-describedby={err("role") ? "f-role-err" : undefined}>
@@ -364,11 +364,6 @@ export function AuditFunnelForm() {
                 </div>
                 {err("role") && <p id="f-role-err" className="mt-1.5 text-[0.84rem] font-medium text-bad">{err("role")}</p>}
               </fieldset>
-            </>
-          )}
-
-          {step === 3 && (
-            <>
               <Field id="f-email" label="Email" error={err("email")}>
                 <input {...aria("email")} type="email" className={cn(inputCls, err("email") ? "border-bad" : "border-border")} autoComplete="email" value={f.email} onChange={(e) => set("email", e.target.value)} />
               </Field>
@@ -403,17 +398,35 @@ export function AuditFunnelForm() {
               </button>
             )}
             <button type="submit" disabled={submitting} className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-signal px-6 py-3.5 text-[1rem] font-semibold text-white shadow-[0_8px_24px_-8px_rgba(255,77,46,0.65)] transition-colors hover:bg-signal-dim disabled:opacity-60">
-              {submitting ? <><Loader2 className="size-4 animate-spin" /> Saving…</> : step === 3 ? "Get My Free Visibility Audit" : <>Continue <ArrowRight className="size-4" /></>}
+              {submitting ? <><Loader2 className="size-4 animate-spin" /> Saving…</> : step === 2 ? <>Continue to Book My Call <ArrowRight className="size-4" /></> : <>Continue <ArrowRight className="size-4" /></>}
             </button>
           </div>
           <p className="flex items-center justify-center gap-1.5 text-[0.78rem] text-ink-faint">
             <Lock className="size-3.5" /> Free audit. No obligation. We never sell your information.
           </p>
         </form>
+      ) : step === 4 ? (
+        <div className="mt-5">
+          <p className="flex items-start gap-3 text-[0.98rem] leading-relaxed text-ink-soft">
+            <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-good" aria-hidden />
+            <span>
+              Thanks, {f.firstName.trim()}. Your call is on the calendar. Google emails you the invitation and video-call link, so accept it to keep the time on your calendar.
+            </span>
+          </p>
+          <h3 className="mt-6 font-display text-[1.05rem] font-bold text-ink">What happens next</h3>
+          <ol className="mt-2 list-decimal space-y-2 pl-5 text-[0.95rem] leading-relaxed text-ink-soft">
+            <li>Before your call, we run your free audit: your {f.noWebsite ? "Google and local presence" : "website, Google and local presence"}, AI search visibility and nearby competitors.</li>
+            <li>On the call, we walk you through what we found and what we&rsquo;d fix first. No pressure, no obligation.</li>
+          </ol>
+          <p className="mt-6 text-[0.85rem] text-ink-faint">
+            Need to change the time? Use the link in your Google invitation, or{" "}
+            <a href={TEL_HREF} className="underline">call</a> or <a href={SMS_HREF} className="underline">text {PHONE_DISPLAY}</a>.
+          </p>
+        </div>
       ) : (
         <div className="mt-5">
           <p className="text-[0.95rem] leading-relaxed text-ink-soft">
-            Thanks, {f.firstName.trim()} &mdash; your request is saved. Pick a time for a 25-minute call where we walk you through your findings.
+            Thanks, {f.firstName.trim()}. Last step: pick a time below. We run your audit before the call, so it&rsquo;s only prepared once your call is booked.
           </p>
 
           {slots.status === "loading" && (
@@ -421,19 +434,34 @@ export function AuditFunnelForm() {
           )}
 
           {(slots.status === "unconfigured" || slots.status === "error" || (slots.status === "ready" && slots.slots.length === 0)) && (
-            <div className="mt-6">
-              <a
-                href={BOOKING_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-signal px-6 py-3.5 text-[1rem] font-semibold text-white shadow-[0_8px_24px_-8px_rgba(255,77,46,0.65)] transition-colors hover:bg-signal-dim"
+            <div className="mt-5">
+              <div className="relative -mx-2 overflow-hidden rounded-2xl border border-border bg-white sm:mx-0">
+                {!calendarLoaded && (
+                  <p className="absolute inset-0 flex items-center justify-center gap-2 text-ink-soft"><Loader2 className="size-4 animate-spin" /> Loading available times…</p>
+                )}
+                <iframe
+                  src={BOOKING_EMBED_URL}
+                  title="Book your free 30-minute visibility call"
+                  className="relative block h-[1150px] w-full sm:h-[680px]"
+                  onLoad={() => setCalendarLoaded(true)}
+                />
+              </div>
+              <p className="mt-2 text-center text-[0.8rem] text-ink-faint">
+                Calendar not loading?{" "}
+                <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 underline">
+                  Open it in a new tab <ExternalLink className="size-3" />
+                </a>
+              </p>
+              <button
+                type="button"
+                onClick={() => setStep(4)}
+                className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full bg-signal px-6 py-3.5 text-[1rem] font-semibold text-white shadow-[0_8px_24px_-8px_rgba(255,77,46,0.65)] transition-colors hover:bg-signal-dim"
               >
-                <CalendarCheck className="size-4" /> Pick a Time for Your Free Review
-              </a>
-              <p className="mt-3 text-center text-[0.82rem] text-ink-faint">Opens our Google booking calendar in a new tab. Times are in Mountain Time.</p>
-              <p className="mt-5 rounded-2xl border border-border bg-paper-alt p-4 text-[0.9rem] leading-relaxed text-ink-soft">
-                Prefer to talk first? <a href={TEL_HREF} className="font-semibold text-ink underline">Call</a> or{" "}
-                <a href={SMS_HREF} className="font-semibold text-ink underline">text {PHONE_DISPLAY}</a>. If you don&rsquo;t book, we&rsquo;ll reach out within one business day.
+                <CalendarCheck className="size-4" /> I&rsquo;ve Booked My Call
+              </button>
+              <p className="mt-4 text-center text-[0.85rem] leading-relaxed text-ink-soft">
+                Can&rsquo;t find a time that works? <a href={TEL_HREF} className="font-semibold text-ink underline">Call</a> or{" "}
+                <a href={SMS_HREF} className="font-semibold text-ink underline">text {PHONE_DISPLAY}</a> and we&rsquo;ll set one up.
               </p>
             </div>
           )}
@@ -462,9 +490,6 @@ export function AuditFunnelForm() {
             </>
           )}
 
-          <Link href="/free-visibility-audit/confirmed" className="mt-4 block text-center text-[0.85rem] text-ink-soft underline underline-offset-2 hover:text-ink">
-            I&rsquo;ll schedule later
-          </Link>
         </div>
       )}
     </div>

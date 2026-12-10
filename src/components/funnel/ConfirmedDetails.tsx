@@ -40,12 +40,12 @@ export function ConfirmedDetails() {
       </h1>
       {booking ? (
         <p className="mt-3 text-[1.05rem] text-ink-soft">
-          <strong className="text-ink">Free Google &amp; AI Visibility Review</strong> · 25 minutes · {when}
+          <strong className="text-ink">Free Google &amp; AI Visibility Review</strong> · 30 minutes · {when}
         </p>
       ) : (
         <>
           <p className="mt-3 text-[1.05rem] leading-relaxed text-ink-soft">
-            If you haven&rsquo;t picked a time yet, book your 25-minute review below. Otherwise we&rsquo;ll reach out within one business day, or you can{" "}
+            If you haven&rsquo;t picked a time yet, book your 30-minute review below. Otherwise we&rsquo;ll reach out within one business day, or you can{" "}
             <a href={TEL_HREF} className="font-semibold text-ink underline">call</a> or{" "}
             <a href={SMS_HREF} className="font-semibold text-ink underline">text {PHONE_DISPLAY}</a>.
           </p>

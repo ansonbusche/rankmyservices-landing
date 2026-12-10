@@ -150,7 +150,7 @@ export const newId = () => randomUUID();
 
 export const BOOKING = {
   title: "Free Google & AI Visibility Review",
-  minutes: Number(process.env.BOOKING_DURATION_MIN ?? 25),
+  minutes: Number(process.env.BOOKING_DURATION_MIN ?? 30),
   bufferMin: Number(process.env.BOOKING_BUFFER_MIN ?? 10),
   minNoticeHours: Number(process.env.BOOKING_MIN_NOTICE_HOURS ?? 12),
   horizonDays: Number(process.env.BOOKING_HORIZON_DAYS ?? 14),
