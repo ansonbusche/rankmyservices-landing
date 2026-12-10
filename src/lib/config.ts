@@ -12,6 +12,10 @@ export const CONTACT_EMAIL = "anson@rankmyservices.io";
 // Meta Pixel / dataset "RankMyServices Website" in the Rank My Services
 // business portfolio. Pixel IDs are public (they appear in page source);
 // the Conversions API token is NOT and lives only in META_CAPI_TOKEN.
+// Google Calendar appointment schedule for the 25-minute visibility review.
+// Used on /free-visibility-audit when in-page booking (Google Calendar API) isn't configured.
+export const BOOKING_URL = "https://calendar.app.google/ZdS2agyd6ob8QGmc8";
+
 export const META_PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID ?? "1174471494979220";
 
 export const PRIMARY_CTA = "See How You Rank in AI Search";

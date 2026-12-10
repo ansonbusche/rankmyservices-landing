@@ -6,7 +6,7 @@ import Link from "next/link";
 import { ArrowLeft, ArrowRight, CalendarCheck, Loader2, Lock } from "lucide-react";
 import { GOALS, INDUSTRIES, ROLES } from "@/lib/funnel/shared";
 import { adTrackingOptedOut, getAttribution, metaCookies, pixelTrackOnce } from "@/lib/funnel/client";
-import { PHONE_DISPLAY, SMS_HREF, TEL_HREF } from "@/lib/config";
+import { BOOKING_URL, PHONE_DISPLAY, SMS_HREF, TEL_HREF } from "@/lib/config";
 import { cn } from "@/lib/utils";
 
 type Step = 1 | 2 | 3 | 4;
@@ -421,10 +421,20 @@ export function AuditFunnelForm() {
           )}
 
           {(slots.status === "unconfigured" || slots.status === "error" || (slots.status === "ready" && slots.slots.length === 0)) && (
-            <div className="mt-6 rounded-2xl border border-border bg-paper-alt p-5 text-[0.95rem] leading-relaxed text-ink-soft">
-              Online booking isn&rsquo;t available right now. We&rsquo;ll reach out within one business day to schedule, or you can{" "}
-              <a href={TEL_HREF} className="font-semibold text-ink underline">call</a> or{" "}
-              <a href={SMS_HREF} className="font-semibold text-ink underline">text {PHONE_DISPLAY}</a>.
+            <div className="mt-6">
+              <a
+                href={BOOKING_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-signal px-6 py-3.5 text-[1rem] font-semibold text-white shadow-[0_8px_24px_-8px_rgba(255,77,46,0.65)] transition-colors hover:bg-signal-dim"
+              >
+                <CalendarCheck className="size-4" /> Pick a Time for Your Free Review
+              </a>
+              <p className="mt-3 text-center text-[0.82rem] text-ink-faint">Opens our Google booking calendar in a new tab. Times are in Mountain Time.</p>
+              <p className="mt-5 rounded-2xl border border-border bg-paper-alt p-4 text-[0.9rem] leading-relaxed text-ink-soft">
+                Prefer to talk first? <a href={TEL_HREF} className="font-semibold text-ink underline">Call</a> or{" "}
+                <a href={SMS_HREF} className="font-semibold text-ink underline">text {PHONE_DISPLAY}</a>. If you don&rsquo;t book, we&rsquo;ll reach out within one business day.
+              </p>
             </div>
           )}
 

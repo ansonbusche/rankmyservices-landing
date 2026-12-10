@@ -2,7 +2,7 @@
 
 import { useMemo, useSyncExternalStore } from "react";
 import { CalendarCheck, CheckCircle2 } from "lucide-react";
-import { PHONE_DISPLAY, SMS_HREF, TEL_HREF } from "@/lib/config";
+import { BOOKING_URL, PHONE_DISPLAY, SMS_HREF, TEL_HREF } from "@/lib/config";
 
 type Booking = { firstName: string; startIso: string; meetLink: string };
 
@@ -43,11 +43,21 @@ export function ConfirmedDetails() {
           <strong className="text-ink">Free Google &amp; AI Visibility Review</strong> · 25 minutes · {when}
         </p>
       ) : (
-        <p className="mt-3 text-[1.05rem] leading-relaxed text-ink-soft">
-          We&rsquo;ll reach out within one business day to schedule your free consultation. Prefer to set it up now?{" "}
-          <a href={TEL_HREF} className="font-semibold text-ink underline">Call</a> or{" "}
-          <a href={SMS_HREF} className="font-semibold text-ink underline">text {PHONE_DISPLAY}</a>.
-        </p>
+        <>
+          <p className="mt-3 text-[1.05rem] leading-relaxed text-ink-soft">
+            If you haven&rsquo;t picked a time yet, book your 25-minute review below. Otherwise we&rsquo;ll reach out within one business day, or you can{" "}
+            <a href={TEL_HREF} className="font-semibold text-ink underline">call</a> or{" "}
+            <a href={SMS_HREF} className="font-semibold text-ink underline">text {PHONE_DISPLAY}</a>.
+          </p>
+          <a
+            href={BOOKING_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-5 inline-flex items-center gap-2 rounded-full bg-signal px-6 py-3.5 text-[1rem] font-semibold text-white transition-colors hover:bg-signal-dim"
+          >
+            <CalendarCheck className="size-4" /> Pick a Time
+          </a>
+        </>
       )}
 
       <h2 className="mt-8 font-display text-[1.15rem] font-bold text-ink">What happens next</h2>
