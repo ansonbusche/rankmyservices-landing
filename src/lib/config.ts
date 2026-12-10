@@ -9,6 +9,11 @@ export const CALENDLY_URL = "https://calendly.com/rankmyservices/30min";
 
 export const CONTACT_EMAIL = "anson@rankmyservices.io";
 
+// Meta Pixel / dataset "RankMyServices Website" in the Rank My Services
+// business portfolio. Pixel IDs are public (they appear in page source);
+// the Conversions API token is NOT and lives only in META_CAPI_TOKEN.
+export const META_PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID ?? "1174471494979220";
+
 export const PRIMARY_CTA = "See How You Rank in AI Search";
 export const PRIMARY_CTA_SHORT = "See Your AI Visibility";
 
@@ -28,6 +33,8 @@ export const NAV_LINKS = [
 // Business line: people can call or text it.
 export const PHONE_DISPLAY = "385-550-7726";
 export const PHONE_E164 = "+13855507726";
+export const TEL_HREF = `tel:${PHONE_E164}`;
+export const SMS_HREF = `sms:${PHONE_E164}`;
 
 // Verified company profiles (owner-approved fact ids). Used for visible links
 // and Organization sameAs. Add a profile here only once it is verified.

@@ -5,6 +5,7 @@ import { BRAND_NAME, PHONE_DISPLAY, PHONE_E164, SITE_URL } from "@/lib/config";
 import { JsonLd, siteGraph } from "@/lib/schema";
 import { OG_IMAGE } from "@/lib/seo";
 import { ChatWidget } from "@/components/ChatWidget";
+import { HideOnFunnel } from "@/components/HideOnFunnel";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -87,13 +88,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full flex flex-col bg-paper text-ink font-sans">
         <JsonLd data={siteGraph} />
         {children}
-        <ChatWidget />
-        <a
-          href={`tel:${PHONE_E164}`}
-          className="fixed bottom-4 left-4 z-50 hidden rounded-full bg-white px-4 py-2 text-sm font-semibold text-ink shadow-lg transition-shadow hover:shadow-xl md:inline-flex"
-        >
-          Call us: {PHONE_DISPLAY}
-        </a>
+        <HideOnFunnel>
+          <ChatWidget />
+          <a
+            href={`tel:${PHONE_E164}`}
+            className="fixed bottom-4 left-4 z-50 hidden rounded-full bg-white px-4 py-2 text-sm font-semibold text-ink shadow-lg transition-shadow hover:shadow-xl md:inline-flex"
+          >
+            Call us: {PHONE_DISPLAY}
+          </a>
+        </HideOnFunnel>
       </body>
     </html>
   );
