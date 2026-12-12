@@ -1,7 +1,3 @@
-"use client";
-
-import { useInView } from "@/hooks/useInView";
-import { useCountUp } from "@/hooks/useCountUp";
 import { cn } from "@/lib/utils";
 
 // Every figure here is a fact already published elsewhere on the site
@@ -26,9 +22,8 @@ function Stat({
   label: string;
   index: number;
 }) {
-  const { ref, inView } = useInView<HTMLDivElement>(0.4);
-  const count = useCountUp(value, inView);
-
+  // Rendered as plain text (no count-up animation) so crawlers, AI assistants
+  // and visitors without scripts read the real figure instead of "0".
   // 2-col grid on mobile, 4-col on desktop — right/bottom borders differ
   // per breakpoint, so each index has its own explicit border recipe
   // rather than one formula trying to cover both layouts.
@@ -41,12 +36,11 @@ function Stat({
 
   return (
     <div
-      ref={ref}
       className={cn("border-border p-7 text-left sm:p-8", BORDER_RECIPES[index])}
     >
       <div className="font-display text-[2rem] font-black tabular-nums text-ink sm:text-[2.4rem]">
         {prefix}
-        {count}
+        {value}
         {suffix}
       </div>
       <p className="mt-1.5 text-[0.86rem] text-ink-soft">{label}</p>
