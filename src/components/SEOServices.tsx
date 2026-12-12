@@ -46,7 +46,7 @@ export function SEOServices() {
       <div className="container-page">
         <SectionHeading
           title="The SEO Engine: what we actually do, every month."
-          description="Fulfilled through our white-label SEO partner and folded into the same monthly cycle as your GEO work — not a separate, disconnected line item."
+          description="Delivered by Rank My Services together with our white-label SEO partner, in the same monthly cycle as your GEO work."
         />
 
         <div className="mt-14 divide-y divide-border border-y border-border">

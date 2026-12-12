@@ -60,7 +60,7 @@ const sections: PolicySection[] = [
           citation, AI recommendation, traffic level, number of leads or revenue.
         </p>
         <p>
-          Case studies describe results from specific client campaigns. They are not typical results and not a
+          Case studies describe results from specific campaigns run by our white-label fulfilment partner. They are not typical results and not a
           prediction of yours. Figures marked as samples, illustrations or calculator estimates are examples only.
           Customer reviews reflect each reviewer&rsquo;s own experience.
         </p>

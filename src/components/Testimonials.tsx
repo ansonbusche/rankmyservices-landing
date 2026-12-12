@@ -17,8 +17,8 @@ export function Testimonials() {
           className="mt-20"
           dark
           ids={["commercial-hvac-seo", "landscaping-geo", "tree-lawn-care-paid-search"]}
-          title="Proof from live campaigns, not promises."
-          description="Measured results from real client campaigns across SEO, AI search and paid search. Client names are withheld; results vary by market and account, and past performance doesn't guarantee future results."
+          title="Results from partner-run campaigns"
+          description="Reported results across SEO, AI search and paid search from campaigns run by our white-label fulfilment partner, shared with permission. Client names are withheld; results vary by market and account, and past performance doesn't guarantee future results."
         />
 
         <Reveal delay={200}>
@@ -26,7 +26,8 @@ export function Testimonials() {
             <ShieldCheck className="mt-0.5 size-5 shrink-0 text-signal" />
             <p className="text-[0.92rem] leading-relaxed text-cream-on-dark-soft">
               {BRAND_NAME} designs, builds and optimizes websites and runs SEO, GEO
-              and AEO in-house, using its own research and optimization system. Each
+              and AEO using its own research and optimization system. Some SEO work is carried out
+              with a white-label fulfilment partner. Each
               month we re-check your competitors, measure what changed and plan the
               next round of improvements.
             </p>

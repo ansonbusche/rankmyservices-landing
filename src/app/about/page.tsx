@@ -138,7 +138,7 @@ export default function AboutPage() {
         </div>
         <section className="border-t border-border bg-paper py-20 sm:py-24">
           <div className="container-page">
-            <CaseStudyStrip ids={["roofing-seo", "landscaping-geo", "multi-market-roofing-paid-search"]} title="Results from client campaigns" />
+            <CaseStudyStrip ids={["roofing-seo", "landscaping-geo", "multi-market-roofing-paid-search"]} title="Results from partner-run campaigns" />
           </div>
         </section>
       </main>

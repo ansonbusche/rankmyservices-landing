@@ -16,7 +16,7 @@ const STEPS = [
   },
   {
     title: "Report & review",
-    description: "A plain-English visibility report and a review call at the end of each monthly cycle.",
+    description: "A plain-English report at the end of each monthly cycle, and a call whenever you want one.",
   },
   {
     title: "Compound over time",

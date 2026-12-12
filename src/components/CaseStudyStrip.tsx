@@ -11,8 +11,8 @@ import { cn } from "@/lib/utils";
 // Client names are withheld on the sheets themselves; nothing here adds to them.
 export function CaseStudyStrip({
   ids,
-  title = "Results from live campaigns",
-  description = "Reported results from real client campaigns. Client names are withheld; results vary by market and account, and past performance doesn't guarantee future results.",
+  title = "Results from partner-run campaigns",
+  description = "Reported results from campaigns run by our white-label fulfilment partner, shared with permission. Client names are withheld; results vary by market and account, and past performance doesn't guarantee future results.",
   dark = false,
   headingLevel = "h2",
   className,

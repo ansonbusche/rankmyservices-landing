@@ -188,7 +188,7 @@ export default async function TownPage({ params }: { params: Promise<{ town: str
           <div className="container-page">
             <CaseStudyStrip
               ids={t.caseStudies}
-              description="Reported results from client campaigns in other U.S. markets (locations shown on each sheet). Client names are withheld; results vary by market and account, and past performance doesn't guarantee future results."
+              description="Reported results from campaigns run by our white-label fulfilment partner in other U.S. markets, shared with permission (locations shown on each sheet). Client names are withheld; results vary by market and account, and past performance doesn't guarantee future results."
             />
           </div>
         </section>

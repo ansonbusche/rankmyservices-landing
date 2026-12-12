@@ -283,7 +283,7 @@ export default function UtahPage() {
         </section>
         <section className="border-t border-border bg-paper py-20 sm:py-24">
           <div className="container-page">
-            <CaseStudyStrip ids={["roofing-seo", "plumbing-geo", "landscaping-paid-search"]} description="Reported results from client campaigns in other U.S. markets (locations shown on each sheet). Client names are withheld; results vary by market and account, and past performance doesn't guarantee future results." />
+            <CaseStudyStrip ids={["roofing-seo", "plumbing-geo", "landscaping-paid-search"]} description="Reported results from campaigns run by our white-label fulfilment partner in other U.S. markets, shared with permission (locations shown on each sheet). Client names are withheld; results vary by market and account, and past performance doesn't guarantee future results." />
           </div>
         </section>
       </main>

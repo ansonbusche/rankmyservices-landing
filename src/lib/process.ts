@@ -5,7 +5,7 @@ export const HOW_IT_WORKS = [
   "A short kickoff call, then you give us the website access we need.",
   "We map the searches and AI questions your customers use, and record where you stand today.",
   "Each month we add or improve content, structured data and business information.",
-  "Each month ends with a plain-English report and a review call.",
+  "Each month ends with a plain-English report. If you want to talk it through, we set up a call.",
 ] as const;
 
 // Paid advertising runs differently: a one-time setup, then weekly

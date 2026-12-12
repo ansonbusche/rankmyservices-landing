@@ -36,7 +36,7 @@ const SERVICES = [
     n: "06",
     title: "Monthly Reporting",
     description:
-      "A plain-English report and a review call at the end of every cycle — no vanity metrics.",
+      "A plain-English report at the end of every cycle, and a call whenever you want to talk it through.",
   },
 ];
 
