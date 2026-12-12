@@ -51,7 +51,7 @@ export function IndustryExamples() {
 
         <Reveal delay={200}>
           <p className="mx-auto mt-12 max-w-xl text-center text-[1.05rem] font-medium leading-snug text-ink">
-            People asking questions like these are usually ready to hire.
+            People asking questions like these are often close to hiring.
           </p>
         </Reveal>
       </div>

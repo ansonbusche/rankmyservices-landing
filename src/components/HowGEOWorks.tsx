@@ -25,7 +25,7 @@ export function HowGEOWorks() {
         <div className="max-w-2xl">
           <Reveal>
             <h2 className="font-display text-[2.1rem] font-bold leading-[1.05] tracking-tight text-ink sm:text-[2.85rem]">
-              There is no paid ranking on ChatGPT.
+              You can&rsquo;t pay to be named in ChatGPT&rsquo;s answers.
               <br />
               You can make your business easier for AI to{" "}
               <span className="font-bold text-signal">trust and recommend.</span>

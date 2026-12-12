@@ -73,9 +73,9 @@ export function SEOvsGEO() {
           <p className="mx-auto mt-14 max-w-xl text-center text-[1.15rem] font-medium leading-snug text-ink">
             SEO helps search engines find and rank your pages.
             <br />
-            GEO helps AI assistants understand your business well enough to recommend it.
+            GEO helps AI assistants understand your business and describe it accurately.
             <br />
-            <span className="text-signal">We work on both in the same monthly cycle.</span>
+            <span className="text-signal">Both run in the same monthly cycle.</span>
           </p>
         </Reveal>
 

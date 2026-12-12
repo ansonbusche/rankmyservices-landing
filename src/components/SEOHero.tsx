@@ -37,8 +37,8 @@ export function SEOHero() {
           <p className="mt-6 max-w-xl text-[1.1rem] leading-relaxed text-cream-on-dark-soft">
             Full SEO (technical, on-page, local, content and citations),
             delivered by Rank My Services together with our white-label SEO
-            partner, alongside our GEO work. One plan and one monthly cycle
-            for both Google and AI search.
+            partner, alongside our GEO work. One monthly cycle for both Google
+            and AI search.
           </p>
 
           <Reveal delay={240}>
