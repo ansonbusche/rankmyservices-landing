@@ -81,7 +81,7 @@ export function ServiceDetail({ service }: { service: ServiceCategory }) {
               Straightforward plans, no surprises.
             </h2>
             <p className="mt-3 text-[0.98rem] leading-relaxed text-ink-soft">
-              Current {service.label} plans and what each one covers.
+              {service.tiers.length === 1 ? `The ${service.label} plan and what it covers.` : `Current ${service.label} plans and what each one covers.`}
             </p>
           </div>
 

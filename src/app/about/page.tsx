@@ -74,9 +74,9 @@ export default function AboutPage() {
             </p>
             <p>
               We combine SEO, GEO and AEO with competitive research, website optimization and ongoing
-              performance analysis. Our RankMaster framework organizes that work: it tracks the
-              searches that matter to each client, the competitors that show up for them, and the
-              improvements worth making next. We work with businesses across Utah and the rest of the
+              performance analysis. We keep a working list for each client: the searches that
+              matter, the competitors that show up for them, and the improvements worth making
+              next. We work with businesses across Utah and the rest of the
               United States, and all of our work is delivered remotely.
             </p>
 

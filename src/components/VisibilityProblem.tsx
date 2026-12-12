@@ -85,8 +85,8 @@ export function VisibilityProblem() {
             <div className="mt-8 flex items-start gap-3 rounded-xl border border-border bg-paper-alt p-5">
               <AlertTriangle className="mt-0.5 size-5 shrink-0 text-signal" />
               <p className="text-[0.92rem] leading-relaxed text-ink-soft">
-                Most business owners can name their top 3 Google competitors.
-                Almost none can name who AI is recommending instead of them.
+                You probably know your top Google competitors. Do you know who
+                AI recommends instead of you?
               </p>
             </div>
           </Reveal>

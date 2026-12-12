@@ -465,7 +465,7 @@ export const SERVICES: ServiceCategory[] = [
       "Fresh creatives every month",
       "Custom & lookalike audience setup",
       "Advantage+ campaign testing",
-      "A/B tested copy and creative",
+      "A/B tested copy and creative (Advanced and Pro)",
     ],
     caseStudies: [
       {
