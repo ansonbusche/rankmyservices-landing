@@ -63,7 +63,12 @@ export const BUSINESS_HOURS = {
 export const REPLY_PROMISE = "We reply within one business day.";
 
 export const GBP_URL = "https://www.google.com/maps?cid=6911365878538925676"; // fact gbp-profile
-export const COMPANY_PROFILES = [{ label: "Google Business Profile", href: GBP_URL }] as const;
+// Facebook Page "Rank My Services" (Page ID 61597209609625), created by the owner 2026-12-09.
+export const FACEBOOK_URL = "https://www.facebook.com/people/Rank-My-Services/61597209609625/";
+export const COMPANY_PROFILES = [
+  { label: "Google Business Profile", href: GBP_URL },
+  { label: "Facebook", href: FACEBOOK_URL },
+] as const;
 
 // Date of the last substantive content release. Used for sitemap lastmod so
 // crawlers see a real change date instead of "now" on every build.

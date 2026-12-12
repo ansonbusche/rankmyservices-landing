@@ -21,6 +21,7 @@ export function ChatWidget() {
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState<Message[]>([GREETING]);
   const [input, setInput] = useState("");
+  const [trap, setTrap] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const listRef = useRef<HTMLDivElement>(null);
@@ -58,7 +59,7 @@ export function ChatWidget() {
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     const text = input.trim();
-    if (!text || loading) return;
+    if (!text || loading || trap) return;
 
     const next = [...messages, { role: "user" as const, content: text }];
     setMessages(next);
@@ -162,7 +163,19 @@ export function ChatWidget() {
           )}
         </div>
 
-        <form onSubmit={handleSubmit} className="flex items-center gap-2 border-t border-border-on-dark p-3">
+        <form onSubmit={handleSubmit} className="border-t border-border-on-dark">
+          {/* Anti-spam trap: invisible to people and to screen readers; bots that fill it are ignored. */}
+          <input
+            type="text"
+            name="bot-field"
+            tabIndex={-1}
+            autoComplete="off"
+            aria-hidden="true"
+            className="hidden"
+            value={trap}
+            onChange={(e) => setTrap(e.target.value)}
+          />
+          <div className="flex items-center gap-2 p-3">
           <label htmlFor="chat-question" className="sr-only">
             Your question for the assistant
           </label>
@@ -186,8 +199,8 @@ export function ChatWidget() {
           >
             <Send className="size-4" />
           </button>
-        </form>
-        <p className="border-t border-border-on-dark px-4 py-2 text-[0.72rem] leading-snug text-cream-on-dark-soft">
+          </div>
+          <p className="border-t border-border-on-dark px-4 py-2 text-[0.72rem] leading-snug text-cream-on-dark-soft">
           Your messages are sent to an AI provider (Anthropic) to write the answers, which can be wrong. Don&rsquo;t
           share personal details here. See our{" "}
           <Link href="/privacy" className="underline underline-offset-2 hover:text-cream-on-dark">
@@ -195,6 +208,8 @@ export function ChatWidget() {
           </Link>
           .
         </p>
+        </form>
+
       </div>
     </>
   );

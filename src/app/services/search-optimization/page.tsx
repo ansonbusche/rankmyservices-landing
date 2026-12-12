@@ -8,7 +8,7 @@ import { BookingCTA } from "@/components/BookingCTA";
 import { StickyMobileCta } from "@/components/StickyMobileCta";
 import { ServiceTabs } from "@/components/services/ServiceTabs";
 import { PlanCard } from "@/components/services/PlanCard";
-import { PricingTabs } from "@/components/services/PricingTabs";
+import { PlanSections } from "@/components/services/PlanSections";
 import { FoundationNote } from "@/components/services/FoundationNote";
 import { PlanComparison } from "@/components/services/PlanComparison";
 import { RecurringProcess } from "@/components/services/RecurringProcess";
@@ -200,10 +200,11 @@ export default function SearchOptimizationHub() {
         <section className="border-b border-night-soft bg-night pb-14 pt-14 sm:pb-16 sm:pt-16">
           <div className="container-page">
             <span className="text-[0.78rem] font-semibold uppercase tracking-[0.14em] text-signal sm:text-[0.72rem]">
-              SEO, GEO &amp; AEO Plans
+              Plans and pricing
             </span>
             <h1 className="mt-3 max-w-4xl font-display text-[2.3rem] font-bold leading-[1.04] tracking-tight text-cream-on-dark sm:text-[3.4rem]">
-              Rank Higher. Get Discovered.{" "}
+              SEO, GEO &amp; AEO Plans:{" "}
+              <span className="block sm:inline">Rank Higher. Get Discovered.</span>{" "}
               <span className="text-signal">Become the Answer.</span>
             </h1>
             <p className="mt-5 max-w-2xl text-[1.15rem] leading-relaxed text-cream-on-dark">
@@ -266,7 +267,7 @@ export default function SearchOptimizationHub() {
                 foundation twice.
               </p>
             </div>
-            <PricingTabs tabs={tabs} defaultId="full-stack" label="Choose how to buy" />
+            <PlanSections sections={tabs} label="Jump to a plan group" />
             <ScopeNote>
               <strong className="font-semibold text-ink">Scope: </strong>
               {NO_GUARANTEE}
