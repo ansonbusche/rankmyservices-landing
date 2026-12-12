@@ -188,12 +188,12 @@ export const TOWNS: Town[] = [
     county: "Salt Lake County",
     where: "Utah's capital and largest city, the Salt Lake County seat",
     intro:
-      "Salt Lake City is Utah's most competitive local search market. We help service businesses in Salt Lake City compete on Google and get recommended by AI assistants like ChatGPT, Gemini and Perplexity.",
+      "Salt Lake City is Utah's most competitive local search market. We help service businesses there compete on Google and get recommended by AI assistants like ChatGPT, Gemini and Perplexity.",
     local:
-      "In Salt Lake City, most service categories have dozens of competitors, and many customers search by neighborhood as well as by city. Winning more of those searches takes clear service pages, accurate business information everywhere it appears, and answers that AI tools can quote.",
+      "Most service categories in the capital have dozens of competitors, and many customers search by neighborhood as well as by city. Winning more of those searches takes clear service pages, accurate business information everywhere it appears, and answers that AI tools can quote.",
     nearby: ["sandy", "south-jordan", "draper", "ogden"],
     faqs: [
-      { q: "Do you offer SEO in Salt Lake City?", a: "Yes. We work with service businesses in Salt Lake City and throughout Utah. Our SEO plans are scoped by market size, and competitive metro markets like Salt Lake City often fit the Regional Growth or Market Authority plan." },
+      { q: "Do you offer SEO in Salt Lake City?", a: "Yes. We work with service businesses in Salt Lake City and throughout Utah. Our SEO plans are scoped by market size, and a competitive metro market like this one often fits the Regional Growth or Market Authority plan." },
       { q: "Is Salt Lake City too competitive for AI search?", a: "Competition matters, but AI assistants weigh clear, consistent and well-supported information, not just size. We make sure what AI tools find about your business is accurate and easy to cite." },
     ],
     caseStudies: ["commercial-hvac-seo", "roofing-geo", "multi-market-roofing-paid-search"],

@@ -9,6 +9,7 @@ import { ServiceTabs } from "@/components/services/ServiceTabs";
 import { SERVICES, getServiceBySlug } from "@/lib/servicesData";
 import type { ServiceCategory } from "@/lib/servicesData";
 import { pageMetadata } from "@/lib/seo";
+import { HowItWorks, LeadQuestion } from "@/components/HowItWorks";
 import { QaList } from "@/components/services/QaList";
 import { faqPageNode } from "@/lib/qa";
 import { serviceFaqs } from "@/lib/service-faqs";
@@ -89,13 +90,15 @@ export default async function ServiceDetailPage({
       <main id="main" className="flex-1 pt-[72px]">
         <ServiceTabs activeSlug={service.slug} />
         <ServiceDetail service={service} />
-        {faqs.length > 0 && (
+        {faqs.length > 0 && <LeadQuestion q={faqs[0].q} a={faqs[0].a} />}
+        <HowItWorks service={service.label} />
+        {faqs.length > 1 && (
           <section className="border-b border-border bg-paper py-20 sm:py-24">
             <div className="container-page">
               <h2 className="mb-10 max-w-2xl font-display text-[1.7rem] font-bold tracking-tight text-ink sm:text-[2.1rem]">
-                {service.label} questions, answered
+                More {service.label} questions, answered
               </h2>
-              <QaList items={faqs} />
+              <QaList items={faqs.slice(1)} />
             </div>
           </section>
         )}

@@ -13,6 +13,7 @@ import { GUIDES } from "@/lib/guides";
 import { TOWNS } from "@/lib/towns";
 import { AMERICAN_FORK_FACT, AMERICAN_FORK_FAQS, UTAH_COUNTY_AREAS, faqPageNode } from "@/lib/qa";
 import { pageMetadata } from "@/lib/seo";
+import { HowItWorks } from "@/components/HowItWorks";
 import { JsonLd, americanForkServiceSchema, breadcrumbSchema, graph, webPageSchema } from "@/lib/schema";
 
 // American Fork is the company's real base (fact base-american-fork, city only), so this is one genuine
@@ -22,7 +23,7 @@ import { JsonLd, americanForkServiceSchema, breadcrumbSchema, graph, webPageSche
 // reviews or rankings.
 
 const PATH = "/american-fork";
-const title = "American Fork SEO & AI Search Agency";
+const title = "American Fork SEO & AI Search Optimization Agency";
 const description =
   "Rank My Services is an SEO, GEO and AEO agency based in American Fork, Utah, helping Utah County service businesses rank on Google and get recommended by AI.";
 
@@ -56,7 +57,7 @@ export default function AmericanForkPage() {
               American Fork, Utah
             </span>
             <h1 className="mt-3 max-w-4xl font-display text-[2.3rem] font-bold leading-[1.04] tracking-tight text-cream-on-dark sm:text-[3.4rem]">
-              SEO and AI search agency in <span className="text-signal">American Fork, Utah</span>
+              SEO and AI search optimization agency in <span className="text-signal">American Fork, Utah</span>
             </h1>
             <p className="mt-5 max-w-2xl text-[1.05rem] leading-relaxed text-cream-on-dark-soft">{AMERICAN_FORK_FACT}</p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -169,6 +170,8 @@ export default function AmericanForkPage() {
             </ul>
           </div>
         </section>
+
+        <HowItWorks />
 
         <section className="border-b border-border bg-paper py-20 sm:py-24">
           <div className="container-page">

@@ -29,6 +29,7 @@ import {
   savings,
 } from "@/lib/plans";
 import { pageMetadata } from "@/lib/seo";
+import { HowItWorks, LeadQuestion } from "@/components/HowItWorks";
 import { JsonLd, breadcrumbSchema, graph, hubServiceSchema, webPageSchema } from "@/lib/schema";
 
 const PATH = "/services/search-optimization";
@@ -197,8 +198,8 @@ export default function SearchOptimizationHub() {
               The next generation of search
             </span>
             <h1 className="mt-3 max-w-4xl font-display text-[2.3rem] font-bold leading-[1.04] tracking-tight text-cream-on-dark sm:text-[3.4rem]">
-              Rank Higher. Be Discovered.{" "}
-              <span className="text-signal">Become the Answer.</span>
+              SEO, GEO and AEO plans:{" "}
+              <span className="text-signal">rank higher, be discovered, become the answer.</span>
             </h1>
             <p className="mt-5 max-w-2xl text-[1.05rem] leading-relaxed text-cream-on-dark-soft">
               {HUB_FACT}
@@ -310,11 +311,13 @@ export default function SearchOptimizationHub() {
           </div>
         </section>
 
+        <HowItWorks />
+        <LeadQuestion q={HUB_FAQS[0].q} a={HUB_FAQS[0].a} />
         <section className="border-b border-border bg-paper py-20 sm:py-24">
           <div className="container-page">
             <div className="mb-10 max-w-2xl">
               <h2 className="font-display text-[1.7rem] font-bold tracking-tight text-ink sm:text-[2.1rem]">
-                SEO and AI search questions, answered
+                More SEO and AI search questions, answered
               </h2>
               <p className="mt-3 text-[0.98rem] leading-relaxed text-ink-soft">
                 Working with a Utah business?{" "}
@@ -332,7 +335,7 @@ export default function SearchOptimizationHub() {
                 .
               </p>
             </div>
-            <QaList items={HUB_FAQS} id="questions" />
+            <QaList items={HUB_FAQS.slice(1)} id="questions" />
           </div>
         </section>
         <section className="border-t border-border bg-paper py-20 sm:py-24">

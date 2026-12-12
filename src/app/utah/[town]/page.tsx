@@ -13,6 +13,7 @@ import { BUSINESS_HOURS, GBP_URL, PHONE_DISPLAY, PHONE_E164, REPLY_PROMISE } fro
 import { TOWNS, sharedTownFaqs, townBySlug, townHref, townName } from "@/lib/towns";
 import { faqPageNode } from "@/lib/qa";
 import { pageMetadata } from "@/lib/seo";
+import { HOW_IT_WORKS } from "@/lib/process";
 import { JsonLd, breadcrumbSchema, graph, townServiceSchema, webPageSchema } from "@/lib/schema";
 
 // Utah town pages. See src/lib/towns.ts for the facts each page may use.
@@ -24,8 +25,8 @@ export function generateStaticParams() {
 }
 
 const meta = (name: string) => ({
-  title: `SEO & AI Search in ${name}, Utah`,
-  description: `Rank My Services helps ${name}, Utah service businesses rank on Google and get recommended by ChatGPT, Gemini and Perplexity. Published prices, remote delivery.`,
+  title: `SEO & AI Search Optimization in ${name}, Utah`,
+  description: `Rank My Services helps ${name}, Utah service businesses rank on Google and get recommended by AI assistants. Published prices, remote delivery.`,
 });
 
 export async function generateMetadata({ params }: { params: Promise<{ town: string }> }): Promise<Metadata> {
@@ -71,7 +72,7 @@ export default async function TownPage({ params }: { params: Promise<{ town: str
               {t.name}, Utah &middot; {t.county}
             </span>
             <h1 className="mt-3 max-w-4xl font-display text-[2.3rem] font-bold leading-[1.04] tracking-tight text-cream-on-dark sm:text-[3.4rem]">
-              SEO and AI search for businesses in <span className="text-signal">{t.name}, Utah</span>
+              SEO and AI search optimization for businesses in <span className="text-signal">{t.name}, Utah</span>
             </h1>
             <p className="mt-5 max-w-2xl text-[1.05rem] leading-relaxed text-cream-on-dark-soft">{t.intro}</p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -104,8 +105,13 @@ export default async function TownPage({ params }: { params: Promise<{ town: str
                 {t.name} is {t.where}. {t.local}
               </p>
               <h2 className="mt-10 font-display text-[1.4rem] font-bold tracking-tight text-ink sm:text-[1.6rem]">
-                Plans for {t.name} businesses
+                How much does SEO cost in {t.name}, Utah?
               </h2>
+              <p className="mt-3 text-[0.98rem] leading-relaxed text-ink-soft">
+                SEO starts at {fmtUsd(SEO_PRICES.local)} a month, GEO + AEO is {fmtUsd(GEO_PRICE)} a month, and the
+                Full Search Stack starts at {fmtUsd(STACK_PRICES.local)} a month. The price depends on how many
+                markets you compete in, not on the town you are based in.
+              </p>
               <ul className="mt-5 flex flex-col gap-4">
                 {PLANS.map((p) => (
                   <li key={p.name} className="rounded-2xl glass p-5">
@@ -123,11 +129,15 @@ export default async function TownPage({ params }: { params: Promise<{ town: str
             </div>
             <div className="flex flex-col gap-6">
               <div className="rounded-2xl glass p-6 sm:p-8">
-                <h2 className="font-display text-[1.25rem] font-bold text-ink">How we work with {t.name} businesses</h2>
+                <h2 className="font-display text-[1.25rem] font-bold text-ink">How it works</h2>
+                <ol className="mt-3 list-decimal space-y-2 pl-5 text-[0.9rem] leading-relaxed text-ink-soft">
+                  {HOW_IT_WORKS.map((s) => (
+                    <li key={s}>{s}</li>
+                  ))}
+                </ol>
                 <p className="mt-3 text-[0.9rem] leading-relaxed text-ink-soft">
-                  We&rsquo;re based in American Fork, Utah, and deliver every plan remotely by video call, phone
-                  and email, anywhere in Utah and the United States. You get the same published prices and the
-                  same monthly report as every client.
+                  Rank My Services is based in American Fork, Utah, and delivers every plan remotely by video call,
+                  phone and email. You get the same published prices and the same monthly report as every client.
                 </p>
                 <a
                   href={GBP_URL}
