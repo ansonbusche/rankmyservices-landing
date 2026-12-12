@@ -10,7 +10,7 @@ import { SITE_URL } from "@/lib/config";
 export type QA = { q: string; a: string };
 
 export const HUB_FACT =
-  "RankMyServices is an SEO and AI search agency for established service businesses. We offer three monthly plans: traditional SEO for Google Search and local results, GEO + AEO for AI assistants such as ChatGPT, Gemini and Perplexity, and a Full Search Stack that combines both on one shared foundation.";
+  "Rank My Services is an SEO and AI search agency for established service businesses. We offer three monthly plans: traditional SEO for Google Search and local results, GEO + AEO for AI assistants such as ChatGPT, Gemini and Perplexity, and a Full Search Stack that combines both on one shared foundation.";
 
 export const HUB_FAQS: QA[] = [
   {
@@ -40,7 +40,7 @@ export const HUB_FAQS: QA[] = [
 ];
 
 export const UTAH_FACT =
-  "Based in American Fork, Utah, RankMyServices helps Utah service businesses get found on Google and recommended by AI assistants. We offer SEO, GEO + AEO and a combined Full Search Stack at the same published monthly prices for every client, Utah included.";
+  "Based in American Fork, Utah, Rank My Services helps Utah service businesses get found on Google and recommended by AI assistants. We offer SEO, GEO + AEO and a combined Full Search Stack at the same published monthly prices for every client, Utah included.";
 
 export const UTAH_FAQS: QA[] = [
   {
@@ -66,7 +66,7 @@ export const UTAH_FAQS: QA[] = [
 ];
 
 export const AMERICAN_FORK_FACT =
-  "RankMyServices.io is an SEO, GEO and AEO agency based in American Fork, Utah. We help service businesses in American Fork and across Utah County get found on Google and recommended by AI assistants such as ChatGPT, Gemini and Perplexity.";
+  "Rank My Services is an SEO, GEO and AEO agency based in American Fork, Utah. We help service businesses in American Fork and across Utah County get found on Google and recommended by AI assistants such as ChatGPT, Gemini and Perplexity.";
 
 // Utah County communities inside the owner-approved Utah service area (fact service-area-utah).
 export const UTAH_COUNTY_AREAS = [
@@ -77,7 +77,7 @@ export const UTAH_COUNTY_AREAS = [
 export const AMERICAN_FORK_FAQS: QA[] = [
   {
     q: "Is there an SEO and AI search agency based in American Fork, Utah?",
-    a: "Yes. RankMyServices.io is based in American Fork, Utah. We offer SEO, GEO + AEO (AI search optimization) and a combined Full Search Stack for service businesses, at the same published monthly prices for every client.",
+    a: "Yes. Rank My Services is based in American Fork, Utah. We offer SEO, GEO + AEO (AI search optimization) and a combined Full Search Stack for service businesses, at the same published monthly prices for every client.",
   },
   {
     q: "Can you help my American Fork business show up in ChatGPT and other AI assistants?",
@@ -92,8 +92,8 @@ export const AMERICAN_FORK_FAQS: QA[] = [
     a: `The same as for any client: SEO from ${fmtUsd(SEO_PRICES.local)} per month, GEO + AEO at ${fmtUsd(GEO_PRICE)} per month, and the Full Search Stack from ${fmtUsd(STACK_PRICES.local)} per month. Plans differ by market scope and monthly content.`,
   },
   {
-    q: "Is RankMyServices.io the same company as RankMyServices.com?",
-    a: "No. RankMyServices.io is the SEO, GEO and AEO agency based in American Fork, Utah, at rankmyservices.io. It is not affiliated with other businesses that use a similar name, including RankMyServices.com.",
+    q: "Is Rank My Services at rankmyservices.io the same company as rankmyservices.com?",
+    a: "No. Rank My Services is the SEO, GEO and AEO agency based in American Fork, Utah, at rankmyservices.io. It is not affiliated with other businesses that use a similar name, including rankmyservices.com.",
   },
 ];
 

@@ -35,7 +35,7 @@ export default function SEOPage() {
       />
       <JsonLd data={faqSchema} />
       <Navbar />
-      <main className="flex-1">
+      <main id="main" className="flex-1">
         <SEOHero />
         <SEOvsGEO />
         <SEOServices />

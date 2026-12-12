@@ -45,7 +45,7 @@ export default function Home() {
       <JsonLd data={faqSchema} />
       <ScrollProgress />
       <Navbar />
-      <main className="flex-1">
+      <main id="main" className="flex-1">
         <Hero />
         <MarqueeStrip />
         <StatsRow />

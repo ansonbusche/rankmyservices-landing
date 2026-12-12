@@ -37,7 +37,7 @@ export function Hero() {
           </h1>
 
           <p className="mt-6 max-w-xl text-[1.1rem] leading-relaxed text-cream-on-dark-soft">
-              RankMyServices is an SEO and AI search agency for established
+              Rank My Services is an SEO and AI search agency for established
               service businesses. We help you rank in Google and get
               recommended by ChatGPT, Claude, Gemini, and Perplexity.
           </p>

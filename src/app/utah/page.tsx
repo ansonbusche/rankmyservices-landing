@@ -101,7 +101,7 @@ export default function UtahPage() {
         )}
       />
       <Navbar hub />
-      <main className="flex-1 pt-[72px]">
+      <main id="main" className="flex-1 pt-[72px]">
         <section className="border-b border-night-soft bg-night pb-14 pt-14 sm:pb-16 sm:pt-16">
           <div className="container-page">
             <span className="text-[0.78rem] font-semibold uppercase tracking-[0.14em] text-signal sm:text-[0.72rem]">

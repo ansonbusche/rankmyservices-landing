@@ -24,7 +24,7 @@ export default function FAQPage() {
       <JsonLd data={faqSchema} />
       <JsonLd data={graph(breadcrumbSchema([{ name: "FAQ", path: "/faq" }]))} />
       <Navbar light />
-      <main className="flex-1 bg-paper pb-24 pt-40 sm:pt-48">
+      <main id="main" className="flex-1 bg-paper pb-24 pt-40 sm:pt-48">
         <div className="container-page max-w-3xl">
           <h1 className="font-display text-[2.2rem] font-bold tracking-tight text-ink sm:text-[2.8rem]">
             Frequently asked questions

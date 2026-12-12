@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { BRAND_NAME, BUSINESS_HOURS, COMPANY_PROFILES } from "@/lib/config";
+import { BRAND_NAME, BRAND_WORDMARK, BUSINESS_HOURS, COMPANY_PROFILES, PHONE_DISPLAY, TEL_HREF } from "@/lib/config";
 
 export function Footer() {
   const year = new Date().getFullYear();
@@ -12,7 +12,7 @@ export function Footer() {
             <span className="flex size-7 items-center justify-center rounded-full bg-signal text-[0.65rem] font-black text-ink">
               R
             </span>
-            <span className="font-display text-[1rem] font-extrabold tracking-tight">{BRAND_NAME}</span>
+            <span className="font-display text-[1rem] font-extrabold tracking-tight">{BRAND_WORDMARK}</span>
           </div>
 
           <div className="-my-1 flex flex-wrap items-center gap-x-6 text-[0.9rem] text-cream-on-dark-soft sm:text-[0.85rem]">
@@ -26,6 +26,7 @@ export function Footer() {
             <Link href="/about" className="py-2 hover:text-cream-on-dark">About</Link>
             <Link href="/privacy" className="py-2 hover:text-cream-on-dark">Privacy Policy</Link>
             <Link href="/terms" className="py-2 hover:text-cream-on-dark">Terms</Link>
+            <Link href="/cookie-policy" className="py-2 hover:text-cream-on-dark">Cookie Policy</Link>
             <Link href="/contact" className="py-2 hover:text-cream-on-dark">Contact</Link>
             {COMPANY_PROFILES.map((p) => (
               <a
@@ -48,7 +49,8 @@ export function Footer() {
             placement or rankings on third-party AI platforms.
           </p>
           <p className="mt-3 text-[0.78rem] text-cream-on-dark-soft">
-            &copy; {year} {BRAND_NAME}.io &middot; American Fork, Utah &middot; {BUSINESS_HOURS.display}. All rights reserved.
+            &copy; {year} {BRAND_NAME} &middot; American Fork, Utah &middot;{" "}
+            <a href={TEL_HREF} className="hover:text-cream-on-dark">{PHONE_DISPLAY}</a> &middot; {BUSINESS_HOURS.display}. All rights reserved.
           </p>
         </div>
       </div>

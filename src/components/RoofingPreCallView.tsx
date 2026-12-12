@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Play, Radio, Volume2, VolumeX } from "lucide-react";
-import { BRAND_NAME, CALENDLY_URL } from "@/lib/config";
+import { BRAND_NAME, BRAND_WORDMARK, CALENDLY_URL } from "@/lib/config";
 import { trackEvent } from "@/lib/analytics";
 import { Reveal } from "@/components/ui/Reveal";
 
@@ -110,13 +110,13 @@ export function RoofingPreCallView() {
               <Radio className="size-4" strokeWidth={2.5} />
             </span>
             <span className="font-display text-[1.05rem] font-bold tracking-tight">
-              {BRAND_NAME}
+              {BRAND_WORDMARK}
             </span>
           </span>
         </div>
       </header>
 
-      <main className="bg-night">
+      <main id="main" className="bg-night">
         <section className="pb-6 pt-14 text-center">
           <div className="container-page mx-auto max-w-2xl">
             <Reveal>

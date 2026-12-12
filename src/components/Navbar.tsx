@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
-import { BRAND_NAME, NAV_LINKS, PRIMARY_CTA_SHORT, SERVICE_NAV } from "@/lib/config";
+import { BRAND_WORDMARK, NAV_LINKS, PRIMARY_CTA_SHORT, SERVICE_NAV } from "@/lib/config";
 import { CtaLink } from "@/components/ui/CtaLink";
 import { cn } from "@/lib/utils";
 
@@ -72,7 +72,7 @@ export function Navbar({
             R
           </span>
           <span className="font-display text-[1.05rem] font-extrabold tracking-tight">
-            {BRAND_NAME}
+            {BRAND_WORDMARK}
           </span>
         </Link>
 

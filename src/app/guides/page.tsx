@@ -38,7 +38,7 @@ export default function GuidesIndex() {
         )}
       />
       <Navbar light />
-      <main className="flex-1 pt-[72px]">
+      <main id="main" className="flex-1 pt-[72px]">
         <section className="border-b border-border bg-paper-alt pb-12 pt-14 sm:pt-16">
           <div className="container-page max-w-3xl">
             <h1 className="font-display text-[2.2rem] font-bold leading-[1.06] tracking-tight text-ink sm:text-[3rem]">

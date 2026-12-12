@@ -84,7 +84,7 @@ export function VideoPanel() {
         <button
           type="button"
           onClick={playWithSound}
-          aria-label="Play the RankMyServices explainer"
+          aria-label="Play the Rank My Services explainer"
           className="group absolute inset-0 flex items-center justify-center bg-night/25 transition-colors hover:bg-night/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
         >
           <span

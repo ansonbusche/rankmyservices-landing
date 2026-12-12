@@ -15,7 +15,7 @@ export default function ConfirmedPage() {
     <>
       <MetaPixel />
       <FunnelHeader />
-      <main className="flex-1 bg-night pb-24 pt-28">
+      <main id="main" className="flex-1 bg-night pb-24 pt-28">
         <div className="container-page max-w-2xl">
           <ConfirmedDetails />
         </div>

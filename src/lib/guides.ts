@@ -326,7 +326,7 @@ export const GUIDES: Guide[] = [
     sources: [GOOGLE_HELPFUL, GOOGLE_GBP],
     related: [
       { label: "How much SEO costs in Utah", href: "/guides/seo-cost" },
-      { label: "About RankMyServices", href: "/about" },
+      { label: "About Rank My Services", href: "/about" },
       { label: "SEO, GEO and AEO in Utah", href: "/utah" },
     ],
   },

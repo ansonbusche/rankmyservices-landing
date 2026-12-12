@@ -70,7 +70,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
         )}
       />
       <Navbar light />
-      <main className="flex-1 pt-[72px]">
+      <main id="main" className="flex-1 pt-[72px]">
         <article>
           <header className="border-b border-border bg-paper-alt pb-12 pt-14 sm:pb-14 sm:pt-16">
             <div className="container-page max-w-3xl">

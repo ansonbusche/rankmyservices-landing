@@ -6,6 +6,7 @@ import { JsonLd, siteGraph } from "@/lib/schema";
 import { OG_IMAGE } from "@/lib/seo";
 import { ChatWidget } from "@/components/ChatWidget";
 import { HideOnFunnel } from "@/components/HideOnFunnel";
+import { Analytics } from "@/components/Analytics";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -86,8 +87,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${inter.variable} ${archivo.variable} ${ibmPlexMono.variable} h-full`}
     >
       <body className="min-h-full flex flex-col bg-paper text-ink font-sans">
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-white focus:px-5 focus:py-3 focus:text-sm focus:font-semibold focus:text-ink focus:shadow-lg"
+        >
+          Skip to main content
+        </a>
         <JsonLd data={siteGraph} />
         {children}
+        <Analytics />
         <HideOnFunnel>
           <ChatWidget />
           <a

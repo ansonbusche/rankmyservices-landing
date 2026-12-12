@@ -4,20 +4,24 @@ import { useInView } from "@/hooks/useInView";
 import { useCountUp } from "@/hooks/useCountUp";
 import { cn } from "@/lib/utils";
 
+// Every figure here is a fact already published elsewhere on the site
+// (plans.ts, REPLY_PROMISE). No performance or tracking claims.
 const STATS = [
-  { value: 4, suffix: "", label: "AI platforms tracked monthly" },
-  { value: 50, suffix: "", label: "High-intent prompts per audit" },
-  { value: 12, suffix: "mo", label: "To full campaign maturity" },
+  { value: 3, suffix: "", label: "SEO plans, priced by market scope" },
+  { value: 985, prefix: "$", suffix: "/mo", label: "GEO + AEO plan, one published price" },
+  { value: 1, suffix: " day", label: "Business day to get a reply" },
   { value: 2, suffix: "-in-1", label: "SEO and GEO, same cycle" },
 ];
 
 function Stat({
   value,
+  prefix = "",
   suffix,
   label,
   index,
 }: {
   value: number;
+  prefix?: string;
   suffix: string;
   label: string;
   index: number;
@@ -41,6 +45,7 @@ function Stat({
       className={cn("border-border p-7 text-left sm:p-8", BORDER_RECIPES[index])}
     >
       <div className="font-display text-[2rem] font-black tabular-nums text-ink sm:text-[2.4rem]">
+        {prefix}
         {count}
         {suffix}
       </div>

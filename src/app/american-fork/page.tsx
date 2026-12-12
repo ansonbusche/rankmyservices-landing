@@ -24,7 +24,7 @@ import { JsonLd, americanForkServiceSchema, breadcrumbSchema, graph, webPageSche
 const PATH = "/american-fork";
 const title = "American Fork SEO & AI Search Agency";
 const description =
-  "RankMyServices.io is an SEO, GEO and AEO agency based in American Fork, Utah, helping Utah County service businesses rank on Google and get recommended by AI.";
+  "Rank My Services is an SEO, GEO and AEO agency based in American Fork, Utah, helping Utah County service businesses rank on Google and get recommended by AI.";
 
 export const metadata: Metadata = pageMetadata({ path: PATH, title, description });
 
@@ -49,7 +49,7 @@ export default function AmericanForkPage() {
         )}
       />
       <Navbar hub />
-      <main className="flex-1 pt-[72px]">
+      <main id="main" className="flex-1 pt-[72px]">
         <section className="border-b border-night-soft bg-night pb-14 pt-14 sm:pb-16 sm:pt-16">
           <div className="container-page">
             <span className="text-[0.78rem] font-semibold uppercase tracking-[0.14em] text-signal sm:text-[0.72rem]">
@@ -131,10 +131,10 @@ export default function AmericanForkPage() {
                 </p>
               </div>
               <div className="rounded-2xl glass p-6 sm:p-8">
-                <h2 className="font-display text-[1.25rem] font-bold text-ink">Which RankMyServices?</h2>
+                <h2 className="font-display text-[1.25rem] font-bold text-ink">Which Rank My Services?</h2>
                 <p className="mt-3 text-[0.9rem] leading-relaxed text-ink-soft">
-                  RankMyServices.io is the American Fork, Utah agency at rankmyservices.io. We are not affiliated
-                  with other businesses that use a similar name, including RankMyServices.com.
+                  Rank My Services is the American Fork, Utah agency at rankmyservices.io. We are not affiliated
+                  with other businesses that use a similar name, including rankmyservices.com.
                 </p>
                 <a
                   href={GBP_URL}

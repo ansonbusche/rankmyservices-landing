@@ -29,7 +29,42 @@ interface ChatMessage {
   content: string;
 }
 
+// Best-effort abuse limit. Serverless instances do not share memory, so this
+// caps bursts per instance; the hard cap is the spending limit set on the
+// Anthropic account (owner step, see docs/DEC-15-MASTER-CHECKLIST.md J13).
+const WINDOW_MS = 10 * 60 * 1000;
+const MAX_PER_WINDOW = 20;
+const hits = new Map<string, number[]>();
+
+function rateLimited(ip: string) {
+  const now = Date.now();
+  const recent = (hits.get(ip) ?? []).filter((t) => now - t < WINDOW_MS);
+  recent.push(now);
+  hits.set(ip, recent);
+  if (hits.size > 5000) hits.clear();
+  return recent.length > MAX_PER_WINDOW;
+}
+
 export async function POST(req: Request) {
+  // Only this site's own pages may call the assistant.
+  const origin = req.headers.get("origin");
+  if (origin && process.env.NODE_ENV === "production") {
+    const host = new URL(origin).host;
+    // The live site, plus Netlify deploy previews of it.
+    if (host !== new URL(SITE_URL).host && !host.endsWith(".netlify.app")) {
+      return NextResponse.json({ error: "Not allowed." }, { status: 403 });
+    }
+  }
+  const ip = (req.headers.get("x-nf-client-connection-ip") ?? req.headers.get("x-forwarded-for") ?? "unknown")
+    .split(",")[0]
+    .trim();
+  if (rateLimited(ip)) {
+    return NextResponse.json(
+      { error: "That's a lot of questions in a short time. Please try again in a few minutes, or call or text us." },
+      { status: 429 }
+    );
+  }
+
   const apiKey = process.env.ANTHROPIC_API_KEY;
   if (!apiKey) {
     return NextResponse.json(
@@ -67,6 +102,7 @@ export async function POST(req: Request) {
   try {
     const res = await fetch("https://api.anthropic.com/v1/messages", {
       method: "POST",
+      signal: AbortSignal.timeout(20000),
       headers: {
         "content-type": "application/json",
         "x-api-key": apiKey,

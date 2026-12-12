@@ -33,7 +33,7 @@ export const TOWNS: Town[] = [
       "With new neighborhoods filling in on both sides of I-15 and tech employers drawing new residents, many Lehi customers are new to the area and start from a search: \"plumber near me\", \"roofer in Lehi\", or a question to ChatGPT. Showing up for those searches depends on a clear website, consistent business information and pages that answer the questions those customers ask.",
     nearby: ["saratoga-springs", "eagle-mountain", "draper", "pleasant-grove"],
     faqs: [
-      { q: "Do you work with service businesses in Lehi, Utah?", a: "Yes. RankMyServices.io is based in nearby American Fork and works with service businesses in Lehi and across Utah. Work is delivered remotely, so where you're located never limits what we can do." },
+      { q: "Do you work with service businesses in Lehi, Utah?", a: "Yes. Rank My Services is based in nearby American Fork and works with service businesses in Lehi and across Utah. Work is delivered remotely, so where you're located never limits what we can do." },
       { q: "Is Lehi too competitive for a small business to rank?", a: "Lehi's growth means more competitors, but most local searches are won by the businesses with the clearest websites, most consistent business information and most helpful answers, not just the biggest budgets. We start by measuring who shows up today and why." },
     ],
     caseStudies: ["roofing-seo", "roofing-geo", "roofing-paid-search"],
@@ -81,7 +81,7 @@ export const TOWNS: Town[] = [
       "Pleasant Grove customers search across a tight cluster of cities: American Fork, Lindon, Orem and Pleasant Grove itself. Businesses that clearly state every area they serve, rather than one city, tend to show up for more of those searches.",
     nearby: ["american-fork", "orem", "lehi", "provo"],
     faqs: [
-      { q: "Is there an SEO agency near Pleasant Grove, Utah?", a: "Yes. RankMyServices.io is based in American Fork, right next to Pleasant Grove. We offer SEO, GEO + AEO and a combined Full Search Stack, delivered remotely at published monthly prices." },
+      { q: "Is there an SEO agency near Pleasant Grove, Utah?", a: "Yes. Rank My Services is based in American Fork, right next to Pleasant Grove. We offer SEO, GEO + AEO and a combined Full Search Stack, delivered remotely at published monthly prices." },
       { q: "Should my site target Pleasant Grove or all of Utah County?", a: "Usually both: a clear main service area plus honest pages for the other cities you really serve. We base that on where your customers actually come from, not on stuffing city names into pages." },
     ],
     caseStudies: ["hvac-air-quality-seo", "plumbing-geo", "hvac-paid-search"],
@@ -113,7 +113,7 @@ export const TOWNS: Town[] = [
       "Every year brings new households to Provo, many of whom have never hired a local contractor or service company here before. They start with a search or an AI question, so the businesses that answer common questions clearly on their own websites have an advantage.",
     nearby: ["orem", "pleasant-grove", "spanish-fork", "american-fork"],
     faqs: [
-      { q: "Do you help Provo, Utah businesses with SEO and AI search?", a: "Yes. RankMyServices.io works with service businesses in Provo and across Utah from our base in American Fork. Work is delivered remotely at the same published prices for everyone." },
+      { q: "Do you help Provo, Utah businesses with SEO and AI search?", a: "Yes. Rank My Services works with service businesses in Provo and across Utah from our base in American Fork. Work is delivered remotely at the same published prices for everyone." },
       { q: "How long does SEO take to work in Provo?", a: "Early movement typically shows in 3–6 months, with most campaigns maturing in 6–12 months. Competition, your website's starting point and how consistent your business information is all affect the timeline." },
     ],
     caseStudies: ["roofing-seo", "construction-geo", "multi-market-roofing-paid-search"],
@@ -145,7 +145,7 @@ export const TOWNS: Town[] = [
       "Because Draper sits on the county line, customers there see results from both Salt Lake County and Utah County companies. Clear location and service-area information, plus answers to the questions Draper customers actually ask, help you appear as the local option.",
     nearby: ["sandy", "south-jordan", "lehi", "salt-lake-city"],
     faqs: [
-      { q: "Do you serve Draper, Utah?", a: "Yes. RankMyServices.io works with service businesses in Draper and across Salt Lake and Utah counties. We're based in American Fork and deliver everything remotely." },
+      { q: "Do you serve Draper, Utah?", a: "Yes. Rank My Services works with service businesses in Draper and across Salt Lake and Utah counties. We're based in American Fork and deliver everything remotely." },
       { q: "Do you focus on Google or AI search for Draper businesses?", a: "Both. SEO covers Google Search and Maps; GEO + AEO covers AI assistants like ChatGPT and Gemini. You can choose either, or the combined Full Search Stack." },
     ],
     caseStudies: ["roofing-exterior-seo", "roofing-geo", "roofing-paid-search"],
@@ -177,7 +177,7 @@ export const TOWNS: Town[] = [
       "Growth in South Jordan means many residents are looking for their first local landscaper, cleaner, HVAC company or contractor. Those customers search and ask AI assistants for recommendations, so being easy to find and easy to understand matters.",
     nearby: ["draper", "sandy", "salt-lake-city", "lehi"],
     faqs: [
-      { q: "Do you help service businesses in South Jordan, Utah?", a: "Yes. RankMyServices.io works with service businesses in South Jordan and across Utah. All work is delivered remotely at the same published monthly prices." },
+      { q: "Do you help service businesses in South Jordan, Utah?", a: "Yes. Rank My Services works with service businesses in South Jordan and across Utah. All work is delivered remotely at the same published monthly prices." },
       { q: "What do you need from me to get started?", a: "Access to your website, your Google Business Profile details, the services you want more of and the areas you really serve. We handle the rest and keep you updated with a monthly report." },
     ],
     caseStudies: ["landscaping-geo", "lawn-care-seo", "landscaping-paid-search"],

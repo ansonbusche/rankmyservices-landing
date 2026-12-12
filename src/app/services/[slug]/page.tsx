@@ -86,7 +86,7 @@ export default async function ServiceDetailPage({
         )}
       />
       <Navbar hub activeSlug={service.slug} />
-      <main className="flex-1 pt-[72px]">
+      <main id="main" className="flex-1 pt-[72px]">
         <ServiceTabs activeSlug={service.slug} />
         <ServiceDetail service={service} />
         {faqs.length > 0 && (

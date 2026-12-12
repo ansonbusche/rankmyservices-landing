@@ -15,6 +15,7 @@ import {
   SITE_URL,
 } from "@/lib/config";
 import type { ServiceCategory } from "@/lib/servicesData";
+import { TOWNS } from "@/lib/towns";
 import { GEO_PLAN, SEO_PLANS, STACK_PLANS, type PricingTier } from "@/lib/plans";
 
 export const ORG_ID = `${SITE_URL}/#organization`;
@@ -27,9 +28,9 @@ export const organization = {
   "@id": ORG_ID,
   name: BRAND_NAME,
   // Distinguishes this business from similarly named companies (e.g. rankmyservices.com).
-  alternateName: ["RankMyServices.io", "Rank My Services"],
+  alternateName: ["RankMyServices", "RankMyServices.io"],
   disambiguatingDescription:
-    "RankMyServices.io: the SEO, GEO and AEO agency based in American Fork, Utah, at rankmyservices.io. Not affiliated with similarly named businesses.",
+    "Rank My Services is the SEO, GEO and AEO agency based in American Fork, Utah, at rankmyservices.io. Not affiliated with similarly named businesses, including rankmyservices.com.",
   url: SITE_URL,
   logo: {
     "@type": "ImageObject",
@@ -39,10 +40,12 @@ export const organization = {
   },
   image: `${SITE_URL}/og-image.png`,
   description:
-    "RankMyServices is an SEO and AI search visibility (GEO) company based in American Fork, Utah that helps established, owner-led businesses rank higher on Google and get discovered, cited, and recommended by ChatGPT, Claude, Gemini, and Perplexity.",
+    "Rank My Services is an SEO and AI search visibility (GEO) company based in American Fork, Utah that helps established, owner-led businesses rank higher on Google and get discovered, cited, and recommended by ChatGPT, Claude, Gemini, and Perplexity.",
   slogan: "SEO + GEO — search engines and AI search, covered.",
   email: CONTACT_EMAIL,
   telephone: PHONE_E164,
+  // Lowest published monthly plan price (Meta Ads Basic, servicesData.ts).
+  priceRange: "From $630 per month",
   // City/region only (owner-reported base, fact id rms-base-american-fork);
   // no street address is published.
   address: {
@@ -66,6 +69,8 @@ export const organization = {
     { "@type": "State", name: "Utah" },
     { "@type": "AdministrativeArea", name: "Utah County, Utah" },
     { "@type": "City", name: "American Fork, Utah" },
+    // One entry per town page at /utah/<town> (src/lib/towns.ts).
+    ...TOWNS.map((t) => ({ "@type": "City", name: `${t.name}, Utah` })),
   ],
   knowsAbout: [
     "Search engine optimization",

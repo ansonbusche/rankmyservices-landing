@@ -1,7 +1,10 @@
 // Central place for values you'll swap in before launch.
 // Nothing below needs to change to run the site locally.
 
-export const BRAND_NAME = "RankMyServices";
+// Official business name (owner decision 2026-12-11; matches the Google Business
+// Profile and Facebook Page). BRAND_WORDMARK is the one-word logo lockup only.
+export const BRAND_NAME = "Rank My Services";
+export const BRAND_WORDMARK = "RankMyServices";
 
 export const SITE_URL = "https://rankmyservices.io";
 
@@ -20,6 +23,9 @@ export const BOOKING_EMBED_URL =
   "https://calendar.google.com/calendar/appointments/schedules/AcZssZ23fH4OpzL7jA-21l7CcH__oy5uyaOUXXShCm9aCRgcpbcx0RmtfvE83-BGe97pfkePPIs28Irq?gv=true";
 
 export const META_PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID ?? "1174471494979220";
+
+// Google Analytics 4 Measurement ID ("G-..."). Set in Netlify; empty means no analytics loads.
+export const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID ?? "";
 
 export const PRIMARY_CTA = "Get Started";
 export const PRIMARY_CTA_SHORT = "Get Started";

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
+import Link from "next/link";
 import { MessageCircle, Send, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { BRAND_NAME } from "@/lib/config";
@@ -144,8 +145,15 @@ export function ChatWidget() {
         </div>
 
         <form onSubmit={handleSubmit} className="flex items-center gap-2 border-t border-border-on-dark p-3">
+          <label htmlFor="chat-question" className="sr-only">
+            Your question for the assistant
+          </label>
           <input
+            id="chat-question"
+            name="chat_question"
             type="text"
+            autoComplete="off"
+            maxLength={600}
             value={input}
             onChange={(e) => setInput(e.target.value)}
             placeholder="Ask a question…"
@@ -160,6 +168,13 @@ export function ChatWidget() {
             <Send className="size-4" />
           </button>
         </form>
+        <p className="border-t border-border-on-dark px-4 py-2 text-[0.72rem] leading-snug text-cream-on-dark-soft">
+          Answers are written by an AI assistant and can be wrong. Don&rsquo;t share personal details here. See our{" "}
+          <Link href="/privacy" className="underline underline-offset-2 hover:text-cream-on-dark">
+            Privacy Policy
+          </Link>
+          .
+        </p>
       </div>
     </>
   );

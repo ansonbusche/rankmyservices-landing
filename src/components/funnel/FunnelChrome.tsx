@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useSyncExternalStore } from "react";
-import { BRAND_NAME, PHONE_DISPLAY, TEL_HREF } from "@/lib/config";
+import { BRAND_NAME, BRAND_WORDMARK, PHONE_DISPLAY, TEL_HREF } from "@/lib/config";
 import { adTrackingOptedOut, setAdTrackingOptOut } from "@/lib/funnel/client";
 
 export function FunnelHeader() {
@@ -11,7 +11,7 @@ export function FunnelHeader() {
       <div className="container-page flex h-16 items-center justify-between">
         <span className="flex items-center gap-2.5 text-cream-on-dark">
           <span className="flex size-7 items-center justify-center rounded-full bg-signal text-[0.7rem] font-black text-ink">R</span>
-          <span className="font-display text-[1.02rem] font-extrabold tracking-tight">{BRAND_NAME}</span>
+          <span className="font-display text-[1.02rem] font-extrabold tracking-tight">{BRAND_WORDMARK}</span>
         </span>
         <a href={TEL_HREF} className="text-[0.85rem] font-semibold text-cream-on-dark-soft hover:text-cream-on-dark">
           {PHONE_DISPLAY}

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+import Link from "next/link";
 import { pageMetadata } from "@/lib/seo";
 import { BRAND_NAME, CONTACT_EMAIL } from "@/lib/config";
 
@@ -8,16 +9,16 @@ export const metadata: Metadata = pageMetadata({
   path: "/privacy",
   title: "Privacy Policy",
   description:
-    "How RankMyServices collects, uses, and protects the information you share when you book a call, request an AI visibility snapshot, or become a client.",
+    "How Rank My Services collects, uses, and protects the information you share when you book a call, request an AI visibility snapshot, or become a client.",
 });
 
 export default function PrivacyPolicy() {
-  const updated = "August 16, 2026";
+  const updated = "December 15, 2026";
 
   return (
     <>
       <Navbar light />
-      <main className="flex-1 bg-paper pb-24 pt-40 sm:pt-48">
+      <main id="main" className="flex-1 bg-paper pb-24 pt-40 sm:pt-48">
         <div className="container-page max-w-3xl">
           <h1 className="font-display text-[2.2rem] font-bold tracking-tight text-ink sm:text-[2.8rem]">
             Privacy Policy
@@ -32,10 +33,13 @@ export default function PrivacyPolicy() {
                 1. What we collect
               </h2>
               <p className="mt-3">
-                When you request an AI visibility snapshot, book a call, or
+                When you request an AI visibility snapshot, send a form, or
                 contact us, we collect the information you provide directly —
-                typically your name, email address, business website, and
-                any details you share about your company. If you become a
+                typically your name, email address, phone number, business
+                website, and any details you share about your company. If you
+                tick the box on a form, we may also call or text you about
+                your enquiry; that box is optional, and you can reply STOP to
+                any text to opt out. If you become a
                 client, we also collect the website access and business
                 information needed to deliver the service.
               </p>
@@ -72,9 +76,20 @@ export default function PrivacyPolicy() {
               </h2>
               <p className="mt-3">
                 We use a small number of third-party tools to run this site
-                and business, including scheduling software (Calendly) to
-                book calls and standard web analytics. These providers
-                process data under their own privacy policies. We don&rsquo;t
+                and business. Netlify hosts the website and stores what you
+                send through our forms. Google Analytics, when it is switched
+                on, counts visits and button taps. Our on-site assistant sends
+                the questions you type to Anthropic, the AI provider that
+                writes its answers, so please don&rsquo;t share personal
+                details there. Plan checkout runs on Stripe, and audit
+                bookings use Google Calendar. The free audit pages also use
+                the Meta Pixel. Our{" "}
+                <Link href="/cookie-policy" className="text-signal-dim underline underline-offset-2">
+                  Cookie Policy
+                </Link>{" "}
+                lists what each tool stores and how to turn measurement off.
+                These providers process data under their own privacy
+                policies. We don&rsquo;t
                 control, and aren&rsquo;t responsible for, how AI platforms
                 (ChatGPT, Claude, Gemini, Perplexity, and similar) process
                 data when they generate answers — our service analyzes their

@@ -8,7 +8,7 @@ export const metadata: Metadata = pageMetadata({
   path: "/terms",
   title: "Terms of Service",
   description:
-    "The terms that govern use of the RankMyServices website and our SEO, GEO, and paid advertising services.",
+    "The terms that govern use of the Rank My Services website and our SEO, GEO, and paid advertising services.",
 });
 
 export default function TermsOfService() {
@@ -17,7 +17,7 @@ export default function TermsOfService() {
   return (
     <>
       <Navbar light />
-      <main className="flex-1 bg-paper pb-24 pt-40 sm:pt-48">
+      <main id="main" className="flex-1 bg-paper pb-24 pt-40 sm:pt-48">
         <div className="container-page max-w-3xl">
           <h1 className="font-display text-[2.2rem] font-bold tracking-tight text-ink sm:text-[2.8rem]">
             Terms of Service

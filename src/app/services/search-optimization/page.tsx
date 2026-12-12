@@ -188,7 +188,7 @@ export default function SearchOptimizationHub() {
         )}
       />
       <Navbar hub activeSlug="search-optimization" />
-      <main className="flex-1 pt-[72px]">
+      <main id="main" className="flex-1 pt-[72px]">
         <ServiceTabs activeSlug="search-optimization" />
 
         <section className="border-b border-night-soft bg-night pb-14 pt-14 sm:pb-16 sm:pt-16">

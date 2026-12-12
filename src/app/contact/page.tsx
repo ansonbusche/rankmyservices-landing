@@ -11,7 +11,7 @@ import { JsonLd, breadcrumbSchema, graph, webPageSchema } from "@/lib/schema";
 
 const title = "Contact Us: Call, Text or Message About SEO & AI Search";
 const description =
-  `Talk to RankMyServices about SEO and AI search visibility. Call or text ${PHONE_DISPLAY}, email us, or send us a message.`;
+  `Talk to Rank My Services about SEO and AI search visibility. Call or text ${PHONE_DISPLAY}, email us, or send us a message.`;
 
 export const metadata: Metadata = pageMetadata({
   path: "/contact",
@@ -29,7 +29,7 @@ export default function ContactPage() {
         )}
       />
       <Navbar light />
-      <main className="flex-1 bg-paper pb-24 pt-40 sm:pt-48">
+      <main id="main" className="flex-1 bg-paper pb-24 pt-40 sm:pt-48">
         <div className="container-page max-w-xl">
           <h1 className="font-display text-[2.2rem] font-bold tracking-tight text-ink sm:text-[2.8rem]">
             Get in touch

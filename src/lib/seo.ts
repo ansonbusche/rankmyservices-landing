@@ -5,7 +5,7 @@ export const OG_IMAGE = {
   url: "/og-image.png",
   width: 1200,
   height: 630,
-  alt: "RankMyServices — get found on Google, get recommended by AI",
+  alt: "Rank My Services — get found on Google, get recommended by AI",
 };
 
 /**
@@ -21,7 +21,7 @@ export function pageMetadata({
   index = true,
 }: {
   path: string;
-  /** Short title; the layout template appends " | RankMyServices". */
+  /** Short title; the layout template appends " | Rank My Services". */
   title: string;
   description: string;
   /** Full title for social cards (not templated). */

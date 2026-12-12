@@ -380,7 +380,7 @@ export function AuditFunnelForm() {
                 <label className="flex items-start gap-3 text-[0.85rem] leading-relaxed text-ink-soft">
                   <input id="f-consent" type="checkbox" className="mt-1 size-4 shrink-0 accent-signal" checked={f.consent} aria-invalid={err("consent") ? true : undefined} aria-describedby={err("consent") ? "f-consent-err" : undefined} onChange={(e) => set("consent", e.target.checked)} />
                   <span>
-                    I agree that RankMyServices may contact me by phone, text or email about this audit request and consultation. Message and data rates may apply; reply STOP to opt out of texts. This does not sign me up for marketing emails. See our{" "}
+                    I agree that Rank My Services may contact me by phone, text or email about this audit request and consultation. Message and data rates may apply; reply STOP to opt out of texts. This does not sign me up for marketing emails. See our{" "}
                     <Link href="/free-visibility-audit/privacy-notice" className="font-semibold text-ink underline underline-offset-2" target="_blank">privacy notice</Link>.
                   </span>
                 </label>

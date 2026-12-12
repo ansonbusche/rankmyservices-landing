@@ -38,7 +38,7 @@ export default function ServicesPage() {
         )}
       />
       <Navbar hub />
-      <main className="flex-1 bg-paper pt-[72px]">
+      <main id="main" className="flex-1 bg-paper pt-[72px]">
         <ServiceTabs />
 
         <section className="border-b border-night-soft bg-night pb-14 pt-14 sm:pt-16">

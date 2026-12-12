@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import Link from "next/link";
 import { CheckCircle2, MessageSquare, Phone } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
 import { Button, LinkButton } from "@/components/ui/Button";
@@ -32,6 +33,16 @@ const CURRENT_SETUP = [
 ] as const;
 
 const CONTACT_METHODS = ["Call", "Text", "Email"] as const;
+
+// Optional. Analytics undercount AI-assisted discovery, so we ask.
+const LEAD_SOURCES = [
+  "Search engine (Google, Bing)",
+  "AI assistant (ChatGPT, Gemini, Perplexity, Copilot)",
+  "Google Maps",
+  "Friend or colleague",
+  "Social media",
+  "Other",
+] as const;
 
 function encode(data: Record<string, string>) {
   return Object.keys(data)
@@ -65,6 +76,8 @@ export function BookingCTA() {
       current_setup: get("current_setup"),
       contact_method: get("contact_method"),
       message: get("message"),
+      how_did_you_hear: get("how_did_you_hear"),
+      contact_consent: fd.get("contact_consent") ? "yes" : "no",
     };
 
     setStatus("sending");
@@ -254,6 +267,44 @@ export function BookingCTA() {
                     ))}
                   </div>
                 </fieldset>
+
+                <div>
+                  <label htmlFor="lead-source" className={cn(legend, "block")}>
+                    How did you hear about us? <span className="font-normal text-cream-on-dark-soft">(optional)</span>
+                  </label>
+                  <select id="lead-source" name="how_did_you_hear" defaultValue="" className={cn(input, "appearance-none")}>
+                    <option value="">Choose one</option>
+                    {LEAD_SOURCES.map((s) => (
+                      <option key={s} value={s} className="text-ink">
+                        {s}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div className="space-y-3 text-[0.85rem] leading-relaxed text-cream-on-dark-soft">
+                  <label className="flex cursor-pointer items-start gap-3">
+                    <input
+                      type="checkbox"
+                      name="contact_consent"
+                      value="yes"
+                      className="mt-1 size-4 shrink-0 accent-[var(--color-signal)]"
+                    />
+                    <span>
+                      Optional: I agree that Rank My Services may call or text me at the number above about my
+                      enquiry. Message and data rates may apply. Reply STOP to opt out. This is not required to
+                      send the form.
+                    </span>
+                  </label>
+                  <p>
+                    By sending this form you agree that we use these details to reply to your enquiry, as described
+                    in our{" "}
+                    <Link href="/privacy" className="underline underline-offset-2 hover:text-cream-on-dark">
+                      Privacy Policy
+                    </Link>
+                    .
+                  </p>
+                </div>
 
                 {status === "error" && (
                   <p role="alert" className="text-[0.88rem] text-bad">

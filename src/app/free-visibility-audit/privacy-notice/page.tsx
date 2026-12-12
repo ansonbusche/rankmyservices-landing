@@ -15,7 +15,7 @@ export default function FunnelPrivacyNotice() {
   return (
     <>
       <FunnelHeader />
-      <main className="flex-1 bg-paper pb-24 pt-28">
+      <main id="main" className="flex-1 bg-paper pb-24 pt-28">
         <div className="container-page max-w-3xl space-y-6 text-[1rem] leading-relaxed text-ink-soft">
           <h1 className="font-display text-[2rem] font-bold tracking-tight text-ink">Free audit privacy notice</h1>
           <p className="text-[0.9rem] text-ink-faint">Last updated: December 9, 2026</p>

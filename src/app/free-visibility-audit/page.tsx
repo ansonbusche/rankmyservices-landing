@@ -63,7 +63,7 @@ export default function FreeVisibilityAuditPage() {
     <>
       <MetaPixel viewContent />
       <FunnelHeader />
-      <main className="flex-1 bg-paper">
+      <main id="main" className="flex-1 bg-paper">
         {/* Hero + form */}
         <section className="relative overflow-hidden bg-night pb-16 pt-24 sm:pb-24 sm:pt-28">
           <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(70%_55%_at_30%_0%,rgba(255,75,46,0.22),transparent_70%)]" />

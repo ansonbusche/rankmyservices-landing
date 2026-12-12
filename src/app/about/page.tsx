@@ -17,7 +17,7 @@ import { JsonLd, breadcrumbSchema, graph, webPageSchema } from "@/lib/schema";
 
 const title = "About Us: SEO & AI Search Agency in Utah";
 const description =
-  "RankMyServices is an SEO, GEO and AEO agency based in American Fork, Utah, helping service businesses get found on Google and recommended by AI search.";
+  "Rank My Services is an SEO, GEO and AEO agency based in American Fork, Utah, helping service businesses get found on Google and recommended by AI search.";
 
 export const metadata: Metadata = pageMetadata({
   path: "/about",
@@ -61,7 +61,7 @@ export default function AboutPage() {
         )}
       />
       <Navbar light />
-      <main className="flex-1 bg-paper pb-24 pt-40 sm:pt-48">
+      <main id="main" className="flex-1 bg-paper pb-24 pt-40 sm:pt-48">
         <div className="container-page max-w-3xl">
           <h1 className="font-display text-[2.2rem] font-bold tracking-tight text-ink sm:text-[2.8rem]">
             About {BRAND_NAME}

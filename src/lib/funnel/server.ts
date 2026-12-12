@@ -300,9 +300,9 @@ export async function createBooking(opts: {
       method: "POST",
       headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
       body: JSON.stringify({
-        summary: `${BOOKING.title} — RankMyServices`,
+        summary: `${BOOKING.title} — Rank My Services`,
         description:
-          "Your free Google & AI visibility review with RankMyServices. We'll walk through what we found " +
+          "Your free Google & AI visibility review with Rank My Services. We'll walk through what we found " +
           "about your business's search and AI visibility and answer your questions. No obligation.\n\n" +
           "Need to reschedule? Reply to this invite or call/text (385) 550-7726.",
         extendedProperties: {

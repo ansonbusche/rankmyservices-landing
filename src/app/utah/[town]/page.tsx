@@ -25,7 +25,7 @@ export function generateStaticParams() {
 
 const meta = (name: string) => ({
   title: `SEO & AI Search in ${name}, Utah`,
-  description: `RankMyServices.io helps ${name}, Utah service businesses rank on Google and get recommended by ChatGPT, Gemini and Perplexity. Published prices, remote delivery.`,
+  description: `Rank My Services helps ${name}, Utah service businesses rank on Google and get recommended by ChatGPT, Gemini and Perplexity. Published prices, remote delivery.`,
 });
 
 export async function generateMetadata({ params }: { params: Promise<{ town: string }> }): Promise<Metadata> {
@@ -64,7 +64,7 @@ export default async function TownPage({ params }: { params: Promise<{ town: str
         )}
       />
       <Navbar hub />
-      <main className="flex-1 pt-[72px]">
+      <main id="main" className="flex-1 pt-[72px]">
         <section className="border-b border-night-soft bg-night pb-14 pt-14 sm:pb-16 sm:pt-16">
           <div className="container-page">
             <span className="text-[0.78rem] font-semibold uppercase tracking-[0.14em] text-signal sm:text-[0.72rem]">
