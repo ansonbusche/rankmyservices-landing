@@ -12,6 +12,8 @@ export type AnalyticsEvent =
   | "roi_calculated"
   | "phone_clicked"
   | "text_clicked"
+  | "email_clicked"
+  | "contact_form_submitted"
   | "lead_submitted";
 
 type EventPayload = Record<string, string | number | boolean | undefined>;
@@ -19,6 +21,7 @@ type EventPayload = Record<string, string | number | boolean | undefined>;
 declare global {
   interface Window {
     dataLayer?: unknown[];
+    gtag?: (...args: unknown[]) => void;
     fbq?: (...args: unknown[]) => void;
     lintrk?: (...args: unknown[]) => void;
   }
@@ -27,8 +30,10 @@ declare global {
 export function trackEvent(event: AnalyticsEvent, payload: EventPayload = {}) {
   if (typeof window === "undefined") return;
 
-  // Google Analytics 4 (gtag.js) — expects window.dataLayer to exist.
-  window.dataLayer?.push({ event, ...payload });
+  // Google Analytics 4. window.gtag exists only when the Analytics component
+  // loaded it (Measurement ID set, visitor not opted out). gtag.js ignores
+  // plain objects pushed to dataLayer, so events must go through gtag().
+  window.gtag?.("event", event, payload);
 
   // Meta Pixel — expects window.fbq to exist.
   window.fbq?.("trackCustom", event, payload);

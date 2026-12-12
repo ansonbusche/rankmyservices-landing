@@ -3,8 +3,8 @@
 // published on the site (plans.ts, servicesData.ts, the homepage FAQ) or
 // describes how we work. Prices and plan contents are read from the plan data,
 // so the visible FAQ, the FAQPage schema and the pricing cards cannot disagree.
-// Not claimed here (needs owner facts first): contract or minimum term,
-// response times, whether ad spend is billed through us.
+// Contract terms come from /service-terms (owner policies, 2026-12-11).
+// Not claimed here (needs owner facts first): whether ad spend is billed through us.
 
 import {
   GEO_PLAN,
@@ -17,6 +17,7 @@ import {
   type PricingTier,
 } from "@/lib/plans";
 import type { QA } from "@/lib/qa";
+import { LIBRARY_BY_PAGE, libraryQa } from "@/lib/faq-library";
 
 const TIMELINE =
   "Early movement typically shows in 3–6 months, with most campaigns reaching full maturity in 6–12 months as content and authority compound. We won't promise a faster timeline just to close the call.";
@@ -150,7 +151,19 @@ function adsFaqs(platform: "Google Ads" | "Meta Ads", tiers: PricingTier[], budg
   ];
 }
 
+/** Same answer on every service page; the detail lives on /service-terms. */
+export const AGREEMENT_QA: QA & { link: { label: string; href: string } } = {
+  q: "Is there a contract, and how do I cancel?",
+  a: "It depends on your agreement. We offer month-to-month agreements and six-month commitments, and the one that applies to you is set out in your service agreement before work begins. Month-to-month clients cancel with at least 30 days' written notice before the next renewal.",
+  link: { label: "Service terms, cancellation and refund policy", href: "/service-terms" },
+};
+
 export function serviceFaqs(slug: string, tiers: PricingTier[], pricingNote?: string): QA[] {
+  const picks = libraryQa(...((LIBRARY_BY_PAGE as Record<string, readonly number[]>)[slug] ?? []));
+  return [...baseServiceFaqs(slug, tiers, pricingNote), ...picks, AGREEMENT_QA];
+}
+
+function baseServiceFaqs(slug: string, tiers: PricingTier[], pricingNote?: string): QA[] {
   switch (slug) {
     case "seo":
       return seoFaqs();

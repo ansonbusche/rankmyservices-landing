@@ -2,15 +2,19 @@ import { ShieldCheck } from "lucide-react";
 import { CtaLink } from "@/components/ui/CtaLink";
 import { Reveal } from "@/components/ui/Reveal";
 import { CaseStudyStrip } from "@/components/CaseStudyStrip";
+import { GoogleReviews } from "@/components/GoogleReviews";
 import { BRAND_NAME } from "@/lib/config";
 
-// Homepage proof: real, owner-confirmed case study sheets (one per service
-// line). No ratings or reviews are shown until real ones exist.
+// Homepage proof: real Google reviews (src/lib/reviews.ts), then real,
+// owner-confirmed case study sheets (one per service line).
 export function Testimonials() {
   return (
     <section className="border-t border-night-soft bg-night py-24 sm:py-32">
       <div className="container-page">
+        <GoogleReviews />
+
         <CaseStudyStrip
+          className="mt-20"
           dark
           ids={["commercial-hvac-seo", "landscaping-geo", "tree-lawn-care-paid-search"]}
           title="Proof from live campaigns, not promises."
@@ -21,9 +25,10 @@ export function Testimonials() {
           <div className="mt-10 flex max-w-2xl items-start gap-3 rounded-xl glass-dark p-5">
             <ShieldCheck className="mt-0.5 size-5 shrink-0 text-signal" />
             <p className="text-[0.92rem] leading-relaxed text-cream-on-dark-soft">
-              The GEO team behind {BRAND_NAME} has already helped businesses
-              across web design, SEO, and healthcare marketing grow &mdash;
-              before we opened it up to home service companies.
+              {BRAND_NAME} designs, builds and optimizes websites and runs SEO, GEO
+              and AEO in-house, using its own research and optimization system. Each
+              month we re-check your competitors, measure what changed and plan the
+              next round of improvements.
             </p>
           </div>
         </Reveal>

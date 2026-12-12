@@ -4,7 +4,6 @@ import { useEffect, useState } from "react";
 import { Phone } from "lucide-react";
 import { CtaLink } from "@/components/ui/CtaLink";
 import { PHONE_E164, PRIMARY_CTA_SHORT } from "@/lib/config";
-import { trackEvent } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 
 /** Scroll depth (px) after which the mobile bar slides in. The chat button uses the same value. */
@@ -31,7 +30,6 @@ export function StickyMobileCta() {
     >
       <a
         href={`tel:${PHONE_E164}`}
-        onClick={() => trackEvent("phone_clicked", { location: "sticky_mobile" })}
         aria-label="Call or text Rank My Services"
         className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-full border border-border-strong bg-white px-5 text-[0.95rem] font-semibold text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
       >

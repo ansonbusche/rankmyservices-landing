@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
+import { trackEvent } from "@/lib/analytics";
 import { CheckCircle2 } from "lucide-react";
 import { BUSINESS_HOURS, CONTACT_EMAIL, REPLY_PROMISE } from "@/lib/config";
 
@@ -28,6 +29,7 @@ export function ContactForm() {
         body: encode({ "form-name": "contact-page", name, email, phone, message }),
       });
       if (!res.ok) throw new Error("Form submission failed");
+      trackEvent("contact_form_submitted", { form: "contact-page" });
       setStatus("sent");
     } catch {
       setStatus("error");

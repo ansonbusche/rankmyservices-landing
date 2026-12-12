@@ -14,6 +14,8 @@ import { PlanComparison } from "@/components/services/PlanComparison";
 import { RecurringProcess } from "@/components/services/RecurringProcess";
 import { QaList } from "@/components/services/QaList";
 import { HUB_FACT, HUB_FAQS, faqPageNode } from "@/lib/qa";
+import { LIBRARY_BY_PAGE, libraryQa } from "@/lib/faq-library";
+import { AGREEMENT_QA } from "@/lib/service-faqs";
 import {
   FLAGSHIP_STACK,
   FOUNDATION,
@@ -38,6 +40,9 @@ const description =
   "Compare SEO plans from $858/mo, GEO + AEO for AI search at $985/mo, or the Full Search Stack from $1,497/mo: one strategy for Google, local and AI search.";
 
 export const metadata: Metadata = pageMetadata({ path: PATH, title, description });
+
+// Plan questions, then the library questions about monthly work, cancelling and ownership.
+const PLAN_FAQS = [...HUB_FAQS, ...libraryQa(...LIBRARY_BY_PAGE.hub), AGREEMENT_QA];
 
 const CHOICES = [
   { id: "seo", name: "SEO", line: "Traditional & local search", from: SEO_PLANS[0].price },
@@ -181,7 +186,7 @@ export default function SearchOptimizationHub() {
         data={graph(
           webPageSchema({ path: PATH, name: title, description }),
           hubServiceSchema(),
-          faqPageNode(PATH, HUB_FAQS),
+          faqPageNode(PATH, PLAN_FAQS),
           breadcrumbSchema([
             { name: "Services", path: "/services" },
             { name: "SEO & AI Search", path: PATH },
@@ -195,18 +200,35 @@ export default function SearchOptimizationHub() {
         <section className="border-b border-night-soft bg-night pb-14 pt-14 sm:pb-16 sm:pt-16">
           <div className="container-page">
             <span className="text-[0.78rem] font-semibold uppercase tracking-[0.14em] text-signal sm:text-[0.72rem]">
-              The next generation of search
+              SEO, GEO &amp; AEO Plans
             </span>
             <h1 className="mt-3 max-w-4xl font-display text-[2.3rem] font-bold leading-[1.04] tracking-tight text-cream-on-dark sm:text-[3.4rem]">
-              SEO, GEO and AEO plans:{" "}
-              <span className="text-signal">rank higher, be discovered, become the answer.</span>
+              Rank Higher. Get Discovered.{" "}
+              <span className="text-signal">Become the Answer.</span>
             </h1>
-            <p className="mt-5 max-w-2xl text-[1.05rem] leading-relaxed text-cream-on-dark-soft">
+            <p className="mt-5 max-w-2xl text-[1.15rem] leading-relaxed text-cream-on-dark">
+              Powerful search and AI visibility solutions designed to help your business get found, earn
+              trust and attract more customers.
+            </p>
+            <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
+              <a
+                href="#book"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-signal px-7 py-3.5 text-[0.98rem] font-semibold text-night shadow-[0_10px_30px_-10px_rgba(255,77,46,0.7)] transition-colors hover:bg-signal-dim focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
+              >
+                Book Your Free Visibility Audit <ArrowRight aria-hidden="true" className="size-4" />
+              </a>
+              <a
+                href="#pricing"
+                className="inline-flex items-center justify-center rounded-full border border-border-on-dark px-7 py-3.5 text-[0.98rem] font-semibold text-cream-on-dark transition-colors hover:border-cream-on-dark-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
+              >
+                Explore Our Plans
+              </a>
+            </div>
+            <p className="mt-7 max-w-2xl text-[0.98rem] leading-relaxed text-cream-on-dark-soft">
               {HUB_FACT}
             </p>
-            <p className="mt-3 max-w-2xl text-[0.98rem] leading-relaxed text-cream-on-dark-soft">
-              Your customers search on Google and ask AI assistants who to hire. Through market
-              research, website optimization and monthly improvements, we help you compete on both.
+            <p className="mt-2 max-w-2xl text-[0.84rem] leading-relaxed text-cream-on-dark-soft/80">
+              {NO_GUARANTEE}
             </p>
 
             <div className="mt-9 grid grid-cols-1 gap-4 sm:grid-cols-3">
@@ -335,7 +357,7 @@ export default function SearchOptimizationHub() {
                 .
               </p>
             </div>
-            <QaList items={HUB_FAQS.slice(1)} id="questions" />
+            <QaList items={PLAN_FAQS.slice(1)} id="questions" />
           </div>
         </section>
         <section className="border-t border-border bg-paper py-20 sm:py-24">

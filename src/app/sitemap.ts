@@ -30,6 +30,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/privacy", priority: 0.2, changeFrequency: "yearly" },
     { path: "/terms", priority: 0.2, changeFrequency: "yearly" },
     { path: "/cookie-policy", priority: 0.2, changeFrequency: "yearly" },
+    { path: "/service-terms", priority: 0.3, changeFrequency: "yearly" },
   ];
 
   return pages.map((p) => ({

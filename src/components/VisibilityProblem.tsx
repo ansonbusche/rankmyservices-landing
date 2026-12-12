@@ -107,7 +107,7 @@ export function VisibilityProblem() {
                   AI Visibility Audit
                 </p>
                 <p className="mt-1 text-[0.95rem] font-medium text-cream-on-dark">
-                  50 high-intent prompts tested
+                  Customer questions tested
                 </p>
               </div>
             </div>

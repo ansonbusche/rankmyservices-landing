@@ -7,6 +7,7 @@ import { OG_IMAGE } from "@/lib/seo";
 import { ChatWidget } from "@/components/ChatWidget";
 import { HideOnFunnel } from "@/components/HideOnFunnel";
 import { Analytics } from "@/components/Analytics";
+import { ClickTracking } from "@/components/ClickTracking";
 
 // Fonts are files in this repository (src/fonts), served from the site itself.
 // Nothing is fetched from Google Fonts at build time or in the visitor's
@@ -102,6 +103,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <JsonLd data={siteGraph} />
         {children}
         <Analytics />
+        <ClickTracking />
         <HideOnFunnel>
           <ChatWidget />
           <a

@@ -88,7 +88,12 @@ export function BookingCTA() {
         body: encode(data),
       });
       if (!res.ok) throw new Error("Form submission failed");
-      trackEvent("lead_submitted", { goals: data.goals, contact_method: data.contact_method });
+      // Fired only after the form was accepted: this is the conversion.
+      trackEvent("lead_submitted", {
+        goals: data.goals,
+        contact_method: data.contact_method,
+        how_did_you_hear: data.how_did_you_hear,
+      });
       setFirstName(name.split(" ")[0] ?? "");
       setStatus("sent");
     } catch {
@@ -128,7 +133,6 @@ export function BookingCTA() {
               href={TEL_HREF}
               variant="primary"
               showArrow={false}
-              onClick={() => trackEvent("phone_clicked", { location: "book_section" })}
               className="flex-1 py-4 text-[1rem]"
             >
               <Phone className="size-4" aria-hidden="true" />
@@ -138,7 +142,6 @@ export function BookingCTA() {
               href={SMS_HREF}
               variant="outline-on-dark"
               showArrow={false}
-              onClick={() => trackEvent("text_clicked", { location: "book_section" })}
               className="flex-1 py-4 text-[1rem]"
             >
               <MessageSquare className="size-4" aria-hidden="true" />

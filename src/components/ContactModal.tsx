@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
+import { trackEvent } from "@/lib/analytics";
 import { CheckCircle2, Mail, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { BUSINESS_HOURS, CONTACT_EMAIL, REPLY_PROMISE } from "@/lib/config";
@@ -35,6 +36,7 @@ export function ContactModal({
         body: encode({ "form-name": "contact", name, email, phone, message }),
       });
       if (!res.ok) throw new Error("Form submission failed");
+      trackEvent("contact_form_submitted", { form: "contact" });
       setStatus("sent");
     } catch {
       setStatus("error");
