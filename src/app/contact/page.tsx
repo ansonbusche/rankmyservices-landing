@@ -28,7 +28,7 @@ export default function ContactPage() {
           breadcrumbSchema([{ name: "Contact", path: "/contact" }])
         )}
       />
-      <Navbar light />
+      <Navbar light ctaHref="/#book" />
       <main id="main" className="flex-1 bg-paper pb-24 pt-40 sm:pt-48">
         <div className="container-page max-w-xl">
           <h1 className="font-display text-[2.2rem] font-bold tracking-tight text-ink sm:text-[2.8rem]">

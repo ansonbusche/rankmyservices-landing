@@ -13,11 +13,14 @@ import { cn } from "@/lib/utils";
 export function Navbar({
   hub = false,
   light = false,
+  ctaHref = "#book",
   activeSlug,
 }: {
   hub?: boolean;
   /** Page starts on a light background: use dark text before scrolling. */
   light?: boolean;
+  /** Where the main button goes. Pages without the contact section pass "/#book". */
+  ctaHref?: string;
   activeSlug?: string;
 } = {}) {
   const [scrolled, setScrolled] = useState(false);
@@ -118,6 +121,7 @@ export function Navbar({
 
         <div className="hidden lg:block">
           <CtaLink
+            href={ctaHref}
             event="hero_cta_clicked"
             variant="primary"
             className="px-5 py-2.5 text-[0.85rem]"
@@ -164,6 +168,7 @@ export function Navbar({
             ))}
           </div>
           <CtaLink
+            href={ctaHref}
             event="hero_cta_clicked"
             variant="primary"
             className="mt-4 w-full"

@@ -35,14 +35,14 @@ export const PRIMARY_CTA_SHORT = "Get Started";
 // Section links use an absolute "/#..." path (not a bare "#...") for any
 // section that only exists on the homepage, so they still work correctly
 // when clicked from a different page (e.g. /seo) instead of silently doing
-// nothing. Sections that exist on every page using <Navbar /> (SEO vs GEO,
-// FAQ) can stay as plain in-page hashes.
+// nothing. Not every page with <Navbar /> has those sections (About, Contact,
+// the guides and the legal pages do not), so every section link is absolute.
 export const NAV_LINKS = [
   { label: "How It Works", href: "/#how-it-works" },
-  { label: "SEO vs GEO", href: "#what-is-geo" },
+  { label: "SEO vs GEO", href: "/#what-is-geo" },
   { label: "SEO & AI Search", href: "/services/search-optimization" },
   { label: "Services", href: "/services" },
-  { label: "FAQ", href: "#faq" },
+  { label: "FAQ", href: "/#faq" },
 ] as const;
 
 // Business line: people can call or text it.
