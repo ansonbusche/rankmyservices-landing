@@ -36,9 +36,9 @@ function Stat({
 
   return (
     <div
-      className={cn("border-border p-7 text-left sm:p-8", BORDER_RECIPES[index])}
+      className={cn("min-w-0 border-border p-5 text-left sm:p-8", BORDER_RECIPES[index])}
     >
-      <div className="font-display text-[2rem] font-black tabular-nums text-ink sm:text-[2.4rem]">
+      <div className="font-display text-[1.55rem] font-black tabular-nums text-ink min-[380px]:text-[2rem] sm:text-[2.4rem]">
         {prefix}
         {value}
         {suffix}

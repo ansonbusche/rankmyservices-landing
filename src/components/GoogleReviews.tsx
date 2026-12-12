@@ -38,7 +38,7 @@ export function GoogleReviews() {
             key={r.name}
             className={`flex flex-col rounded-2xl glass-dark p-6 ${i === 0 ? "md:col-span-2 lg:row-span-2" : ""}`}
           >
-            <span className="flex" aria-label="5 out of 5 stars">
+            <span className="flex" role="img" aria-label="5 out of 5 stars">
               {[0, 1, 2, 3, 4].map((s) => (
                 <Star key={s} aria-hidden="true" className="size-4 fill-signal text-signal" />
               ))}

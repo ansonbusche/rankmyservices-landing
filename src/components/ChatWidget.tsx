@@ -24,6 +24,8 @@ export function ChatWidget() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const listRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const launcherRef = useRef<HTMLButtonElement>(null);
   // On phones the launcher waits until the visitor scrolls past the hero, so it
   // never sits on top of the hero's primary button.
   const [pastHero, setPastHero] = useState(false);
@@ -34,6 +36,20 @@ export function ChatWidget() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  // Keyboard and screen-reader users: opening moves focus to the question box,
+  // Escape closes the panel and puts focus back on the button that opened it.
+  useEffect(() => {
+    if (!open) return;
+    inputRef.current?.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setOpen(false);
+      launcherRef.current?.focus();
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [open]);
 
   useEffect(() => {
     listRef.current?.scrollTo({ top: listRef.current.scrollHeight, behavior: "smooth" });
@@ -69,9 +85,11 @@ export function ChatWidget() {
   return (
     <>
       <button
+        ref={launcherRef}
         type="button"
         onClick={() => setOpen((v) => !v)}
-        aria-label={open ? "Close chat assistant" : "Open chat assistant"}
+        aria-label={open ? "Close AI chat assistant" : "Open AI chat assistant"}
+        aria-expanded={open}
         className={cn(
           "fixed bottom-20 right-5 z-[90] flex size-14 items-center justify-center rounded-full bg-[linear-gradient(160deg,#ff6a3d,#d0401f)] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_0_0_6px_rgba(255,75,46,0.14),0_14px_34px_-8px_rgba(255,77,46,0.8)] transition-transform hover:scale-105",
           !pastHero && !open && "max-md:hidden"
@@ -120,7 +138,7 @@ export function ChatWidget() {
                 className={cn(
                   "max-w-[85%] whitespace-pre-wrap rounded-2xl px-3.5 py-2.5 text-[0.88rem] leading-snug",
                   m.role === "user"
-                    ? "rounded-tr-sm bg-signal text-white"
+                    ? "rounded-tr-sm bg-signal-dim text-white"
                     : "rounded-tl-sm bg-white/[0.06] text-cream-on-dark"
                 )}
               >
@@ -149,6 +167,7 @@ export function ChatWidget() {
             Your question for the assistant
           </label>
           <input
+            ref={inputRef}
             id="chat-question"
             name="chat_question"
             type="text"
@@ -163,7 +182,7 @@ export function ChatWidget() {
             type="submit"
             disabled={loading || !input.trim()}
             aria-label="Send message"
-            className="flex size-9 shrink-0 items-center justify-center rounded-full bg-signal text-white transition-colors hover:bg-signal-dim disabled:opacity-40"
+            className="flex size-9 shrink-0 items-center justify-center rounded-full bg-signal-dim text-white transition-colors hover:bg-ink disabled:opacity-40"
           >
             <Send className="size-4" />
           </button>

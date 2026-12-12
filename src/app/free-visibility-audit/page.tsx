@@ -79,7 +79,7 @@ export default function FreeVisibilityAuditPage() {
                 Book a free 30-minute call. Before it, we run a personalized audit of how visible your business is
                 across Google and AI-powered search, then walk you through what we found.
               </p>
-              <a href="#get-audit" className="mt-7 inline-flex w-full items-center justify-center rounded-full bg-signal px-6 py-4 text-[1rem] font-semibold text-white shadow-[0_8px_24px_-8px_rgba(255,77,46,0.65)] sm:w-auto lg:hidden">
+              <a href="#get-audit" className="mt-7 inline-flex w-full items-center justify-center rounded-full bg-signal-dim px-6 py-4 text-[1rem] font-semibold text-white shadow-[0_8px_24px_-8px_rgba(255,77,46,0.65)] sm:w-auto lg:hidden">
                 Book My Free Visibility Call
               </a>
               <p className="mt-3 text-[0.85rem] text-cream-on-dark-soft lg:hidden">For local service-based businesses. Free audit. No obligation.</p>
@@ -159,7 +159,7 @@ export default function FreeVisibilityAuditPage() {
                 ["We audit, then walk you through it", "We run your audit before the call and go through the findings and what we’d fix first."],
               ].map(([t, d], i) => (
                 <li key={t} className="rounded-2xl border border-border bg-white p-6">
-                  <span className="font-mono text-[0.8rem] font-semibold text-signal">STEP {i + 1}</span>
+                  <span className="font-mono text-[0.8rem] font-semibold text-signal-dim">STEP {i + 1}</span>
                   <h3 className="mt-2 font-display text-[1.15rem] font-bold text-ink">{t}</h3>
                   <p className="mt-1.5 text-[0.95rem] leading-relaxed text-ink-soft">{d}</p>
                 </li>
@@ -206,7 +206,7 @@ export default function FreeVisibilityAuditPage() {
               ))}
             </div>
             <div className="mt-12 text-center">
-              <a href="#get-audit" className="inline-flex items-center justify-center rounded-full bg-signal px-8 py-4 text-[1rem] font-semibold text-white shadow-[0_8px_24px_-8px_rgba(255,77,46,0.65)] transition-colors hover:bg-signal-dim">
+              <a href="#get-audit" className="inline-flex items-center justify-center rounded-full bg-signal-dim px-8 py-4 text-[1rem] font-semibold text-white shadow-[0_8px_24px_-8px_rgba(255,77,46,0.65)] transition-colors hover:bg-ink">
                 Book My Free Visibility Call
               </a>
               <p className="mt-3 text-[0.85rem] text-ink-soft">For local service-based businesses. Free audit. No obligation.</p>

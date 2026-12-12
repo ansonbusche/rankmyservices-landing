@@ -105,6 +105,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Analytics />
         <ClickTracking />
         <HideOnFunnel>
+          <aside aria-label="Quick contact">
           <ChatWidget />
           <a
             href={`tel:${PHONE_E164}`}
@@ -112,6 +113,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           >
             Call or text: {PHONE_DISPLAY}
           </a>
+          </aside>
         </HideOnFunnel>
       </body>
     </html>

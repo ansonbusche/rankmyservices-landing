@@ -68,6 +68,7 @@ export function VideoPanel() {
       <video
         ref={videoRef}
         className="size-full"
+        aria-label="Rank My Services overview video, 2 minutes 3 seconds"
         src="/video/rms-hero.mp4"
         poster="/video/rms-hero-poster.jpg"
         muted
@@ -84,18 +85,19 @@ export function VideoPanel() {
         <button
           type="button"
           onClick={playWithSound}
-          aria-label="Play the Rank My Services explainer"
           className="group absolute inset-0 flex items-center justify-center bg-night/25 transition-colors hover:bg-night/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
         >
           <span
             aria-hidden
             className="absolute size-16 animate-ping rounded-full bg-signal opacity-40"
           />
-          <span className="relative flex size-16 items-center justify-center rounded-full bg-signal text-white shadow-[0_10px_30px_-10px_rgba(255,75,46,0.7)] transition-transform group-hover:scale-105">
+          <span className="relative flex size-16 items-center justify-center rounded-full bg-signal-dim text-white shadow-[0_10px_30px_-10px_rgba(255,75,46,0.7)] transition-transform group-hover:scale-105">
             <Play className="ml-1 size-5" fill="currentColor" strokeWidth={0} />
           </span>
           <span className="absolute inset-x-4 bottom-3.5 flex items-center justify-between font-mono text-[0.66rem] tracking-[0.08em] text-cream-on-dark-soft">
-            <span>WATCH THE OVERVIEW</span>
+            <span>
+              <span className="sr-only">Play with sound: </span>WATCH THE OVERVIEW
+            </span>
             <span className="font-semibold text-cream-on-dark">2:03</span>
           </span>
         </button>
@@ -105,7 +107,7 @@ export function VideoPanel() {
         <button
           type="button"
           onClick={unmute}
-          aria-label="Unmute the explainer"
+          aria-label="Tap for sound: unmute the explainer"
           className="absolute left-4 top-4 flex items-center gap-2 rounded-full bg-signal-dim px-4 py-2.5 font-display text-[0.82rem] font-bold tracking-tight text-white shadow-[0_10px_30px_-10px_rgba(255,75,46,0.7)] transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
         >
           <Volume2 className="size-4" />

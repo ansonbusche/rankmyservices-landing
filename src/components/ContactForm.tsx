@@ -68,7 +68,7 @@ export function ContactForm() {
           </p>
 
           <div>
-            <label htmlFor="contact-page-name" className="sr-only">
+            <label htmlFor="contact-page-name" className="mb-1.5 block text-[0.85rem] font-medium text-ink">
               Name
             </label>
             <input
@@ -84,7 +84,7 @@ export function ContactForm() {
           </div>
 
           <div>
-            <label htmlFor="contact-page-email" className="sr-only">
+            <label htmlFor="contact-page-email" className="mb-1.5 block text-[0.85rem] font-medium text-ink">
               Email
             </label>
             <input
@@ -100,7 +100,7 @@ export function ContactForm() {
           </div>
 
           <div>
-            <label htmlFor="contact-page-phone" className="sr-only">
+            <label htmlFor="contact-page-phone" className="mb-1.5 block text-[0.85rem] font-medium text-ink">
               Phone (optional)
             </label>
             <input
@@ -116,7 +116,7 @@ export function ContactForm() {
           </div>
 
           <div>
-            <label htmlFor="contact-page-message" className="sr-only">
+            <label htmlFor="contact-page-message" className="mb-1.5 block text-[0.85rem] font-medium text-ink">
               Message
             </label>
             <textarea
@@ -132,7 +132,7 @@ export function ContactForm() {
           </div>
 
           {status === "error" && (
-            <p className="text-[0.85rem] text-bad">
+            <p role="alert" className="text-[0.85rem] text-bad">
               Something went wrong sending that &mdash; try again, or email
               us directly at {CONTACT_EMAIL}.
             </p>

@@ -74,9 +74,10 @@ function CoverCard({
     <button
       type="button"
       onClick={onOpen}
-      aria-label={`View the full ${study.title} ${study.kicker}`}
-      className="group relative aspect-square w-[300px] shrink-0 overflow-hidden rounded-2xl border border-border-on-dark bg-night p-7 text-left transition-all hover:-translate-y-1 hover:border-signal focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
+      className="group relative aspect-square w-[min(300px,calc(100vw-2.5rem))] shrink-0 overflow-hidden rounded-2xl border border-border-on-dark bg-night p-7 text-left transition-all hover:-translate-y-1 hover:border-signal focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
     >
+      {/* The spoken name is the card's own visible text, prefixed for screen readers. */}
+      <span className="sr-only">View the full case study: </span>
       {/* Faint concentric grid, echoing the sheet artwork */}
       <span
         aria-hidden

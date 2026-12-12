@@ -20,7 +20,8 @@ export function StickyMobileCta() {
   }, []);
 
   return (
-    <div
+    <aside
+      aria-label="Call or get started"
       className={cn(
         // Kept above other fixed elements so the primary mobile CTA is always tappable.
         "fixed inset-x-0 bottom-0 z-[100000000] flex gap-2.5 border-t border-border bg-paper/95 px-4 py-3 backdrop-blur-md transition-transform duration-300 md:hidden",
@@ -39,6 +40,6 @@ export function StickyMobileCta() {
       <CtaLink event="hero_cta_clicked" variant="primary" className="flex-1">
         {PRIMARY_CTA_SHORT}
       </CtaLink>
-    </div>
+    </aside>
   );
 }

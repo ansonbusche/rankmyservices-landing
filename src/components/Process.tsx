@@ -35,7 +35,7 @@ export function Process() {
             <Reveal key={step.title} delay={i * 90}>
               <div className="relative pl-0">
                 <div className="flex items-center gap-3">
-                  <span className="font-display flex size-10 shrink-0 items-center justify-center rounded-full bg-signal text-[0.95rem] font-bold text-white">
+                  <span className="font-display flex size-10 shrink-0 items-center justify-center rounded-full bg-signal-dim text-[0.95rem] font-bold text-white">
                     {i + 1}
                   </span>
                   {i < STEPS.length - 1 && (

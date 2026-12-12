@@ -155,7 +155,7 @@ export default async function TownPage({ params }: { params: Promise<{ town: str
                     <li key={slug}>
                       <Link
                         href={townHref(slug)}
-                        className="inline-block rounded-full border border-border px-3 py-1 text-[0.85rem] text-ink-soft hover:border-signal-dim hover:text-ink"
+                        className="inline-block rounded-full border border-border px-3 py-1.5 text-[0.85rem] text-ink-soft hover:border-signal-dim hover:text-ink"
                       >
                         {townName(slug)}
                       </Link>

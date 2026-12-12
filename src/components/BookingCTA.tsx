@@ -102,7 +102,7 @@ export function BookingCTA() {
   };
 
   return (
-    <section id="book" className="relative overflow-hidden border-t border-night-soft bg-night py-24 sm:py-32">
+    <section id="book" aria-label="Contact Rank My Services" className="relative overflow-hidden border-t border-night-soft bg-night py-24 sm:py-32">
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
         <div className="beacon-sweep opacity-60" />
         <div className="absolute inset-0 bg-[radial-gradient(55%_45%_at_50%_100%,rgba(255,77,46,0.2),transparent_70%)]" />
@@ -208,30 +208,30 @@ export function BookingCTA() {
 
                 <div className="grid gap-3 sm:grid-cols-2">
                   <div>
-                    <label htmlFor="lead-name" className="sr-only">Your name</label>
-                    <input id="lead-name" name="name" type="text" required autoComplete="name" placeholder="Your name *" className={input} />
+                    <label htmlFor="lead-name" className="mb-1.5 block text-[0.85rem] font-medium text-cream-on-dark">Your name (required)</label>
+                    <input id="lead-name" name="name" type="text" required autoComplete="name" placeholder="First and last name" className={input} />
                   </div>
                   <div>
-                    <label htmlFor="lead-phone" className="sr-only">Phone number</label>
+                    <label htmlFor="lead-phone" className="mb-1.5 block text-[0.85rem] font-medium text-cream-on-dark">Phone number (required)</label>
                     <input
                       id="lead-phone"
                       name="phone"
                       type="tel"
                       required
                       autoComplete="tel"
-                      placeholder="Phone number *"
+                      placeholder="(555) 555-5555"
                       pattern="[^0-9]*([0-9][^0-9]*){10,}"
                       title="Please enter a phone number with at least 10 digits."
                       className={input}
                     />
                   </div>
                   <div>
-                    <label htmlFor="lead-email" className="sr-only">Email</label>
-                    <input id="lead-email" name="email" type="email" required autoComplete="email" placeholder="Email *" className={input} />
+                    <label htmlFor="lead-email" className="mb-1.5 block text-[0.85rem] font-medium text-cream-on-dark">Email (required)</label>
+                    <input id="lead-email" name="email" type="email" required autoComplete="email" placeholder="you@company.com" className={input} />
                   </div>
                   <div>
-                    <label htmlFor="lead-website" className="sr-only">Website (optional)</label>
-                    <input id="lead-website" name="website" type="text" autoComplete="url" placeholder="Website (optional)" className={input} />
+                    <label htmlFor="lead-website" className="mb-1.5 block text-[0.85rem] font-medium text-cream-on-dark">Website (optional)</label>
+                    <input id="lead-website" name="website" type="text" autoComplete="url" placeholder="yourbusiness.com" className={input} />
                   </div>
                 </div>
 
@@ -304,7 +304,7 @@ export function BookingCTA() {
                       type="checkbox"
                       name="contact_consent"
                       value="yes"
-                      className="mt-1 size-4 shrink-0 accent-[var(--color-signal)]"
+                      className="mt-0.5 size-6 shrink-0 accent-[var(--color-signal)]"
                     />
                     <span>
                       Optional: I agree that Rank My Services may call or text me at the number above about my

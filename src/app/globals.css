@@ -185,7 +185,8 @@ body {
   font-family: var(--font-display);
   font-style: normal;
   font-weight: 800;
-  color: var(--color-signal);
+  /* Darker accent: used on light backgrounds, where the bright accent fails contrast. */
+  color: var(--color-signal-dim);
 }
 
 .font-accent-on-dark {

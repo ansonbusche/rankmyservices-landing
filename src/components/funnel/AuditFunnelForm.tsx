@@ -397,11 +397,11 @@ export function AuditFunnelForm() {
                 <ArrowLeft className="size-4" /> Back
               </button>
             )}
-            <button type="submit" disabled={submitting} className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-signal px-6 py-3.5 text-[1rem] font-semibold text-white shadow-[0_8px_24px_-8px_rgba(255,77,46,0.65)] transition-colors hover:bg-signal-dim disabled:opacity-60">
+            <button type="submit" disabled={submitting} className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-signal-dim px-6 py-3.5 text-[1rem] font-semibold text-white shadow-[0_8px_24px_-8px_rgba(255,77,46,0.65)] transition-colors hover:bg-ink disabled:opacity-60">
               {submitting ? <><Loader2 className="size-4 animate-spin" /> Saving…</> : step === 2 ? <>Continue to Book My Call <ArrowRight className="size-4" /></> : <>Continue <ArrowRight className="size-4" /></>}
             </button>
           </div>
-          <p className="flex items-center justify-center gap-1.5 text-[0.78rem] text-ink-faint">
+          <p className="flex items-center justify-center gap-1.5 text-[0.78rem] text-ink-soft">
             <Lock className="size-3.5" /> Free audit. No obligation. We never sell your information.
           </p>
         </form>
@@ -455,7 +455,7 @@ export function AuditFunnelForm() {
               <button
                 type="button"
                 onClick={() => setStep(4)}
-                className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full bg-signal px-6 py-3.5 text-[1rem] font-semibold text-white shadow-[0_8px_24px_-8px_rgba(255,77,46,0.65)] transition-colors hover:bg-signal-dim"
+                className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full bg-signal-dim px-6 py-3.5 text-[1rem] font-semibold text-white shadow-[0_8px_24px_-8px_rgba(255,77,46,0.65)] transition-colors hover:bg-ink"
               >
                 <CalendarCheck className="size-4" /> I&rsquo;ve Booked My Call
               </button>
@@ -470,7 +470,7 @@ export function AuditFunnelForm() {
             <>
               <div className="mt-6 -mx-1 flex gap-2 overflow-x-auto px-1 pb-2" role="tablist" aria-label="Choose a day">
                 {byDay.map(([d]) => (
-                  <button key={d} type="button" role="tab" aria-selected={activeDay === d} onClick={() => { setDay(d); setPicked(""); }} className={cn("shrink-0 rounded-xl border px-3.5 py-2.5 text-[0.88rem] font-semibold transition-colors", activeDay === d ? "border-signal bg-signal text-white" : "border-border bg-paper-alt text-ink hover:border-border-strong")}>
+                  <button key={d} type="button" role="tab" aria-selected={activeDay === d} onClick={() => { setDay(d); setPicked(""); }} className={cn("shrink-0 rounded-xl border px-3.5 py-2.5 text-[0.88rem] font-semibold transition-colors", activeDay === d ? "border-signal bg-signal-dim text-white" : "border-border bg-paper-alt text-ink hover:border-border-strong")}>
                     {d}
                   </button>
                 ))}
@@ -484,7 +484,7 @@ export function AuditFunnelForm() {
               </div>
               <p className="mt-3 text-[0.8rem] text-ink-faint">Times shown in Mountain Time.</p>
               {bookError && <p role="alert" className="mt-3 rounded-xl bg-bad/10 px-4 py-3 text-[0.88rem] text-bad">{bookError}</p>}
-              <button type="button" disabled={!picked || booking} onClick={book} className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full bg-signal px-6 py-3.5 text-[1rem] font-semibold text-white shadow-[0_8px_24px_-8px_rgba(255,77,46,0.65)] transition-colors hover:bg-signal-dim disabled:opacity-50">
+              <button type="button" disabled={!picked || booking} onClick={book} className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full bg-signal-dim px-6 py-3.5 text-[1rem] font-semibold text-white shadow-[0_8px_24px_-8px_rgba(255,77,46,0.65)] transition-colors hover:bg-ink disabled:opacity-50">
                 {booking ? <><Loader2 className="size-4 animate-spin" /> Booking…</> : <><CalendarCheck className="size-4" /> Book My Free Consultation</>}
               </button>
             </>

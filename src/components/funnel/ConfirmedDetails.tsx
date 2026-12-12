@@ -53,7 +53,7 @@ export function ConfirmedDetails() {
             href={BOOKING_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-5 inline-flex items-center gap-2 rounded-full bg-signal px-6 py-3.5 text-[1rem] font-semibold text-white transition-colors hover:bg-signal-dim"
+            className="mt-5 inline-flex items-center gap-2 rounded-full bg-signal-dim px-6 py-3.5 text-[1rem] font-semibold text-white transition-colors hover:bg-ink"
           >
             <CalendarCheck className="size-4" /> Pick a Time
           </a>

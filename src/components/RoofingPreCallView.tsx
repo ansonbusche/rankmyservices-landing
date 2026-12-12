@@ -93,7 +93,7 @@ export function RoofingPreCallView() {
       <header className="border-b border-night-soft bg-night py-5">
         <div className="container-page flex items-center justify-center">
           <span className="flex items-center gap-2.5 text-cream-on-dark">
-            <span className="flex size-8 items-center justify-center rounded-full bg-signal text-white">
+            <span className="flex size-8 items-center justify-center rounded-full bg-signal-dim text-white">
               <Radio className="size-4" strokeWidth={2.5} />
             </span>
             <span className="font-display text-[1.05rem] font-bold tracking-tight">
@@ -159,7 +159,7 @@ export function RoofingPreCallView() {
                 <button
                   type="button"
                   onClick={toggleSound}
-                  aria-label={muted ? "Unmute video" : "Mute video"}
+                  aria-label={muted ? "Tap for sound: unmute video" : "Mute video"}
                   className="absolute bottom-4 right-4 flex items-center gap-[7px] rounded-full border border-cream-on-dark/25 bg-night/75 px-4 py-2 text-[0.82rem] font-semibold text-cream-on-dark backdrop-blur-md transition-colors hover:bg-night/90"
                 >
                   {muted ? (
@@ -195,19 +195,18 @@ export function RoofingPreCallView() {
                 <a
                   href="#book"
                   onClick={() => trackEvent("hero_cta_clicked")}
-                  className="group inline-flex items-center justify-center gap-2 rounded-full bg-signal px-7 py-[15px] text-[0.98rem] font-semibold text-white shadow-[0_8px_24px_-8px_rgba(255,77,46,0.65)] transition-all hover:bg-signal-dim"
+                  className="group inline-flex items-center justify-center gap-2 rounded-full bg-signal-dim px-7 py-[15px] text-[0.98rem] font-semibold text-white shadow-[0_8px_24px_-8px_rgba(255,77,46,0.65)] transition-all hover:bg-ink"
                 >
                   Book Your Search & AI Visibility Call
                   <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
                 </a>
-                <p className="mt-3.5 text-[0.85rem] text-cream-on-dark-soft/70">
+                <p className="mt-3.5 text-[0.85rem] text-cream-on-dark-soft">
                   Free 30-minute call &middot; No obligation
                 </p>
               </div>
             </Reveal>
           </div>
         </section>
-      </main>
 
       <section id="what-is-geo" className="bg-paper py-16 sm:py-20">
         <div className="container-page mx-auto max-w-2xl">
@@ -221,7 +220,7 @@ export function RoofingPreCallView() {
             {SEARCH_POINTS.map((point, i) => (
               <Reveal key={point.title} delay={i * 80}>
                 <div className="flex gap-4 border-b border-border py-[22px]">
-                  <span className="w-7 shrink-0 font-display text-[0.95rem] font-bold text-signal">
+                  <span className="w-7 shrink-0 font-display text-[0.95rem] font-bold text-signal-dim">
                     {String(i + 1).padStart(2, "0")}
                   </span>
                   <div>
@@ -279,9 +278,10 @@ export function RoofingPreCallView() {
           </Reveal>
         </div>
       </section>
+      </main>
 
       <footer className="border-t border-night-soft bg-night py-10 text-center">
-        <p className="text-[0.82rem] text-cream-on-dark-soft/70">
+        <p className="text-[0.82rem] text-cream-on-dark-soft">
           &copy; {new Date().getFullYear()} {BRAND_NAME} &middot;{" "}
           <Link href="/" className="hover:text-cream-on-dark">
             rankmyservices.io

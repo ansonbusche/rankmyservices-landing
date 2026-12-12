@@ -83,7 +83,7 @@ export function HowGEOWorks() {
               {OUTCOMES.map((item) => (
                 <span
                   key={item}
-                  className="rounded-full bg-signal px-5 py-2.5 text-[0.9rem] font-semibold text-white"
+                  className="rounded-full bg-signal-dim px-5 py-2.5 text-[0.9rem] font-semibold text-white"
                 >
                   {item}
                 </span>

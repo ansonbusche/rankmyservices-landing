@@ -123,7 +123,7 @@ export function ContactModal({
               </p>
 
               <div>
-                <label htmlFor="contact-name" className="sr-only">
+                <label htmlFor="contact-name" className="mb-1.5 block text-[0.85rem] font-medium text-ink">
                   Name
                 </label>
                 <input
@@ -139,7 +139,7 @@ export function ContactModal({
               </div>
 
               <div>
-                <label htmlFor="contact-email" className="sr-only">
+                <label htmlFor="contact-email" className="mb-1.5 block text-[0.85rem] font-medium text-ink">
                   Email
                 </label>
                 <input
@@ -155,7 +155,7 @@ export function ContactModal({
               </div>
 
               <div>
-                <label htmlFor="contact-phone" className="sr-only">
+                <label htmlFor="contact-phone" className="mb-1.5 block text-[0.85rem] font-medium text-ink">
                   Phone (optional)
                 </label>
                 <input
@@ -171,7 +171,7 @@ export function ContactModal({
               </div>
 
               <div>
-                <label htmlFor="contact-message" className="sr-only">
+                <label htmlFor="contact-message" className="mb-1.5 block text-[0.85rem] font-medium text-ink">
                   Message
                 </label>
                 <textarea
@@ -187,7 +187,7 @@ export function ContactModal({
               </div>
 
               {status === "error" && (
-                <p className="text-[0.85rem] text-bad">
+                <p role="alert" className="text-[0.85rem] text-bad">
                   Something went wrong sending that — try again, or email us
                   directly at {CONTACT_EMAIL}.
                 </p>
@@ -196,7 +196,7 @@ export function ContactModal({
               <button
                 type="submit"
                 disabled={status === "sending"}
-                className="w-full rounded-full bg-signal px-6 py-3.5 text-[0.95rem] font-semibold text-white shadow-[0_8px_24px_-8px_rgba(255,77,46,0.65)] transition-colors hover:bg-signal-dim disabled:opacity-60"
+                className="w-full rounded-full bg-signal-dim px-6 py-3.5 text-[0.95rem] font-semibold text-white shadow-[0_8px_24px_-8px_rgba(255,77,46,0.65)] transition-colors hover:bg-ink disabled:opacity-60"
               >
                 {status === "sending" ? "Sending…" : "Send message"}
               </button>

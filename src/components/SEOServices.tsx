@@ -53,7 +53,7 @@ export function SEOServices() {
           {SERVICES.map((service, i) => (
             <Reveal key={service.n} delay={Math.min(i, 4) * 60}>
               <div className="group grid gap-2 py-8 sm:grid-cols-[6rem_1fr] sm:gap-8 sm:py-10 lg:grid-cols-[8rem_18rem_1fr] lg:items-baseline">
-                <span className="font-display text-[2rem] font-bold leading-none text-signal/70 transition-colors group-hover:text-signal sm:text-[2.5rem]">
+                <span className="font-display text-[2rem] font-bold leading-none text-signal-dim sm:text-[2.5rem]">
                   {service.n}
                 </span>
                 <p className="font-display text-[1.3rem] font-bold leading-tight text-ink lg:text-[1.4rem]">

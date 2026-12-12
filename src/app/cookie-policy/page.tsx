@@ -85,7 +85,12 @@ export default function CookiePolicy() {
 
             <section>
               <h2 className={h2}>4. The full list</h2>
-              <div className="mt-4 overflow-x-auto">
+              <div
+                className="mt-4 overflow-x-auto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal-dim"
+                tabIndex={0}
+                role="region"
+                aria-label="Cookie list, scrollable"
+              >
                 <table className="w-full min-w-[560px] border-collapse text-left text-[0.9rem]">
                   <caption className="sr-only">Cookies and browser storage used on rankmyservices.io</caption>
                   <thead>

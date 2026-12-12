@@ -113,11 +113,11 @@ export default function AmericanForkPage() {
                     return (
                       <li key={a}>
                         {town ? (
-                          <Link href={`/utah/${town.slug}`} className="inline-block rounded-full border border-border px-3 py-1 text-[0.85rem] text-signal-dim hover:border-signal-dim">
+                          <Link href={`/utah/${town.slug}`} className="inline-block rounded-full border border-border px-3 py-1.5 text-[0.85rem] text-signal-dim hover:border-signal-dim">
                             {a}
                           </Link>
                         ) : (
-                          <span className="inline-block rounded-full border border-border px-3 py-1 text-[0.85rem] text-ink-soft">{a}</span>
+                          <span className="inline-block rounded-full border border-border px-3 py-1.5 text-[0.85rem] text-ink-soft">{a}</span>
                         )}
                       </li>
                     );

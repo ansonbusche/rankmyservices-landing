@@ -32,7 +32,7 @@ export function ServiceGrid() {
               </h3>
               <p className="text-[0.94rem] leading-relaxed text-cream-on-dark-soft">{service.shortDescription}</p>
               <ChipRow chips={service.chips} />
-              <span className="mt-auto flex w-fit items-center gap-2 rounded-full border border-signal bg-signal-soft-dark px-4 py-2.5 font-display text-[0.92rem] font-bold tracking-tight text-[#ff7e63] transition-colors duration-200 group-hover:bg-signal group-hover:text-white">
+              <span className="mt-auto flex w-fit items-center gap-2 rounded-full border border-signal bg-signal-soft-dark px-4 py-2.5 font-display text-[0.92rem] font-bold tracking-tight text-[#ff7e63] transition-colors duration-200 group-hover:bg-ink group-hover:text-white">
                 Explore {service.label}
                 <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" />
               </span>
