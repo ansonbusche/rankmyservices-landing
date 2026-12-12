@@ -228,10 +228,10 @@ export const SERVICES: ServiceCategory[] = [
     shortDescription:
       "Three SEO plans on one shared foundation, scoped from one local market to competitive metro areas.",
     description:
-      "Traditional and local SEO scoped to your market, from one primary local market to competitive metro areas. Every plan gets the same technical, on-page and local search foundation; plans differ by monthly content and market scope, not by holding back essential optimization.",
+      "Traditional and local SEO scoped to your market, from one primary local market to competitive metro areas. Every plan gets the same technical, on-page and local search foundation; plans differ by monthly content and market scope.",
     chips: ["Local SEO", "Technical SEO", "Content", "GBP"],
     highlights: [
-      "Comprehensive Technical SEO Engineering",
+      "Technical SEO",
       "Industry-Specific Local Search Strategy",
       "Recurring Website Health & SEO Audits",
       "Topical Authority & Content Architecture",
@@ -318,9 +318,9 @@ export const SERVICES: ServiceCategory[] = [
     accent: "Ads",
     icon: "gads",
     shortDescription:
-      "Done-for-you Google Ads — copywriting, retargeting, and weekly optimization, scaled to your spend.",
+      "Done-for-you Google Ads: copywriting, retargeting and weekly optimization, scaled to your spend.",
     description:
-      "Done-for-you Google Ads management — copywriting, retargeting, weekly optimization, and conversion tracking, scaled to your monthly ad spend. Every plan includes A/B tested copy and offer creation, not just campaign babysitting.",
+      "Done-for-you Google Ads management: copywriting, retargeting, weekly optimization and conversion tracking, scaled to your monthly ad spend. Every plan includes A/B tested copy and offer creation.",
     chips: ["Search Ads", "Retargeting", "A/B Testing", "Conversion Tracking"],
     highlights: [
       "Weekly optimization, not monthly",
@@ -457,9 +457,9 @@ export const SERVICES: ServiceCategory[] = [
     accent: "Ads",
     icon: "mads",
     shortDescription:
-      "Facebook & Instagram campaigns built from the scroll-by perspective — strategy and creative aligned.",
+      "Facebook and Instagram campaigns built around how people actually scroll.",
     description:
-      "Facebook and Instagram are powerful sales tools — when strategy and creativity align. We craft campaigns from the user’s perspective, focused on what actually captures attention, drives clicks, and converts.",
+      "Facebook and Instagram can bring in customers when the targeting and the creative both fit. We build campaigns from the user’s perspective, focused on what actually captures attention, drives clicks, and converts.",
     chips: ["Facebook", "Instagram", "Creative Testing", "Lookalike Audiences"],
     highlights: [
       "Fresh creatives every month",
@@ -478,7 +478,7 @@ export const SERVICES: ServiceCategory[] = [
         industry: "LOCAL SERVICE BUSINESS · FACEBOOK LEADS",
         metric: "-30% cost per lead",
         story:
-          "A three-tier TOFU/MOFU/BOFU funnel with continuous creative testing drove cost per lead from $3.82 down to $2.67 — 50 leads on $190.99 of total ad spend.",
+          "A three-tier TOFU/MOFU/BOFU funnel with continuous creative testing drove cost per lead from $3.82 down to $2.67, with 50 leads on $190.99 of total ad spend.",
       },
     ],
     pricingNote: "For budgets exceeding $5,000/month, contact us at anson@rankmyservices.io.",

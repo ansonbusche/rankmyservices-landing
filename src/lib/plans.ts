@@ -228,7 +228,7 @@ export const FOUNDATION: FoundationGroup[] = [
   {
     title: "Technical SEO",
     items: [
-      "Comprehensive website audit",
+      "Full website audit",
       "Crawlability, indexability & canonicals",
       "Sitemap and robots.txt",
       "Broken links & assets",

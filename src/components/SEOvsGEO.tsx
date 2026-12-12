@@ -23,8 +23,8 @@ export function SEOvsGEO() {
     <section id="what-is-geo" className="border-t border-border bg-paper-alt py-24 sm:py-32">
       <div className="container-page">
         <SectionHeading
-          title="Same customer. Two different battlegrounds. We run both."
-          description="Google still hands back ten links. ChatGPT, Claude, Gemini, and Perplexity hand back an answer. Winning one doesn't win the other — so our program covers both, side by side."
+          title="Your customers use Google and AI assistants. We work on both."
+          description="Google still hands back ten links. ChatGPT, Claude, Gemini, and Perplexity hand back an answer. Doing well in one doesn't mean you show up in the other, so we offer both, separately or together."
           align="center"
           className="mx-auto"
         />
@@ -71,11 +71,11 @@ export function SEOvsGEO() {
 
         <Reveal delay={200}>
           <p className="mx-auto mt-14 max-w-xl text-center text-[1.15rem] font-medium leading-snug text-ink">
-            SEO gets search engines to find your page.
+            SEO helps search engines find and rank your pages.
             <br />
-            GEO gets AI to explain why you belong in the answer.
+            GEO helps AI assistants understand your business well enough to recommend it.
             <br />
-            <span className="text-signal">We build both, on the same monthly cycle.</span>
+            <span className="text-signal">We work on both in the same monthly cycle.</span>
           </p>
         </Reveal>
 

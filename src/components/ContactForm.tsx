@@ -47,7 +47,7 @@ export function ContactForm() {
             Message sent
           </h2>
           <p className="mt-2 text-[0.92rem] leading-relaxed text-ink-soft">
-            Thanks, {name || "there"} &mdash; we&rsquo;ll get back to you at{" "}
+            Thanks, {name || "there"}. We&rsquo;ll get back to you at{" "}
             {email || "your email"} shortly.
           </p>
         </div>
@@ -133,7 +133,7 @@ export function ContactForm() {
 
           {status === "error" && (
             <p role="alert" className="text-[0.85rem] text-bad">
-              Something went wrong sending that &mdash; try again, or email
+              Something went wrong sending that. Try again, or email
               us directly at {CONTACT_EMAIL}.
             </p>
           )}

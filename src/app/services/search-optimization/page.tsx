@@ -208,8 +208,8 @@ export default function SearchOptimizationHub() {
               <span className="text-signal">Become the Answer.</span>
             </h1>
             <p className="mt-5 max-w-2xl text-[1.15rem] leading-relaxed text-cream-on-dark">
-              Powerful search and AI visibility solutions designed to help your business get found, earn
-              trust and attract more customers.
+              Search and AI visibility plans that help your business get found, earn trust and attract more
+              customers.
             </p>
             <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
               <a
@@ -262,7 +262,7 @@ export default function SearchOptimizationHub() {
                 One pricing section. Three ways to buy.
               </h2>
               <p className="mt-3 text-[0.98rem] leading-relaxed text-ink-soft">
-                SEO plans differ by monthly content and market scope, not by holding back essential
+                SEO plans differ by monthly content and market scope. Every plan gets the essential
                 optimization. The Full Stack combines SEO with GEO + AEO without paying for the
                 foundation twice.
               </p>

@@ -29,7 +29,7 @@ export function IndustryExamples() {
   return (
     <section className="border-t border-border py-24 sm:py-32">
       <div className="container-page">
-        <SectionHeading title="Every market has its own AI search battlefield." />
+        <SectionHeading title="Customers ask AI very specific questions." />
 
         <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
           {EXAMPLES.map((ex, i) => (
@@ -51,7 +51,7 @@ export function IndustryExamples() {
 
         <Reveal delay={200}>
           <p className="mx-auto mt-12 max-w-xl text-center text-[1.05rem] font-medium leading-snug text-ink">
-            These aren&rsquo;t just keywords. They&rsquo;re buying decisions.
+            People asking questions like these are usually ready to hire.
           </p>
         </Reveal>
       </div>

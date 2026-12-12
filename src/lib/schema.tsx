@@ -41,7 +41,7 @@ export const organization = {
   image: `${SITE_URL}/og-image.png`,
   description:
     "Rank My Services is an SEO and AI search visibility (GEO) company based in American Fork, Utah that helps established, owner-led businesses rank higher on Google and get discovered, cited, and recommended by ChatGPT, Claude, Gemini, and Perplexity.",
-  slogan: "SEO + GEO — search engines and AI search, covered.",
+  slogan: "SEO and GEO for Google and AI search.",
   email: CONTACT_EMAIL,
   telephone: PHONE_E164,
   // Lowest published monthly plan price (Meta Ads Basic, servicesData.ts).

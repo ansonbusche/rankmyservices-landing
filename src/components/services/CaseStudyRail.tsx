@@ -175,7 +175,7 @@ function SheetViewer({
           {study.story}
         </p>
         <p className="mt-2 pb-4 font-mono text-[0.68rem] uppercase tracking-[0.1em] text-cream-on-dark-soft/70">
-          Results vary by account, audience, and industry — past performance
+          Results vary by account, audience and industry, and past performance
           doesn&rsquo;t guarantee future results.
         </p>
       </div>

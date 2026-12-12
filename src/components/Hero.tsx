@@ -26,13 +26,13 @@ export function Hero() {
           <Reveal>
             <span className="inline-flex items-center gap-2 glass-dark rounded-full px-3.5 py-1.5 text-[0.78rem] font-semibold tracking-tight text-cream-on-dark-soft">
               <span className="size-1.5 animate-pulse-slow rounded-full bg-signal" />
-              SEO + GEO — search engines and AI search, covered
+              SEO and GEO for Google and AI search
             </span>
           </Reveal>
 
           <h1 className="mt-6 font-display text-[2.6rem] font-bold leading-[1.02] tracking-tight text-cream-on-dark sm:text-[3.6rem] lg:text-[4rem]">
-              When customers Google you &mdash; or ask ChatGPT{" "}
-              <span className="text-ember font-bold">who to hire</span> &mdash; does
+              When customers Google you or ask ChatGPT{" "}
+              <span className="text-ember font-bold">who to hire</span>, does
               your business show up?
           </h1>
 

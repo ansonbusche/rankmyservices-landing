@@ -16,7 +16,7 @@ import { faqSchema } from "@/lib/faq-data";
 
 const title = "SEO Services for Google and AI Answers";
 const description =
-  "Full-service SEO — technical, on-page, local SEO, Google Business Profile, content, and citations — layered with GEO so you show up in Google results and AI answers.";
+  "Full-service SEO (technical, on-page, local, Google Business Profile, content and citations), paired with GEO for Google results and AI answers.";
 
 export const metadata: Metadata = pageMetadata({
   path: "/seo",

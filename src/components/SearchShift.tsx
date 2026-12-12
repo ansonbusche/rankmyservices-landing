@@ -37,9 +37,9 @@ export function SearchShift() {
         <SectionHeading
           title={
             <>
-              Ten blue links
+              More customers now get
               <br />
-              became <span className="font-bold text-signal">one answer.</span>
+              <span className="font-bold text-signal">one answer</span> instead of ten links.
             </>
           }
         />
@@ -62,9 +62,8 @@ export function SearchShift() {
         <Reveal delay={200}>
           <div className="mx-auto mt-16 max-w-2xl text-center">
             <p className="text-[1.3rem] font-medium leading-snug text-ink sm:text-[1.5rem]">
-              The businesses inside the answer get considered.
-              <br />
-              The businesses outside it may never be seen.
+              If your business isn&rsquo;t named in that answer, the customer may
+              never see it.
             </p>
           </div>
         </Reveal>

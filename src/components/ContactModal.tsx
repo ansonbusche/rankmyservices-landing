@@ -84,7 +84,7 @@ export function ContactModal({
               Message sent
             </h3>
             <p className="mt-2 text-[0.92rem] leading-relaxed text-ink-soft">
-              Thanks, {name || "there"} — we&rsquo;ll get back to you at{" "}
+              Thanks, {name || "there"}. We&rsquo;ll get back to you at{" "}
               {email || "your email"} shortly.
             </p>
             <button
@@ -188,7 +188,7 @@ export function ContactModal({
 
               {status === "error" && (
                 <p role="alert" className="text-[0.85rem] text-bad">
-                  Something went wrong sending that — try again, or email us
+                  Something went wrong sending that. Try again, or email us
                   directly at {CONTACT_EMAIL}.
                 </p>
               )}

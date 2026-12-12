@@ -162,7 +162,7 @@ export const TOWNS: Town[] = [
     nearby: ["draper", "south-jordan", "salt-lake-city", "lehi"],
     faqs: [
       { q: "Do you offer SEO and AI search for Sandy, Utah businesses?", a: "Yes. We work with service businesses in Sandy and throughout Salt Lake County, delivered remotely from our base in American Fork, at published monthly prices." },
-      { q: "Can you guarantee my Sandy business ranks first?", a: "No, and anyone who promises that should raise a flag. Rankings and AI answers vary by search, platform and person. We improve what's within our control and report on it monthly." },
+      { q: "Can you guarantee my Sandy business ranks first?", a: "No. Be wary of anyone who promises that. Rankings and AI answers vary by search, platform and person. We improve what's within our control and report on it monthly." },
     ],
     caseStudies: ["hvac-air-quality-seo", "plumbing-geo", "hvac-paid-search"],
   },

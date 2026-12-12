@@ -12,13 +12,13 @@ const SERVICES = [
     n: "02",
     title: "Expert Authority Content",
     description:
-      "In-depth pages built to be cited, not skimmed — grounded in real expertise, not generic blog filler.",
+      "Detailed pages that answer real customer questions, written from what your business actually knows and does.",
   },
   {
     n: "03",
     title: "Schema & Structured Data",
     description:
-      "Article, author, and FAQ schema so AI systems can parse who wrote it and why it's credible.",
+      "Article, author and FAQ markup, so AI systems can tell who wrote a page and what it covers.",
   },
   {
     n: "04",
@@ -45,8 +45,8 @@ export function GEOServices() {
     <section id="services" className="border-t border-border py-24 sm:py-32">
       <div className="container-page">
         <SectionHeading
-          title="The GEO Engine: what we actually do, every month."
-          description="Not a one-time trick — a steady monthly cycle that builds the authority AI looks for."
+          title="What the GEO plan does each month"
+          description="The work repeats every month, so what AI tools find about you keeps getting clearer and better supported."
         />
 
         <div className="mt-14 divide-y divide-border border-y border-border">

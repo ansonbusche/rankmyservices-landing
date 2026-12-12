@@ -1,5 +1,5 @@
 // How an engagement runs, in four steps. Same facts as the homepage
-// "From invisible to measurable" section (src/components/Process.tsx);
+// "What working with us looks like" section (src/components/Process.tsx);
 // keep the two in step.
 export const HOW_IT_WORKS = [
   "A short kickoff call, then you give us the website access we need.",

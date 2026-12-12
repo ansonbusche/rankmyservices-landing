@@ -20,7 +20,7 @@ export function FAQ() {
   return (
     <section id="faq" className="border-t border-border py-24 sm:py-32">
       <div className="container-page">
-        <SectionHeading title="Your skepticism, handled." />
+        <SectionHeading title="Common questions" />
 
         <div className="mt-12 divide-y divide-border border-y border-border">
           {FAQS.map((item, i) => {

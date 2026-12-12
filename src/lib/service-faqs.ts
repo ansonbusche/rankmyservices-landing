@@ -99,7 +99,7 @@ function geoFaqs(): QA[] {
     },
     {
       q: "Can you guarantee ChatGPT will recommend us?",
-      a: "No, and anyone who promises that should raise a flag. AI answers shift by prompt, platform, and personalization. We optimize what's actually within our control and report what we changed.",
+      a: "No. Be wary of anyone who promises that. AI answers shift by prompt, platform, and personalization. We optimize what's actually within our control and report what we changed.",
     },
     {
       q: "Are you paying ChatGPT to list us?",

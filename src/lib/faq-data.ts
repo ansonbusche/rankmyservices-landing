@@ -13,15 +13,15 @@ export const FAQS = [
   },
   {
     q: "What is GEO, in plain terms?",
-    a: "GEO — Generative Engine Optimization — is the practice of making your content easy for AI to reference, summarize, and cite in answers from ChatGPT, Claude, and Google AI Overviews, so you show up as a trusted option.",
+    a: "GEO (generative engine optimization) is the practice of making your content easy for AI to reference, summarize, and cite in answers from ChatGPT, Claude, and Google AI Overviews, so you show up as a trusted option.",
   },
   {
     q: "How is GEO different from SEO?",
-    a: "SEO gets a page ranked in a list of links. GEO gets your business named inside the answer itself — often before anyone sees a list of links at all. The two overlap, and strong SEO helps GEO, which is why we run them together instead of picking one.",
+    a: "SEO gets a page ranked in a list of links. GEO helps your business get named inside the answer, often before anyone sees a list of links. The two overlap, and strong SEO helps GEO, which is why we run them together instead of picking one.",
   },
   {
     q: "Can you guarantee I'll rank #1 on ChatGPT?",
-    a: "No — and anyone who promises that should raise a flag. AI answers shift by prompt, platform, and personalization. We optimize what's actually within our control and report what we changed.",
+    a: "No. Be wary of anyone who promises that. AI answers shift by prompt, platform, and personalization. We optimize what's actually within our control and report what we changed.",
   },
   {
     q: "Are you paying ChatGPT to list us?",

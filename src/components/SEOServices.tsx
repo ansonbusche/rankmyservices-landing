@@ -4,7 +4,7 @@ import { Reveal } from "@/components/ui/Reveal";
 const SERVICES = [
   {
     n: "01",
-    title: "Comprehensive Technical SEO Engineering",
+    title: "Technical SEO",
     description:
       "A full technical audit plus advanced on-page SEO optimization, so search engines can crawl, index and understand every service page.",
   },
@@ -18,7 +18,7 @@ const SERVICES = [
     n: "03",
     title: "Local Citation Audit & Listing Strategy",
     description:
-      "We check your existing listings for consistent business information and map out the relevant directories worth being on — the local trust signals Google and AI systems look for.",
+      "We check your existing listings for consistent business information and map out the directories worth being listed in, since Google and AI systems use them to confirm your details.",
   },
   {
     n: "04",
@@ -45,7 +45,7 @@ export function SEOServices() {
     <section id="seo-services" className="border-t border-border py-24 sm:py-32">
       <div className="container-page">
         <SectionHeading
-          title="The SEO Engine: what we actually do, every month."
+          title="What the SEO plans do each month"
           description="Delivered by Rank My Services together with our white-label SEO partner, in the same monthly cycle as your GEO work."
         />
 

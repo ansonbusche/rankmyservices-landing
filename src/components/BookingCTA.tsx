@@ -112,11 +112,10 @@ export function BookingCTA() {
         <div className="mx-auto max-w-2xl text-center">
           <Reveal>
             <h2 className="font-display text-[2.1rem] font-bold leading-[1.06] tracking-tight text-cream-on-dark sm:text-[2.9rem]">
-              The question isn’t whether people will ask AI who to
-              hire.
+              When customers ask AI who to hire,
               <br />
-              It’s whether AI will know to{" "}
-              <span className="font-bold text-signal">recommend you.</span>
+              will it know to{" "}
+              <span className="font-bold text-signal">recommend you?</span>
             </h2>
           </Reveal>
           <Reveal delay={80}>

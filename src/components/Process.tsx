@@ -4,7 +4,7 @@ import { Reveal } from "@/components/ui/Reveal";
 const STEPS = [
   {
     title: "Onboard & get access",
-    description: "A short kickoff call, then we get the website access we need to start implementing — usually within a few days.",
+    description: "A short kickoff call, then we get the website access we need to start work, usually within a few days.",
   },
   {
     title: "Map the searches",
@@ -12,7 +12,7 @@ const STEPS = [
   },
   {
     title: "Build every month",
-    description: "New content, schema markup, authority signals, and citations added on a steady monthly cycle — not a one-time push.",
+    description: "New content, schema markup, authority signals and citations, added every month.",
   },
   {
     title: "Report & review",
@@ -28,7 +28,7 @@ export function Process() {
   return (
     <section className="border-t border-border bg-paper-alt py-24 sm:py-32">
       <div className="container-page">
-        <SectionHeading title="From invisible to measurable." />
+        <SectionHeading title="What working with us looks like" />
 
         <div className="mt-16 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-5">
           {STEPS.map((step, i) => (

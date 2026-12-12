@@ -69,8 +69,8 @@ export function VisibilityProblem() {
         <div>
           <Reveal>
             <h2 className="font-display text-[2.1rem] font-bold leading-[1.05] tracking-tight text-ink sm:text-[2.6rem]">
-              Your competitors may already be getting recommended &mdash;
-              without you knowing it.
+              Your competitors may already be getting recommended, and you may
+              not know it.
             </h2>
           </Reveal>
           <Reveal delay={80}>
@@ -128,8 +128,7 @@ export function VisibilityProblem() {
             </div>
 
             <p className="relative mt-4 text-center text-[0.75rem] text-cream-on-dark-soft/70">
-              Sample visualization for illustration &mdash; not actual client
-              data.
+              Sample illustration only, not real client data.
             </p>
           </div>
         </Reveal>

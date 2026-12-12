@@ -30,15 +30,15 @@ export function SEOHero() {
           </Reveal>
 
           <h1 className="mt-6 font-display text-[2.6rem] font-bold leading-[1.02] tracking-tight text-cream-on-dark sm:text-[3.6rem] lg:text-[3.9rem]">
-            Ranked in Google.{" "}
-            <span className="font-accent">Recommended by AI.</span>
+            SEO services for Google{" "}
+            <span className="font-accent">and AI search.</span>
           </h1>
 
           <p className="mt-6 max-w-xl text-[1.1rem] leading-relaxed text-cream-on-dark-soft">
-            Full SEO — technical, on-page, local, content, and citations —
+            Full SEO (technical, on-page, local, content and citations),
             delivered by Rank My Services together with our white-label SEO
-            partner, alongside the GEO work we already do. One plan, one
-            monthly cycle, both sides of search covered.
+            partner, alongside our GEO work. One plan and one monthly cycle
+            for both Google and AI search.
           </p>
 
           <Reveal delay={240}>
@@ -48,7 +48,7 @@ export function SEOHero() {
               </CtaLink>
             </div>
             <p className="mt-4 text-[0.88rem] text-cream-on-dark-soft">
-              We scope around what you already have &mdash; no need to buy
+              We scope around what you already have. You don&rsquo;t need to buy
               SEO and GEO together.
             </p>
           </Reveal>
@@ -71,7 +71,7 @@ export function SEOHero() {
             </ul>
             <p className="mt-6 text-[0.88rem] leading-relaxed text-cream-on-dark-soft">
               We audit what&rsquo;s already in place, then build a plan
-              around the gap &mdash; not a one-size package.
+              around what&rsquo;s missing.
             </p>
           </div>
         </Reveal>
