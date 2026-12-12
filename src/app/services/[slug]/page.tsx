@@ -6,6 +6,8 @@ import { BookingCTA } from "@/components/BookingCTA";
 import { StickyMobileCta } from "@/components/StickyMobileCta";
 import { ServiceDetail } from "@/components/services/ServiceDetail";
 import { ServiceTabs } from "@/components/services/ServiceTabs";
+import { SEOServices } from "@/components/SEOServices";
+import { SEOvsGEO } from "@/components/SEOvsGEO";
 import { SERVICES, getServiceBySlug } from "@/lib/servicesData";
 import type { ServiceCategory } from "@/lib/servicesData";
 import { pageMetadata } from "@/lib/seo";
@@ -90,6 +92,13 @@ export default async function ServiceDetailPage({
       <main id="main" className="flex-1 pt-[72px]">
         <ServiceTabs activeSlug={service.slug} />
         <ServiceDetail service={service} />
+        {service.slug === "seo" && (
+          <>
+            {/* Merged from the former /seo page (2026-12-11): the full SEO deliverables and how SEO relates to GEO. */}
+            <SEOServices />
+            <SEOvsGEO />
+          </>
+        )}
         {faqs.length > 0 && <LeadQuestion q={faqs[0].q} a={faqs[0].a} />}
         <HowItWorks service={service.label} ads={service.slug.endsWith("-ads")} />
         {faqs.length > 1 && (

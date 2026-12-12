@@ -3,13 +3,15 @@ import { CONTENT_UPDATED, SITE_URL } from "@/lib/config";
 import { SERVICES } from "@/lib/servicesData";
 import { GUIDES } from "@/lib/guides";
 import { TOWNS } from "@/lib/towns";
+import { PUBLISHED_CASE_STUDIES } from "@/lib/client-case-studies";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   // A fixed release date, not `new Date()`: a lastmod that changes on every
   // build without a content change teaches crawlers to ignore it.
   const lastModified = new Date(CONTENT_UPDATED);
 
-  const pages: { path: string; priority: number; changeFrequency: "weekly" | "monthly" | "yearly" }[] = [
+  // Guides carry their own `updated` date, so a guide edit moves only its own lastmod.
+  const pages: { path: string; priority: number; changeFrequency: "weekly" | "monthly" | "yearly"; updated?: string }[] = [
     { path: "", priority: 1, changeFrequency: "weekly" },
     { path: "/services", priority: 0.9, changeFrequency: "monthly" },
     { path: "/services/search-optimization", priority: 0.9, changeFrequency: "monthly" },
@@ -20,10 +22,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     { path: "/utah", priority: 0.8, changeFrequency: "monthly" },
     { path: "/american-fork", priority: 0.8, changeFrequency: "monthly" },
+    { path: "/utah-county", priority: 0.8, changeFrequency: "monthly" },
     ...TOWNS.map((t) => ({ path: `/utah/${t.slug}`, priority: 0.7, changeFrequency: "monthly" as const })),
     { path: "/guides", priority: 0.6, changeFrequency: "monthly" },
-    ...GUIDES.map((g) => ({ path: `/guides/${g.slug}`, priority: 0.7, changeFrequency: "monthly" as const })),
-    { path: "/seo", priority: 0.8, changeFrequency: "monthly" },
+    ...GUIDES.map((g) => ({ path: `/guides/${g.slug}`, priority: 0.7, changeFrequency: "monthly" as const, updated: g.updated })),
+    ...PUBLISHED_CASE_STUDIES.map((c) => ({ path: `/case-studies/${c.slug}`, priority: 0.7, changeFrequency: "monthly" as const, updated: c.updated })),
     { path: "/faq", priority: 0.7, changeFrequency: "monthly" },
     { path: "/about", priority: 0.6, changeFrequency: "monthly" },
     { path: "/contact", priority: 0.5, changeFrequency: "yearly" },
@@ -36,7 +39,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return pages.map((p) => ({
     url: `${SITE_URL}${p.path}`,
-    lastModified,
+    lastModified: p.updated ? new Date(p.updated) : lastModified,
     changeFrequency: p.changeFrequency,
     priority: p.priority,
   }));

@@ -279,7 +279,7 @@ export const FOUNDATION: FoundationGroup[] = [
       "Migration and redirect protection",
       "Automated QA validation",
       "Post-update verification*",
-      "Monthly progress reporting*",
+      "Monthly progress reporting",
     ],
   },
 ];

@@ -85,7 +85,7 @@ export const AMERICAN_FORK_FAQS: QA[] = [
   },
   {
     q: "Do you only work with businesses in American Fork?",
-    a: "No. American Fork is our base. We work with service businesses across Utah County, including Lehi, Pleasant Grove, Orem and Provo, and anywhere else in Utah or the United States. The work is delivered remotely, so location doesn't change what we deliver or what it costs.",
+    a: "No. American Fork is our base. We work with service businesses across Utah County, including Lehi, Pleasant Grove, Orem and Provo, and anywhere else in Utah or the United States. If you're in Utah County we can meet in person or online; either way the monthly work is done remotely and the price is the same.",
   },
   {
     q: "How much does SEO cost for an American Fork business?",
@@ -94,6 +94,35 @@ export const AMERICAN_FORK_FAQS: QA[] = [
   {
     q: "Is Rank My Services at rankmyservices.io the same company as rankmyservices.com?",
     a: "No. Rank My Services is the SEO, GEO and AEO agency based in American Fork, Utah, at rankmyservices.io. It is not affiliated with other businesses that use a similar name, including rankmyservices.com.",
+  },
+];
+
+// Utah County hub (/utah-county). Facts: base American Fork (base-american-fork), Utah service
+// area (service-area-utah), published prices, brand separation (brand-not-affiliated) and
+// in-person or online meetings for Utah County clients (in-person-or-online, owner 2026-12-11).
+export const UTAH_COUNTY_FACT =
+  "Rank My Services is an SEO, GEO and AEO agency based in American Fork, in north Utah County. We help service businesses from Lehi to Spanish Fork get found on Google and recommended by AI assistants such as ChatGPT, Gemini and Perplexity.";
+
+export const UTAH_COUNTY_FAQS: QA[] = [
+  {
+    q: "Are you actually based in Utah County?",
+    a: "Yes. We're in American Fork, in north Utah County. We offer SEO, GEO + AEO (AI search and answer engine optimization) and a combined Full Search Stack for service businesses across the county, at the same published monthly prices for every client.",
+  },
+  {
+    q: "Can we meet in person?",
+    a: "Yes. If you're in Utah County, we're happy to meet in person, or on a video call if that's easier for you. The ongoing work is done remotely.",
+  },
+  {
+    q: "Which Utah County cities do you work with?",
+    a: "Anywhere in the county. Several of the larger cities have their own page on this site, linked above, and we work just as happily with businesses in the smaller towns. Outside the county, we work with businesses across Utah and the rest of the United States.",
+  },
+  {
+    q: "Do I need a separate web page for every Utah County city I serve?",
+    a: "Not usually. A page for a city helps when you have something specific to say about working there, such as the jobs you do most often in that area or how quickly you can get there. Dozens of near-identical city pages with the name swapped tend to help nobody and can work against you. We start with the areas that bring you the most customers.",
+  },
+  {
+    q: "How much does SEO cost for a Utah County business?",
+    a: `Prices don't change by city or county. SEO starts at ${fmtUsd(SEO_PRICES.local)} a month, GEO + AEO is ${fmtUsd(GEO_PRICE)} a month, and the Full Search Stack starts at ${fmtUsd(STACK_PRICES.local)} a month. What moves the price is how many markets you want to compete in and how much new content you need each month.`,
   },
 ];
 

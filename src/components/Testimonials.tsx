@@ -14,7 +14,7 @@ export function Testimonials() {
           dark
           ids={["commercial-hvac-seo", "landscaping-geo", "tree-lawn-care-paid-search"]}
           title="Results from partner-run campaigns"
-          description="Reported results across SEO, AI search and paid search from campaigns run by our white-label fulfilment partner, shared with permission. Client names are withheld; results vary by market and account, and past performance doesn't guarantee future results."
+          description="Reported results across SEO, AI search and paid search from campaigns run by our white-label fulfilment partner in other U.S. markets, shared with permission. Client names are withheld; results vary by market and account, and past performance doesn't guarantee future results."
         />
 
         <Reveal delay={200}>

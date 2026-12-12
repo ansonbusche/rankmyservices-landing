@@ -19,8 +19,8 @@ const STEPS = [
     description: "A plain-English report at the end of each monthly cycle, and a call whenever you want one.",
   },
   {
-    title: "Compound over time",
-    description: "Search work builds over months, not weeks. Each monthly cycle adds to the last.",
+    title: "Keep building",
+    description: "Search work takes months, not weeks. Each month starts from what the last one found.",
   },
 ];
 

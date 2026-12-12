@@ -17,14 +17,14 @@ const GEO_ITEMS = [
 
 export function SEOvsGEO() {
   const pathname = usePathname();
-  const onSeoPage = pathname === "/seo";
+  const onSeoPage = pathname === "/services/seo";
 
   return (
     <section id="what-is-geo" className="border-t border-border bg-paper-alt py-24 sm:py-32">
       <div className="container-page">
         <SectionHeading
           title="Your customers use Google and AI assistants. We work on both."
-          description="Google still hands back ten links. ChatGPT, Claude, Gemini, and Perplexity hand back an answer. Doing well in one doesn't mean you show up in the other, so we offer both, separately or together."
+          description="Google still mostly hands back a list of links. ChatGPT, Claude, Gemini, and Perplexity hand back an answer. Doing well in one doesn't mean you show up in the other, so we offer both, separately or together."
           align="center"
           className="mx-auto"
         />
@@ -83,7 +83,7 @@ export function SEOvsGEO() {
           <Reveal delay={240}>
             <div className="mx-auto mt-10 flex justify-center">
               <Link
-                href="/seo"
+                href="/services/seo#seo-services"
                 className="group inline-flex items-center gap-2 text-[0.95rem] font-semibold text-ink underline decoration-border-strong decoration-2 underline-offset-4 transition-colors hover:text-signal hover:decoration-signal"
               >
                 See everything included in our SEO services

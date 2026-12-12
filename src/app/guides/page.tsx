@@ -12,7 +12,7 @@ import { SITE_URL } from "@/lib/config";
 import { JsonLd, breadcrumbSchema, graph, webPageSchema } from "@/lib/schema";
 
 const PATH = "/guides";
-const title = "SEO & AI Search Guides for Service Businesses";
+const title = "SEO, GEO & AI Search Guides for Businesses";
 const description =
   "Plain-English guides to SEO, GEO and AEO for service businesses: what it costs, how to get recommended by ChatGPT, and how to choose an agency.";
 
@@ -42,7 +42,7 @@ export default function GuidesIndex() {
         <section className="border-b border-border bg-paper-alt pb-12 pt-14 sm:pt-16">
           <div className="container-page max-w-3xl">
             <h1 className="font-display text-[2.2rem] font-bold leading-[1.06] tracking-tight text-ink sm:text-[3rem]">
-              Guides to SEO and AI search
+              Guides to SEO, GEO and AI search
             </h1>
             <p className="mt-5 text-[1.05rem] leading-relaxed text-ink-soft">
               Straight answers to the questions service business owners ask us most: what search optimization costs,

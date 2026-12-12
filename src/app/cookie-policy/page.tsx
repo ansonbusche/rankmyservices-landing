@@ -16,7 +16,7 @@ export const metadata: Metadata = pageMetadata({
 const h2 = "font-display text-[1.3rem] font-bold text-ink";
 
 export default function CookiePolicy() {
-  const updated = "December 15, 2026";
+  const updated = "December 11, 2026";
   const analyticsOn = Boolean(GA_MEASUREMENT_ID);
 
   return (
@@ -74,10 +74,10 @@ export default function CookiePolicy() {
                 They also keep the campaign that brought you there, and your first name for the confirmation page, in
                 session storage, which clears when you close the tab. The{" "}
                 <Link
-                  href="/free-visibility-audit/privacy-notice"
+                  href="/privacy#free-audit"
                   className="text-signal-dim underline underline-offset-2"
                 >
-                  audit privacy notice
+                  free audit pages section of our Privacy Policy
                 </Link>{" "}
                 has the detail.
               </p>

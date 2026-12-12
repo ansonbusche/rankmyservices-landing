@@ -19,6 +19,7 @@ export function pageMetadata({
   description,
   socialTitle,
   index = true,
+  absoluteTitle = false,
 }: {
   path: string;
   /** Short title; the layout template appends " | Rank My Services". */
@@ -27,11 +28,13 @@ export function pageMetadata({
   /** Full title for social cards (not templated). */
   socialTitle?: string;
   index?: boolean;
+  /** Use the title as-is, without the brand suffix (for titles that would pass 65 characters with it). */
+  absoluteTitle?: boolean;
 }): Metadata {
-  const fullTitle = socialTitle ?? `${title} | ${BRAND_NAME}`;
+  const fullTitle = socialTitle ?? (absoluteTitle ? title : `${title} | ${BRAND_NAME}`);
   const url = `${SITE_URL}${path === "/" ? "" : path}`;
   return {
-    title,
+    title: absoluteTitle ? { absolute: title } : title,
     description,
     alternates: { canonical: path },
     robots: { index, follow: true },

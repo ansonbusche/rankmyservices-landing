@@ -61,7 +61,7 @@ export function ServiceDetail({ service }: { service: ServiceCategory }) {
               Real-world results
             </h2>
             <p className="mt-2 text-[0.9rem] leading-relaxed text-cream-on-dark-soft">
-              Reported performance from {service.label} campaigns run by our white-label fulfilment partner, shared with permission. Results
+              Reported performance from {service.label} campaigns run by our white-label fulfilment partner in other U.S. markets, shared with permission. Results
               vary by account, audience and industry, and past performance
               doesn&rsquo;t guarantee future results.
             </p>

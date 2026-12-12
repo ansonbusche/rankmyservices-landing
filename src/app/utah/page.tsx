@@ -23,7 +23,7 @@ import { JsonLd, breadcrumbSchema, graph, utahServiceSchema, webPageSchema } fro
 // studies here only with client consent, dates and measured baselines.
 
 const PATH = "/utah";
-const title = "Utah SEO, GEO & AEO for Service Businesses";
+const title = "Utah SEO, GEO, AEO & AI Search Optimization";
 const description =
   "SEO, GEO and AEO for Utah service businesses: rank in Google and local search and get recommended by AI assistants. Published monthly plans from $858.";
 
@@ -108,8 +108,8 @@ export default function UtahPage() {
               Utah SEO &amp; AI search
             </span>
             <h1 className="mt-3 max-w-4xl font-display text-[2.3rem] font-bold leading-[1.04] tracking-tight text-cream-on-dark sm:text-[3.4rem]">
-              Get found. Get recommended.{" "}
-              <span className="text-signal">Get more Utah customers.</span>
+              Utah SEO &amp; AI search optimization.{" "}
+              <span className="text-signal">Get found, get recommended, get more customers.</span>
             </h1>
             <p className="mt-5 max-w-2xl text-[1.05rem] leading-relaxed text-cream-on-dark-soft">
               {UTAH_FACT}
@@ -177,7 +177,7 @@ export default function UtahPage() {
           <div className="container-page grid grid-cols-1 gap-12 lg:grid-cols-[1.4fr_1fr]">
             <div>
               <h2 className="font-display text-[1.7rem] font-bold tracking-tight text-ink sm:text-[2.1rem]">
-                How we work for Utah businesses
+                Our process for Utah businesses
               </h2>
               <ol className="mt-8 flex flex-col gap-6">
                 {HOW.map((h, i) => (
@@ -211,7 +211,7 @@ export default function UtahPage() {
           <div className="container-page">
             <div className="mb-10 max-w-2xl">
               <h2 className="font-display text-[1.7rem] font-bold tracking-tight text-ink sm:text-[2.1rem]">
-                What each plan includes
+                Plans and pricing
               </h2>
               <p className="mt-3 text-[0.98rem] leading-relaxed text-ink-soft">
                 Full pricing by market scope is on the{" "}
@@ -266,7 +266,15 @@ export default function UtahPage() {
             <div className="mt-8 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
               {TOWN_GROUPS.map(([county, towns]) => (
                 <div key={county}>
-                  <h3 className="font-display text-[1.05rem] font-bold text-ink">{county}</h3>
+                  <h3 className="font-display text-[1.05rem] font-bold text-ink">
+                    {county === "Utah County" ? (
+                      <Link href="/utah-county" className="underline-offset-2 hover:underline">
+                        {county}
+                      </Link>
+                    ) : (
+                      county
+                    )}
+                  </h3>
                   <ul className="mt-3 flex flex-col gap-2">
                     {towns.map((t) => (
                       <li key={t.href}>
@@ -283,7 +291,7 @@ export default function UtahPage() {
         </section>
         <section className="border-t border-border bg-paper py-20 sm:py-24">
           <div className="container-page">
-            <CaseStudyStrip ids={["roofing-seo", "plumbing-geo", "landscaping-paid-search"]} description="Reported results from campaigns run by our white-label fulfilment partner in other U.S. markets, shared with permission (locations shown on each sheet). Client names are withheld; results vary by market and account, and past performance doesn't guarantee future results." />
+            <CaseStudyStrip ids={["roofing-seo", "plumbing-geo", "landscaping-paid-search"]} description="Reported results from campaigns run by our white-label fulfilment partner in other U.S. markets, shared with permission (locations shown where available). Client names are withheld; results vary by market and account, and past performance doesn't guarantee future results." />
           </div>
         </section>
       </main>

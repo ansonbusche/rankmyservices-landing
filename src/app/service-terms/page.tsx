@@ -20,7 +20,7 @@ const h2 = "font-display text-[1.3rem] font-bold text-ink";
 const link = "text-signal-dim underline underline-offset-2";
 
 export default function ServiceTerms() {
-  const updated = "December 15, 2026";
+  const updated = "December 11, 2026";
 
   return (
     <>

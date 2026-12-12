@@ -9,7 +9,7 @@ import { BookingCTA } from "@/components/BookingCTA";
 import { StickyMobileCta } from "@/components/StickyMobileCta";
 import { QaList } from "@/components/services/QaList";
 import { GEO_PRICE, NO_GUARANTEE, SEO_PRICES, STACK_PRICES, fmtUsd } from "@/lib/plans";
-import { BUSINESS_HOURS, GBP_URL, PHONE_DISPLAY, PHONE_E164, REPLY_PROMISE } from "@/lib/config";
+import { BRAND_NAME, BUSINESS_HOURS, GBP_URL, PHONE_DISPLAY, PHONE_E164, REPLY_PROMISE } from "@/lib/config";
 import { TOWNS, sharedTownFaqs, townBySlug, townHref, townName } from "@/lib/towns";
 import { faqPageNode } from "@/lib/qa";
 import { pageMetadata } from "@/lib/seo";
@@ -24,10 +24,13 @@ export function generateStaticParams() {
   return TOWNS.map((t) => ({ town: t.slug }));
 }
 
-const meta = (name: string) => ({
-  title: `SEO & AI Search Optimization in ${name}, Utah`,
-  description: `Rank My Services helps ${name}, Utah service businesses rank on Google and get recommended by AI assistants. Published prices, remote delivery.`,
-});
+// Names every service the page offers; drops the brand suffix when it would push the title past 65 characters.
+const meta = (name: string) => {
+  const title = `${name} SEO, GEO & AI Search Optimization`;
+  return { title, absoluteTitle: title.length + ` | ${BRAND_NAME}`.length > 65, description: descFor(name) };
+};
+const descFor = (name: string) =>
+  `Rank My Services helps ${name}, Utah service businesses rank on Google and get recommended by AI assistants. Published prices, remote delivery.`;
 
 export async function generateMetadata({ params }: { params: Promise<{ town: string }> }): Promise<Metadata> {
   const t = townBySlug((await params).town);
@@ -72,7 +75,7 @@ export default async function TownPage({ params }: { params: Promise<{ town: str
               {t.name}, Utah &middot; {t.county}
             </span>
             <h1 className="mt-3 max-w-4xl font-display text-[2.3rem] font-bold leading-[1.04] tracking-tight text-cream-on-dark sm:text-[3.4rem]">
-              SEO and AI search optimization for businesses in <span className="text-signal">{t.name}, Utah</span>
+              SEO, GEO and AI search optimization for businesses in <span className="text-signal">{t.name}, Utah</span>
             </h1>
             <p className="mt-5 max-w-2xl text-[1.05rem] leading-relaxed text-cream-on-dark-soft">{t.intro}</p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -188,7 +191,7 @@ export default async function TownPage({ params }: { params: Promise<{ town: str
           <div className="container-page">
             <CaseStudyStrip
               ids={t.caseStudies}
-              description="Reported results from campaigns run by our white-label fulfilment partner in other U.S. markets, shared with permission (locations shown on each sheet). Client names are withheld; results vary by market and account, and past performance doesn't guarantee future results."
+              description="Reported results from campaigns run by our white-label fulfilment partner in other U.S. markets, shared with permission (locations shown where available). Client names are withheld; results vary by market and account, and past performance doesn't guarantee future results."
             />
           </div>
         </section>

@@ -22,6 +22,9 @@ const nextConfig: NextConfig = {
         destination: "/roofingpre-call",
         permanent: true,
       },
+      // 2026-12-11: /seo merged into /services/seo (one page per service; the two were competing for "SEO services").
+      { source: "/seo", destination: "/services/seo", statusCode: 301 },
+      { source: "/free-visibility-audit/privacy-notice", destination: "/privacy#free-audit", statusCode: 301 },
     ];
   },
 };

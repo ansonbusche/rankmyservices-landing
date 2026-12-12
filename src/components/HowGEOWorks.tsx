@@ -25,10 +25,10 @@ export function HowGEOWorks() {
         <div className="max-w-2xl">
           <Reveal>
             <h2 className="font-display text-[2.1rem] font-bold leading-[1.05] tracking-tight text-ink sm:text-[2.85rem]">
-              You can&rsquo;t pay to be named in ChatGPT&rsquo;s answers.
+              There&rsquo;s no way to buy a spot in ChatGPT&rsquo;s answers.
               <br />
-              You can make your business easier for AI to{" "}
-              <span className="font-bold text-signal">trust and recommend.</span>
+              What you can do is make your business easy for AI to{" "}
+              <span className="font-bold text-signal">check and recommend.</span>
             </h2>
           </Reveal>
         </div>
@@ -49,8 +49,8 @@ export function HowGEOWorks() {
 
         <Reveal delay={140}>
           <p className="mt-5 max-w-2xl text-[1rem] leading-relaxed text-ink-soft">
-            Instead, we strengthen the digital signals AI systems can use
-            when researching your business and your market.
+            Instead, we make the information about your business clearer and
+            more consistent everywhere AI tools look.
           </p>
         </Reveal>
 

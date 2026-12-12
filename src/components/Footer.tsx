@@ -17,7 +17,7 @@ export function Footer() {
 
           <div className="-my-1 flex flex-wrap items-center gap-x-6 text-[0.9rem] text-cream-on-dark-soft sm:text-[0.85rem]">
             <Link href="/services" className="py-2 hover:text-cream-on-dark">Services</Link>
-            <Link href="/seo" className="py-2 hover:text-cream-on-dark">SEO Services</Link>
+            <Link href="/services/seo" className="py-2 hover:text-cream-on-dark">SEO Services</Link>
             <Link href="/utah" className="py-2 hover:text-cream-on-dark">Utah SEO &amp; AI Search</Link>
             <Link href="/american-fork" className="py-2 hover:text-cream-on-dark">American Fork</Link>
             <Link href="/utah#towns" className="py-2 hover:text-cream-on-dark">Utah Towns</Link>

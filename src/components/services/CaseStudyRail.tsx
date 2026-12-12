@@ -37,13 +37,15 @@ export function CaseStudyRail({ studies }: { studies: CaseStudy[] }) {
             className="animate-marquee flex w-max gap-5 px-6 sm:px-10"
             style={{ animationDuration: `${track.length * 7}s` }}
           >
-            {track.map((study, i) => (
-              <CoverCard
-                key={`${study.image}-${i}`}
-                study={study}
-                onOpen={() => setOpen(study)}
-              />
-            ))}
+            {track.map((study, i) => {
+              // The second copy only makes the loop seamless: hide it from screen readers and keyboard focus.
+              const clone = i >= studies.length;
+              return (
+                <div key={`${study.image}-${i}`} className="contents" aria-hidden={clone || undefined} inert={clone || undefined}>
+                  <CoverCard study={study} onOpen={() => setOpen(study)} />
+                </div>
+              );
+            })}
           </div>
         </div>
       ) : (

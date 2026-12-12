@@ -1,0 +1,12 @@
+# One hop from any old address to the canonical https://rankmyservices.io (no http -> https -> apex chain).
+[[redirects]]
+  from = "http://www.rankmyservices.io/*"
+  to = "https://rankmyservices.io/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.rankmyservices.io/*"
+  to = "https://rankmyservices.io/:splat"
+  status = 301
+  force = true

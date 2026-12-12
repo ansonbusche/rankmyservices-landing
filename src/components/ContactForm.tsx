@@ -63,7 +63,7 @@ export function ContactForm() {
           <input type="hidden" name="form-name" value="contact-page" />
           <p className="hidden">
             <label>
-              Don&rsquo;t fill this out: <input name="bot-field" />
+              Don&rsquo;t fill this out: <input name="bot-field" tabIndex={-1} autoComplete="off" />
             </label>
           </p>
 

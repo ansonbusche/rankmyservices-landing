@@ -51,7 +51,7 @@ export function FunnelFooter() {
       <div className="container-page text-[0.8rem] leading-relaxed text-cream-on-dark-soft">
         <div className="flex flex-wrap items-center gap-x-6">
           <Link href="/privacy" className="py-2 hover:text-cream-on-dark">Privacy Policy</Link>
-          <Link href="/free-visibility-audit/privacy-notice" className="py-2 hover:text-cream-on-dark">Audit privacy notice</Link>
+          <Link href="/privacy#free-audit" className="py-2 hover:text-cream-on-dark">Audit privacy notice</Link>
           <Link href="/terms" className="py-2 hover:text-cream-on-dark">Terms</Link>
           <AdTrackingToggle />
         </div>

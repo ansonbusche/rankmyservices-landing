@@ -19,15 +19,15 @@ import { JsonLd, americanForkServiceSchema, breadcrumbSchema, graph, webPageSche
 // American Fork is the company's real base (fact base-american-fork, city only), so this is one genuine
 // home-city page, not a copy-paste city page. Facts used: base city, Utah service area (service-area-utah),
 // published prices, verified Google Business Profile (gbp-profile) and the brand-separation statement
-// (fact brand-not-affiliated). Not claimed: an office or street address, in-person meetings, local clients,
-// reviews or rankings.
+// (fact brand-not-affiliated) and in-person or online meetings for Utah County clients (fact in-person-or-online).
+// Not claimed: an office or street address, local clients, reviews or rankings.
 
 const PATH = "/american-fork";
-const title = "American Fork SEO & AI Search Optimization Agency";
+const title = "American Fork SEO, GEO & AI Search Optimization";
 const description =
   "Rank My Services is an SEO, GEO and AEO agency based in American Fork, Utah, helping Utah County service businesses rank on Google and get recommended by AI.";
 
-export const metadata: Metadata = pageMetadata({ path: PATH, title, description });
+export const metadata: Metadata = pageMetadata({ path: PATH, title, description, absoluteTitle: true });
 
 const PLANS = [
   { name: "SEO", href: "/services/seo", from: fmtUsd(SEO_PRICES.local), line: "Google Search and local results for the services and areas you really serve." },
@@ -57,7 +57,7 @@ export default function AmericanForkPage() {
               American Fork, Utah
             </span>
             <h1 className="mt-3 max-w-4xl font-display text-[2.3rem] font-bold leading-[1.04] tracking-tight text-cream-on-dark sm:text-[3.4rem]">
-              SEO and AI search optimization agency in <span className="text-signal">American Fork, Utah</span>
+              SEO, GEO and AI search optimization agency in <span className="text-signal">American Fork, Utah</span>
             </h1>
             <p className="mt-5 max-w-2xl text-[1.05rem] leading-relaxed text-cream-on-dark-soft">{AMERICAN_FORK_FACT}</p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -125,9 +125,14 @@ export default function AmericanForkPage() {
                   })}
                 </ul>
                 <p className="mt-4 text-[0.88rem] leading-relaxed text-ink-soft">
-                  Plus the rest of Utah and the United States. Work is delivered remotely. See{" "}
+                  Plus the rest of Utah and the United States. If you&rsquo;re in Utah County, we can meet in
+                  person or online. See{" "}
+                  <Link href="/utah-county" className="font-semibold text-signal-dim underline underline-offset-2">
+                    how we work across Utah County
+                  </Link>{" "}
+                  and{" "}
                   <Link href="/utah" className="font-semibold text-signal-dim underline underline-offset-2">
-                    how we work with Utah businesses
+                    across Utah
                   </Link>
                   .
                 </p>
@@ -184,7 +189,7 @@ export default function AmericanForkPage() {
         </section>
         <section className="border-t border-border bg-paper py-20 sm:py-24">
           <div className="container-page">
-            <CaseStudyStrip ids={["lawn-care-seo", "construction-geo", "hvac-paid-search"]} description="Reported results from campaigns run by our white-label fulfilment partner in other U.S. markets, shared with permission (locations shown on each sheet). Client names are withheld; results vary by market and account, and past performance doesn't guarantee future results." />
+            <CaseStudyStrip ids={["lawn-care-seo", "construction-geo", "hvac-paid-search"]} description="Reported results from campaigns run by our white-label fulfilment partner in other U.S. markets, shared with permission (locations shown where available). Client names are withheld; results vary by market and account, and past performance doesn't guarantee future results." />
           </div>
         </section>
       </main>

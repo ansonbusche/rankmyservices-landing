@@ -8,7 +8,7 @@ const FOR_YOU = [
   "You compete in a crowded market",
   "Customers research before hiring",
   "You already have real-world credibility",
-  "You want to build authority before AI search gets even more competitive",
+  "You want a head start on competitors who haven't started on AI search yet",
   "You understand this is a visibility strategy, not an overnight hack",
 ];
 

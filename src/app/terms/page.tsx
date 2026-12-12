@@ -223,7 +223,7 @@ export default function Terms() {
   return (
     <PolicyPage
       title="Terms of Use"
-      updated="December 15, 2026"
+      updated="December 11, 2026"
       intro={
         <p>
           These terms cover use of this website. They are separate from the terms of a paid engagement, which are in

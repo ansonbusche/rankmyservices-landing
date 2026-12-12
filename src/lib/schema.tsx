@@ -220,6 +220,19 @@ export function americanForkServiceSchema(path: string, description: string) {
   };
 }
 
+export function utahCountyServiceSchema(path: string, description: string, cities: string[]) {
+  const url = `${SITE_URL}${path}`;
+  return {
+    ...utahServiceSchema(path, description),
+    "@id": `${url}#service`,
+    name: "SEO, GEO & AEO in Utah County, Utah",
+    areaServed: [
+      { "@type": "AdministrativeArea", name: "Utah County, Utah" },
+      ...cities.map((c) => ({ "@type": "City", name: `${c}, Utah` })),
+    ],
+  };
+}
+
 export function townServiceSchema(path: string, description: string, town: string, county: string) {
   const url = `${SITE_URL}${path}`;
   return {

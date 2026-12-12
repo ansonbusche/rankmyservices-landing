@@ -33,7 +33,7 @@ export function ROICalculator() {
         <div>
           <SectionHeading
             title="You don't need thousands of AI leads for this to matter."
-            description="When one job is worth thousands, visibility doesn't need to win you hundreds of customers to pay for itself."
+            description="If one job is worth thousands of dollars, it doesn't take many new customers to cover the cost."
           />
         </div>
 

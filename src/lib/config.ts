@@ -75,7 +75,7 @@ export const COMPANY_PROFILES = [
 
 // Date of the last substantive content release. Used for sitemap lastmod so
 // crawlers see a real change date instead of "now" on every build.
-export const CONTENT_UPDATED = "2026-12-08";
+export const CONTENT_UPDATED = "2026-12-11";
 
 
 // Service navigation (services pages navbar + mobile strip). SEO and GEO + AEO

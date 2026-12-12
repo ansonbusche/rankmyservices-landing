@@ -78,7 +78,7 @@ export default function AccessibilityStatement() {
   return (
     <PolicyPage
       title="Accessibility Statement"
-      updated="December 15, 2026"
+      updated="December 11, 2026"
       intro={
         <p>
           {BRAND_NAME} wants everyone to be able to use this website, including people who use screen readers,

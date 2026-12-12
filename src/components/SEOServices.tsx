@@ -30,7 +30,7 @@ const SERVICES = [
     n: "05",
     title: "Conversion Pathway & User Experience Optimization",
     description:
-      "We review how visitors move from search to a call or form, and fix what gets in the way, inside a strategy built for your industry and market.",
+      "We review how visitors move from search to a call or form, and recommend or make fixes where we have access, inside a strategy built for your industry and market.",
   },
   {
     n: "06",
@@ -46,7 +46,7 @@ export function SEOServices() {
       <div className="container-page">
         <SectionHeading
           title="What the SEO plans do each month"
-          description="Delivered by Rank My Services together with our white-label SEO partner, in the same monthly cycle as your GEO work."
+          description="Delivered by Rank My Services together with our white-label SEO partner, in the same monthly cycle as any GEO + AEO work you add."
         />
 
         <div className="mt-14 divide-y divide-border border-y border-border">

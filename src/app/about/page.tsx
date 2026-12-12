@@ -15,7 +15,7 @@ import { JsonLd, breadcrumbSchema, graph, webPageSchema } from "@/lib/schema";
 // histories are claimed. Add verified company profiles (sameAs) and genuine,
 // permissioned case studies here only once they exist.
 
-const title = "About Us: SEO & AI Search Agency in Utah";
+const title = "About Us: SEO, GEO & AI Search Agency in Utah";
 const description =
   "Rank My Services is an SEO, GEO and AEO agency based in American Fork, Utah, helping service businesses get found on Google and recommended by AI search.";
 
@@ -73,11 +73,15 @@ export default function AboutPage() {
               ChatGPT, Claude, Gemini and Perplexity.
             </p>
             <p>
-              We combine SEO, GEO and AEO with competitive research, website optimization and ongoing
-              performance analysis. We keep a working list for each client: the searches that
+              For each client we keep a working list: the searches that
               matter, the competitors that show up for them, and the improvements worth making
               next. We work with businesses across Utah and the rest of the
-              United States, and all of our work is delivered remotely.
+              United States. If you&rsquo;re in Utah County, we can meet in person or online. The
+              ongoing work is done remotely.
+            </p>
+            <p>
+              {BRAND_NAME} is the American Fork agency at rankmyservices.io. We are not affiliated
+              with other businesses that use a similar name, including rankmyservices.com.
             </p>
 
             <h2 className="pt-4 font-display text-[1.4rem] font-bold text-ink">How we work</h2>

@@ -33,12 +33,12 @@ const sections: PolicySection[] = [
         </p>
         <p>
           This policy covers personal information we handle through rankmyservices.io, through our forms, on-site
-          assistant, calls, texts and emails, and while providing services to clients. The free visibility audit
-          pages have an additional{" "}
-          <Link href="/free-visibility-audit/privacy-notice" className={policyLink}>
-            audit privacy notice
-          </Link>
-          .
+          assistant, calls, texts and emails, and while providing services to clients. It also covers the free
+          visibility audit pages reached from our ads; the{" "}
+          <a href="#free-audit" className={policyLink}>
+            free audit pages section
+          </a>{" "}
+          explains what is different there.
         </p>
         <p>
           It does not cover websites or services run by other companies, including the search engines and AI
@@ -122,7 +122,7 @@ const sections: PolicySection[] = [
           </li>
           <li>
             <strong>Meta</strong> receives advertising measurement data from the free visibility audit pages only, as
-            described in the audit privacy notice.
+            described in the free audit pages section below.
           </li>
         </ul>
         <p>
@@ -152,13 +152,48 @@ const sections: PolicySection[] = [
     ),
   },
   {
+    id: "free-audit",
+    title: "Free visibility audit pages and Meta ad measurement",
+    body: (
+      <>
+        <p>
+          Our Facebook and Instagram ads lead to separate free visibility audit pages. When you request an audit
+          there, we collect your name, business name, website, industry, city and state, email, phone number, your
+          role in the business and, if you choose, what you would most like to improve. We also record which ad or
+          link brought you there, such as the campaign name. We use this to prepare your audit, schedule and hold your
+          consultation, and contact you about your request. Submissions are stored with our website host, Netlify. If
+          you book a consultation, Google Calendar creates the event and sends you the invitation.
+        </p>
+        <p>
+          Those pages use the Meta Pixel and Meta&rsquo;s Conversions API to measure whether our ads lead to audit
+          requests and booked consultations. This can include page views, the fact that a request or booking was
+          completed, browser and device information, your IP address, Meta cookie identifiers (_fbp and _fbc), the
+          page address including any ad tracking parameters, an internal reference number for your request, and your
+          email, phone number, name, city and state in hashed form (turned into a one-way code) so Meta can match the
+          event to an ad. We do not send your business details or form answers to Meta.
+        </p>
+        <p>
+          You can turn this off with the &ldquo;Opt out of ad measurement&rdquo; link at the bottom of those pages or
+          the switch in our{" "}
+          <Link href="/cookie-policy" className={policyLink}>
+            Cookie Policy
+          </Link>
+          , and we honor the Global Privacy Control browser signal. You can also manage ad preferences in your Meta
+          account settings. To request an audit, you agree that we may contact you by phone, text or email about your
+          audit request and consultation only; reply STOP to any text to stop texts.
+        </p>
+      </>
+    ),
+  },
+  {
     id: "contact-consent",
     title: "Calls, texts and email",
     body: (
       <>
         <p>
-          If you tick the optional box on a form, you agree that we may call or text you at the number you gave about
-          your enquiry. That box is never required to send a form. Message frequency varies, and message and data
+          On our main website forms, if you tick the optional box, you agree that we may call or text you at the number
+          you gave about your enquiry. On those forms the box is never required. The free audit pages work differently,
+          as described above. Message frequency varies, and message and data
           rates may apply. Reply STOP to any text to opt out, or HELP for help.
         </p>
         <p>
@@ -277,7 +312,7 @@ export default function PrivacyPolicy() {
   return (
     <PolicyPage
       title="Privacy Policy"
-      updated="December 15, 2026"
+      updated="December 11, 2026"
       intro={
         <p>
           This policy explains what personal information {BRAND_NAME} collects, why, who we share it with and the

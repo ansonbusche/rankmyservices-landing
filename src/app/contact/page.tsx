@@ -9,7 +9,7 @@ import { BUSINESS_HOURS, CONTACT_EMAIL, GBP_URL, PHONE_DISPLAY, PHONE_E164, REPL
 import { pageMetadata } from "@/lib/seo";
 import { JsonLd, breadcrumbSchema, graph, webPageSchema } from "@/lib/schema";
 
-const title = "Contact Us: Call, Text or Message About SEO & AI Search";
+const title = "Contact Us: Call, Text or Send a Message";
 const description =
   `Talk to Rank My Services about SEO and AI search visibility. Call or text ${PHONE_DISPLAY}, email us, or send us a message.`;
 

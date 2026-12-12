@@ -12,7 +12,7 @@ import { cn } from "@/lib/utils";
 export function CaseStudyStrip({
   ids,
   title = "Results from partner-run campaigns",
-  description = "Reported results from campaigns run by our white-label fulfilment partner, shared with permission. Client names are withheld; results vary by market and account, and past performance doesn't guarantee future results.",
+  description = "Reported results from campaigns run by our white-label fulfilment partner in other U.S. markets, shared with permission. Client names are withheld; results vary by market and account, and past performance doesn't guarantee future results.",
   dark = false,
   headingLevel = "h2",
   className,

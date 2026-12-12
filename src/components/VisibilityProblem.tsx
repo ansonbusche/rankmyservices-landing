@@ -69,8 +69,8 @@ export function VisibilityProblem() {
         <div>
           <Reveal>
             <h2 className="font-display text-[2.1rem] font-bold leading-[1.05] tracking-tight text-ink sm:text-[2.6rem]">
-              Your competitors may already be getting recommended, and you may
-              not know it.
+              ChatGPT might already be sending customers to your competitors. Have
+              you checked?
             </h2>
           </Reveal>
           <Reveal delay={80}>

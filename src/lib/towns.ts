@@ -2,9 +2,11 @@ import type { QA } from "@/lib/qa";
 
 // Utah town pages (/utah/<slug>). Owner-confirmed 2026-12-08 (in chat): fulfillment
 // is delivered remotely anywhere in the US, including every Utah town listed here.
+// Owner-stated 2026-12-11 (fact in-person-or-online): Utah County clients can meet
+// in person or online; the monthly work is still delivered remotely.
 // Each page uses only public facts about the town (county, neighbors, landmarks)
 // plus the company's published facts. Not claimed: an office or address in the town,
-// in-person meetings, local clients, reviews or rankings.
+// local clients, reviews or rankings. In-person meetings: Utah County only.
 
 export type Town = {
   slug: string;
@@ -44,12 +46,12 @@ export const TOWNS: Town[] = [
     county: "Utah County",
     where: "on the northwest shore of Utah Lake, one of the fastest-growing cities in Utah",
     intro:
-      "Saratoga Springs keeps adding neighborhoods, and every new household searches for the same things: landscapers, HVAC, cleaners, contractors. We help service businesses in Saratoga Springs get found on Google and recommended by AI assistants when those searches happen.",
+      "Saratoga Springs keeps adding neighborhoods, and new households tend to search for the same things: landscapers, HVAC, cleaners, contractors. We help service businesses in Saratoga Springs show up on Google and in AI answers when those searches happen.",
     local:
       "Many Saratoga Springs homes are new builds, so searches lean toward landscaping, fencing, window coverings, HVAC maintenance and home improvement. Customers often compare a few businesses quickly, so the ones with clear service pages, published areas served and straightforward answers tend to get the call.",
     nearby: ["lehi", "eagle-mountain", "american-fork", "orem"],
     faqs: [
-      { q: "Do you help businesses in Saratoga Springs, Utah?", a: "Yes. We work with service businesses in Saratoga Springs and across Utah County from our base in American Fork. Everything is delivered remotely, at the same published monthly prices as every other client." },
+      { q: "Do you help businesses in Saratoga Springs, Utah?", a: "Yes. We work with service businesses in Saratoga Springs and across Utah County from our base in American Fork. We can meet in person or online, and you pay the same published monthly price as every other client." },
       { q: "My customers are mostly new homeowners. Does that change the strategy?", a: "It shapes which searches and questions we target first. New homeowners search for services they haven't needed before, so pages that explain the service, the area you cover and what it costs tend to matter most." },
     ],
     caseStudies: ["landscaping-geo", "landscaping-paid-search", "lawn-care-seo"],
@@ -66,7 +68,7 @@ export const TOWNS: Town[] = [
     nearby: ["saratoga-springs", "lehi", "american-fork", "draper"],
     faqs: [
       { q: "Can you help my Eagle Mountain business show up in Google Maps?", a: "We work on the things that influence local results: your website's service and area pages, consistent business information, and recommendations for your Google Business Profile. Map rankings are never guaranteed, and we tell you what we can and can't control." },
-      { q: "Do you meet in person in Eagle Mountain?", a: "Our work is delivered remotely, by video call, phone and email, so being in Eagle Mountain is never a barrier. We're based in American Fork, in Utah County." },
+      { q: "Do you meet in person in Eagle Mountain?", a: "Sure, if you'd like to. We're based in American Fork, about half an hour away. The day-to-day work happens remotely, and we stay in touch by phone, email and video call." },
     ],
     caseStudies: ["construction-geo", "roofing-exterior-seo", "tree-lawn-care-paid-search"],
   },
@@ -76,7 +78,7 @@ export const TOWNS: Town[] = [
     county: "Utah County",
     where: "between American Fork and Lindon at the foot of Mount Timpanogos",
     intro:
-      "Pleasant Grove sits right next to our home base in American Fork. We help Pleasant Grove service businesses rank on Google and get named when customers ask ChatGPT, Gemini or Perplexity who to hire.",
+      "Pleasant Grove sits right next to our home base in American Fork. We help Pleasant Grove service businesses show up on Google and in AI answers.",
     local:
       "Pleasant Grove customers search across a tight cluster of cities: American Fork, Lindon, Orem and Pleasant Grove itself. Businesses that clearly state every area they serve, rather than one city, tend to show up for more of those searches.",
     nearby: ["american-fork", "orem", "lehi", "provo"],
@@ -108,7 +110,7 @@ export const TOWNS: Town[] = [
     county: "Utah County",
     where: "the Utah County seat, home of Brigham Young University",
     intro:
-      "Provo is Utah County's largest city and its county seat, with a constant flow of new residents. We help Provo service businesses get found on Google and recommended by AI assistants.",
+      "Provo is Utah County's largest city and its county seat, with a constant flow of new residents. We help Provo service businesses show up on Google and in AI answers.",
     local:
       "Every year brings new households to Provo, many of whom have never hired a local contractor or service company here before. They start with a search or an AI question, so the businesses that answer common questions clearly on their own websites have an advantage.",
     nearby: ["orem", "pleasant-grove", "spanish-fork", "american-fork"],
@@ -124,12 +126,12 @@ export const TOWNS: Town[] = [
     county: "Utah County",
     where: "in south Utah County, near Springville, Mapleton and Salem",
     intro:
-      "Spanish Fork anchors the south end of Utah County, and local customers there often search across several nearby towns at once. We help Spanish Fork service businesses show up for those searches on Google and in AI answers.",
+      "Spanish Fork is one of the main cities in south Utah County, and local customers there often search across several nearby towns at once. We help Spanish Fork service businesses show up for those searches on Google and in AI answers.",
     local:
-      "South Utah County customers compare businesses across Spanish Fork, Springville, Mapleton and Salem. A website that clearly lists the towns you serve, with consistent business information everywhere it appears, helps you appear in more of those comparisons.",
+      "Customers in south Utah County often compare businesses from several of these neighboring towns before they call. A website that clearly lists the towns you serve, with consistent business information everywhere it appears, helps you appear in more of those comparisons.",
     nearby: ["provo", "orem", "pleasant-grove", "american-fork"],
     faqs: [
-      { q: "Do you work with businesses in Spanish Fork, Utah?", a: "Yes. We help service businesses in Spanish Fork and the rest of south Utah County. All work is remote, and plans use the same published monthly prices." },
+      { q: "Do you work with businesses in Spanish Fork, Utah?", a: "Yes. We help service businesses in Spanish Fork and the rest of south Utah County. Meetings can be in person or online, and the plans cost the same here as anywhere else." },
       { q: "Can one website rank for Spanish Fork and nearby towns?", a: "Yes, if it honestly reflects where you work. We build clear service-area information and, where it makes sense, pages for the towns you really serve, without thin copy-and-paste city pages." },
     ],
     caseStudies: ["tree-lawn-care-paid-search", "lawn-care-seo", "landscaping-geo"],
@@ -156,7 +158,7 @@ export const TOWNS: Town[] = [
     county: "Salt Lake County",
     where: "in the southeast Salt Lake Valley, near the mouth of Little Cottonwood Canyon",
     intro:
-      "Sandy is one of Salt Lake County's largest suburbs, with an established base of homeowners and steady demand for local services. We help Sandy service businesses get found on Google and named by AI assistants.",
+      "Sandy is one of Salt Lake County's largest suburbs, with an established base of homeowners and steady demand for local services. We help Sandy service businesses show up on Google and in AI answers.",
     local:
       "Sandy's established neighborhoods generate constant demand for repairs, remodels, HVAC, roofing and landscaping. Some of those customers now ask an AI assistant as well as searching, which makes clear, consistent business information more important.",
     nearby: ["draper", "south-jordan", "salt-lake-city", "lehi"],
@@ -188,9 +190,9 @@ export const TOWNS: Town[] = [
     county: "Salt Lake County",
     where: "Utah's capital and largest city, the Salt Lake County seat",
     intro:
-      "Salt Lake City is one of Utah's most competitive local search markets. We help service businesses there compete on Google and get recommended by AI assistants like ChatGPT, Gemini and Perplexity.",
+      "Salt Lake City is one of Utah's most competitive local search markets. We help service businesses there compete on Google and show up in AI answers from ChatGPT, Gemini and Perplexity.",
     local:
-      "Most service categories in the capital have dozens of competitors, and many customers search by neighborhood as well as by city. Winning more of those searches takes clear service pages, accurate business information everywhere it appears, and answers that AI tools can quote.",
+      "Many service categories in the capital have plenty of competitors, and many customers search by neighborhood as well as by city. Winning more of those searches takes clear service pages, accurate business information everywhere it appears, and answers that AI tools can quote.",
     nearby: ["sandy", "south-jordan", "draper", "ogden"],
     faqs: [
       { q: "Do you offer SEO in Salt Lake City?", a: "Yes. We work with service businesses in Salt Lake City and throughout Utah. Our SEO plans are scoped by market size, and a competitive metro market like this one often fits the Regional Growth or Market Authority plan." },
@@ -204,13 +206,13 @@ export const TOWNS: Town[] = [
     county: "Weber County",
     where: "the Weber County seat in northern Utah",
     intro:
-      "Ogden is Weber County's largest city. We help Ogden service businesses get found on Google and recommended by AI assistants.",
+      "Ogden is Weber County's largest city. We help Ogden service businesses show up on Google and in AI answers.",
     local:
       "Ogden customers search across Weber and Davis counties, from Ogden itself to Roy, Layton and North Ogden. Clear service-area information and pages that answer local customers' questions help you show up across that wider area.",
     nearby: ["salt-lake-city", "sandy", "st-george", "lehi"],
     faqs: [
       { q: "Do you work with businesses in Ogden, Utah?", a: "Yes. We work with service businesses in Ogden and anywhere in Utah. Everything is delivered remotely, so distance from our American Fork base doesn't matter." },
-      { q: "Do I need a separate page for each city I serve?", a: "Only for cities you really serve and can say something useful about. Thin pages that just swap the city name can hurt more than help, so we build them only where they're genuine." },
+      { q: "Does the mix of customers around Ogden change how you approach local search?", a: "It can. Customers range from Weber State University students and staff to families connected to Hill Air Force Base to the south and long-settled neighborhoods, so the questions they ask differ. We look at what customers in your part of the area actually search for before deciding which pages and answers to build." },
     ],
     caseStudies: ["roofing-seo", "construction-geo", "roofing-paid-search"],
   },
@@ -242,7 +244,7 @@ export const townName = (slug: string) => (slug === "american-fork" ? "American 
 export function sharedTownFaqs(town: Town, prices: { seo: string; geo: string; stack: string }): QA[] {
   return [
     {
-      q: `How much does SEO cost for a ${town.name} business?`,
+      q: `How much does SEO cost for businesses in ${town.name}?`,
       a: `Our published prices are the same in ${town.name} as everywhere else: SEO starts at ${prices.seo}/month, GEO + AEO is ${prices.geo}/month and the Full Search Stack starts at ${prices.stack}/month. National SEO is quoted.`,
     },
     {
