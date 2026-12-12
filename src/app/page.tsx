@@ -12,6 +12,7 @@ import { PriceStrip } from "@/components/PriceStrip";
 import { AuditSection } from "@/components/AuditSection";
 import { IndustryExamples } from "@/components/IndustryExamples";
 import { Testimonials } from "@/components/Testimonials";
+import { ReviewsSection } from "@/components/ReviewsSection";
 import { ROICalculator } from "@/components/ROICalculator";
 import { FitSection } from "@/components/FitSection";
 import { Process } from "@/components/Process";
@@ -48,13 +49,14 @@ export default function Home() {
       <main id="main" className="flex-1">
         <Hero />
         <MarqueeStrip />
+        <ReviewsSection />
+        <PriceStrip />
         <StatsRow />
         <SearchShift />
         <SEOvsGEO />
         <VisibilityProblem />
         <HowGEOWorks />
         <GEOServices />
-        <PriceStrip />
         <AuditSection />
         <IndustryExamples />
         <Testimonials />

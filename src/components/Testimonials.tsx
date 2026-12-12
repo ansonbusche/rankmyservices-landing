@@ -2,19 +2,15 @@ import { ShieldCheck } from "lucide-react";
 import { CtaLink } from "@/components/ui/CtaLink";
 import { Reveal } from "@/components/ui/Reveal";
 import { CaseStudyStrip } from "@/components/CaseStudyStrip";
-import { GoogleReviews } from "@/components/GoogleReviews";
 import { BRAND_NAME } from "@/lib/config";
 
-// Homepage proof: real Google reviews (src/lib/reviews.ts), then real,
-// owner-confirmed case study sheets (one per service line).
+// Homepage proof: case study sheets from partner-run campaigns (one per service
+// line). The Google reviews sit near the top of the page (ReviewsSection).
 export function Testimonials() {
   return (
     <section className="border-t border-night-soft bg-night py-24 sm:py-32">
       <div className="container-page">
-        <GoogleReviews />
-
         <CaseStudyStrip
-          className="mt-20"
           dark
           ids={["commercial-hvac-seo", "landscaping-geo", "tree-lawn-care-paid-search"]}
           title="Results from partner-run campaigns"

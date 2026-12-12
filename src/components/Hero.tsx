@@ -2,8 +2,9 @@ import { CtaLink } from "@/components/ui/CtaLink";
 import { LinkButton } from "@/components/ui/Button";
 import { VideoPanel } from "@/components/VideoPanel";
 import { Reveal } from "@/components/ui/Reveal";
-import { Phone } from "lucide-react";
-import { PHONE_DISPLAY, PHONE_E164 } from "@/lib/config";
+import { CalendarDays, Phone, Star } from "lucide-react";
+import { MEETING_URL, PHONE_DISPLAY, PHONE_E164 } from "@/lib/config";
+import { GOOGLE_RATING } from "@/lib/reviews";
 
 export function Hero() {
   return (
@@ -62,6 +63,26 @@ export function Hero() {
             >
               <Phone className="size-3.5" />
               Call or text: {PHONE_DISPLAY}
+            </a>
+            <a
+              href={MEETING_URL}
+              target="_blank"
+              rel="noopener"
+              className="mt-2 flex items-center gap-2 text-[0.88rem] text-cream-on-dark-soft transition-colors hover:text-cream-on-dark"
+            >
+              <CalendarDays className="size-3.5" aria-hidden="true" />
+              Book a Google Meet call
+            </a>
+            <a
+              href="#reviews"
+              className="mt-5 flex w-fit items-center gap-2 rounded-full border border-border-on-dark px-3.5 py-2 text-[0.85rem] text-cream-on-dark transition-colors hover:border-cream-on-dark-soft"
+            >
+              <span className="flex" aria-hidden="true">
+                {[0, 1, 2, 3, 4].map((i) => (
+                  <Star key={i} className="size-3.5 fill-signal text-signal" />
+                ))}
+              </span>
+              Rated {GOOGLE_RATING.value} from {GOOGLE_RATING.count} Google reviews
             </a>
           </Reveal>
         </div>
