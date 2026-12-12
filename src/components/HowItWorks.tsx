@@ -13,7 +13,7 @@ export function HowItWorks({ service, ads = false }: { service?: string; ads?: b
         <p className="mt-3 text-[0.98rem] leading-relaxed text-ink-soft">
           {ads
             ? `Every ${service} plan starts with a one-time setup and follows the same four steps.`
-            : `${service ? `Every ${service} plan` : "Every plan"} runs on the same monthly cycle, in four steps.`}
+            : `${service ? `Every ${service} plan` : "Every plan"} follows the same four steps, from kickoff to the monthly report.`}
         </p>
         <ol className="mt-6 space-y-4">
           {steps.map((step, i) => (

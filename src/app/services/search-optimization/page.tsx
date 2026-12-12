@@ -17,7 +17,6 @@ import { HUB_FACT, HUB_FAQS, faqPageNode } from "@/lib/qa";
 import { LIBRARY_BY_PAGE, libraryQa } from "@/lib/faq-library";
 import { AGREEMENT_QA } from "@/lib/service-faqs";
 import {
-  FLAGSHIP_STACK,
   FOUNDATION,
   FOUNDATION_FOOTNOTE,
   GEO_PLAN,
@@ -133,14 +132,15 @@ export default function SearchOptimizationHub() {
       label: "GEO + AEO",
       content: (
         <>
-          <div className="mx-auto grid max-w-5xl grid-cols-1 gap-5 md:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
+          <div className="mx-auto grid max-w-md grid-cols-1 gap-5">
             <PlanCard tier={GEO_PLAN} />
-            <PlanCard tier={FLAGSHIP_STACK} />
           </div>
           <ScopeNote>
-            Regional SEO plus GEO + AEO bought separately: {fmtUsd(regional.separate)}/mo. As the
-            Full Search Authority Stack: {FLAGSHIP_STACK.price && `$${FLAGSHIP_STACK.price}`}/mo, saving{" "}
-            {fmtUsd(regional.save)}/mo (about {regional.pct}%).{" "}
+            Regional SEO plus GEO + AEO bought separately: {fmtUsd(regional.separate)}/mo. As the{" "}
+            <a href="#full-stack" className="font-semibold text-signal-dim underline underline-offset-2">
+              Regional Stack in the Full Search Stack
+            </a>
+            : {fmtUsd(regional.separate - regional.save)}/mo, saving {fmtUsd(regional.save)}/mo (about {regional.pct}%).{" "}
             <Link href="/services/geo" className="font-semibold text-signal-dim underline underline-offset-2">
               GEO + AEO in detail
             </Link>
