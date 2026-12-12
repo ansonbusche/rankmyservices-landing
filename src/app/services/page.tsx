@@ -19,7 +19,7 @@ import {
 
 const title = "SEO, GEO, Google Ads & Meta Ads Services";
 const description =
-  "Compare our monthly SEO, GEO, Google Ads, and Meta Ads plans. SEO from $858/mo, GEO at $985/mo — the work that ranks you in Google and gets you recommended by AI.";
+  "Compare our monthly SEO, GEO, Google Ads, and Meta Ads plans. SEO from $858/mo, GEO at $985/mo — SEO work for Google and GEO work for AI assistants.";
 
 export const metadata: Metadata = pageMetadata({
   path: "/services",
@@ -50,9 +50,8 @@ export default function ServicesPage() {
               What we do, every month
             </h1>
             <p className="mt-4 text-[1.05rem] leading-relaxed text-cream-on-dark-soft">
-              One monthly cycle covering both sides of search: the SEO work
-              that ranks you in Google, and the GEO work that gets you
-              recommended by AI.
+              One monthly cycle covering both sides of search: SEO work
+              for Google, and GEO work for AI assistants.
             </p>
           </div>
         </section>

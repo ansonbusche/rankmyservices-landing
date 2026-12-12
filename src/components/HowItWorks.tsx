@@ -1,8 +1,9 @@
-import { HOW_IT_WORKS } from "@/lib/process";
+import { ADS_HOW_IT_WORKS, HOW_IT_WORKS } from "@/lib/process";
 import { REPLY_PROMISE } from "@/lib/config";
 
 /** Four-step "How it works" block for service and area pages. */
-export function HowItWorks({ service }: { service?: string }) {
+export function HowItWorks({ service, ads = false }: { service?: string; ads?: boolean }) {
+  const steps = ads ? ADS_HOW_IT_WORKS : HOW_IT_WORKS;
   return (
     <section className="border-b border-border bg-paper-alt py-20 sm:py-24">
       <div className="container-page max-w-3xl">
@@ -10,10 +11,12 @@ export function HowItWorks({ service }: { service?: string }) {
           How it works
         </h2>
         <p className="mt-3 text-[0.98rem] leading-relaxed text-ink-soft">
-          {service ? `Every ${service} plan` : "Every plan"} runs on the same monthly cycle, in four steps.
+          {ads
+            ? `Every ${service} plan starts with a one-time setup and follows the same four steps.`
+            : `${service ? `Every ${service} plan` : "Every plan"} runs on the same monthly cycle, in four steps.`}
         </p>
         <ol className="mt-6 space-y-4">
-          {HOW_IT_WORKS.map((step, i) => (
+          {steps.map((step, i) => (
             <li key={step} className="flex items-start gap-4">
               <span
                 aria-hidden="true"

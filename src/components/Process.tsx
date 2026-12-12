@@ -20,7 +20,7 @@ const STEPS = [
   },
   {
     title: "Compound over time",
-    description: "Early movement typically shows in 3–6 months, with campaigns reaching full maturity around 6–12 months.",
+    description: "Search work builds over months, not weeks. Each monthly cycle adds to the last.",
   },
 ];
 

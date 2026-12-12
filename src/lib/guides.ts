@@ -49,7 +49,7 @@ export const GUIDES: Guide[] = [
     h1: "How much does SEO cost in Utah?",
     description:
       "What SEO, GEO and AEO cost for a Utah service business, what drives the price, what a monthly plan should include, and our published prices.",
-    answer: `Most Utah agencies quote custom retainers, commonly between about $1,000 and $5,000 a month according to published agency guides. Our prices are public: SEO from ${fmtUsd(SEO_PRICES.local)} a month, GEO + AEO at ${fmtUsd(GEO_PRICE)} a month, and both together from ${fmtUsd(STACK_PRICES.local)} a month.`,
+    answer: `Many agencies quote custom retainers and do not publish prices. Our prices are public: SEO from ${fmtUsd(SEO_PRICES.local)} a month, GEO + AEO at ${fmtUsd(GEO_PRICE)} a month, and both together from ${fmtUsd(STACK_PRICES.local)} a month.`,
     updated: "2026-12-08",
     sections: [
       {
@@ -244,7 +244,7 @@ export const GUIDES: Guide[] = [
     faqs: [
       {
         q: "Is GEO replacing SEO?",
-        a: "No. Search engines still send most website visits for most service businesses, and AI assistants rely on many of the same signals. GEO extends SEO to new places customers ask for recommendations.",
+        a: "No. Customers still use search engines, and AI assistants rely on many of the same signals. GEO extends SEO to new places customers ask for recommendations.",
       },
       {
         q: "Is AEO the same as GEO?",

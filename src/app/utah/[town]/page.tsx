@@ -118,7 +118,8 @@ export default async function TownPage({ params }: { params: Promise<{ town: str
                     <div className="flex flex-wrap items-baseline justify-between gap-2">
                       <h3 className="font-display text-[1.15rem] font-bold text-ink">{p.name}</h3>
                       <Link href={p.href} className="text-[0.9rem] font-semibold text-signal-dim underline-offset-2 hover:underline">
-                        From {p.from}/mo
+                        {p.name === "GEO + AEO" ? "" : "From "}
+                        {p.from}/mo
                       </Link>
                     </div>
                     <p className="mt-1 text-[0.92rem] leading-relaxed text-ink-soft">{p.line}</p>

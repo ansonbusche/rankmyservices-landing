@@ -91,7 +91,7 @@ export default async function ServiceDetailPage({
         <ServiceTabs activeSlug={service.slug} />
         <ServiceDetail service={service} />
         {faqs.length > 0 && <LeadQuestion q={faqs[0].q} a={faqs[0].a} />}
-        <HowItWorks service={service.label} />
+        <HowItWorks service={service.label} ads={service.slug.endsWith("-ads")} />
         {faqs.length > 1 && (
           <section className="border-b border-border bg-paper py-20 sm:py-24">
             <div className="container-page">

@@ -28,7 +28,7 @@ export const FAQ_LIBRARY: LibraryQA[] = [
     id: 2,
     group: "basics",
     q: "I already have an SEO company. Why would I need Rank My Services?",
-    a: "You may not need to replace them. Rank My Services can work alongside an existing SEO company. We check how your business appears in AI search, show you where the gaps are, and cover work that traditional SEO services often leave out, such as GEO and AEO.",
+    a: "You may not need to replace them. Rank My Services can work alongside an existing SEO company. We look at how AI tools can read and describe your business, show you where the gaps are, and handle the GEO and AEO work alongside your existing SEO.",
     link: { label: "GEO + AEO plan", href: "/services/geo" },
   },
   {
@@ -59,14 +59,14 @@ export const FAQ_LIBRARY: LibraryQA[] = [
     id: 7,
     group: "basics",
     q: "What am I paying for every month?",
-    a: "You are paying for ongoing work, not a one-time setup. Depending on your plan, each month covers keyword research, a fresh look at competitors, SEO improvements, AI visibility checks, content updates, authority research, technical monitoring and a report.",
+    a: "You are paying for ongoing work, not a one-time setup. Depending on your plan, each month covers keyword research, a fresh look at competitors, SEO improvements, AI search readiness checks, content updates, authority research, technical monitoring and a report.",
     link: { label: "What each plan includes", href: "/services/search-optimization" },
   },
   {
     id: 8,
     group: "basics",
     q: "How do I know whether your services are working?",
-    a: "We report on things you can check. Where tracking is in place, that includes search impressions and clicks, keyword visibility, AI mentions and citations, visibility by area, referral traffic and enquiries. Each report also lists the work completed that month.",
+    a: "We report on things you can check. Where tracking is in place, that includes search impressions and clicks, keyword visibility, referral traffic and enquiries. Each report also lists the work completed that month.",
   },
   {
     id: 9,
@@ -78,7 +78,7 @@ export const FAQ_LIBRARY: LibraryQA[] = [
     id: 10,
     group: "basics",
     q: "What makes Rank My Services different from a traditional SEO agency?",
-    a: "Rank My Services handles SEO, GEO, AEO, local search and the technical website work as one program, instead of treating AI search as an add-on. One team plans it, builds it and reports on it each month.",
+    a: "Rank My Services handles SEO, GEO, AEO, local search and the technical website work as one program, with one plan and one monthly report.",
     link: { label: "About Rank My Services", href: "/about" },
   },
   {
@@ -104,7 +104,7 @@ export const FAQ_LIBRARY: LibraryQA[] = [
     id: 14,
     group: "basics",
     q: "Are your SEO techniques safe?",
-    a: "Yes. We use legitimate, sustainable methods. We do not use fake reviews, spam backlinks, private blog networks or deceptive content, because those put your business at risk.",
+    a: "We use legitimate, sustainable methods. We do not use fake reviews, spam backlinks, private blog networks or deceptive content, because those put your business at risk.",
   },
   {
     id: 15,
@@ -146,7 +146,7 @@ export const FAQ_LIBRARY: LibraryQA[] = [
     id: 21,
     group: "objections",
     q: "What happens if I stop paying for SEO or GEO?",
-    a: "The improvements already made stay in place and can keep their value. What stops is the ongoing work: monitoring, maintenance, new content, competitor research and further optimization. We do not undo completed work.",
+    a: "The improvements already made stay in place and can keep their value. What stops is the ongoing work: monitoring, maintenance, new content, competitor research and further optimization.",
     link: { label: "Service terms and cancellation", href: "/service-terms" },
   },
   {
@@ -184,8 +184,8 @@ export const libraryQa = (...ids: number[]): LibraryQA[] =>
 export const LIBRARY_BY_PAGE = {
   seo: [2, 20, 14, 24],
   geo: [1, 9, 11],
-  "google-ads": [19],
-  "meta-ads": [18],
+  "google-ads": [],
+  "meta-ads": [],
   hub: [7, 15, 21, 13],
 } as const;
 

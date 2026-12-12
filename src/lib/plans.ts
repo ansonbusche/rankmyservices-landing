@@ -44,7 +44,7 @@ export const SEO_PLANS: PricingTier[] = [
     sub: "Primary local market",
     goal: "Goal: build search authority in your primary local market",
     features: [
-      "Full applicable INJECT SEO foundation",
+      "Full applicable SEO foundation",
       "Primary market strategy",
       "1 new content page monthly",
       "Local citation audit & opportunity research",
@@ -123,7 +123,7 @@ export const GEO_PLAN: PricingTier = {
 export const STACK_PRICES = { local: 1497, regional: 1897, metro: 2697 } as const;
 
 const STACK_BASE = [
-  "Full applicable INJECT foundation",
+  "Full applicable search foundation",
   "Integrated market growth strategy",
   "Monthly optimization & reporting",
 ];

@@ -75,7 +75,7 @@ export default function ContactPage() {
           </div>
 
           <p className="mt-5 text-[0.98rem] font-medium text-ink">
-            {REPLY_PROMISE} Office hours: {BUSINESS_HOURS.display}.
+            {REPLY_PROMISE} Hours: {BUSINESS_HOURS.display}.
           </p>
 
           <div className="mt-10">

@@ -9,7 +9,7 @@ export const FAQS = [
   },
   {
     q: "Do I have to buy SEO and GEO together?",
-    a: "No. We scope the engagement around what you already have. If you already run solid SEO, we can focus purely on GEO. If you're starting from zero on both, we build the full program. Most clients run both because the two compound over time.",
+    a: "No. We scope the engagement around what you already have. If you already run solid SEO, we can focus purely on GEO. If you're starting from zero on both, we build the full program. The two work well together.",
   },
   {
     q: "What is GEO, in plain terms?",
@@ -21,7 +21,7 @@ export const FAQS = [
   },
   {
     q: "Can you guarantee I'll rank #1 on ChatGPT?",
-    a: "No — and anyone who promises that should raise a flag. AI answers shift by prompt, platform, and personalization. We optimize what's actually within our control and track visibility over time.",
+    a: "No — and anyone who promises that should raise a flag. AI answers shift by prompt, platform, and personalization. We optimize what's actually within our control and report what we changed.",
   },
   {
     q: "Are you paying ChatGPT to list us?",
@@ -29,7 +29,7 @@ export const FAQS = [
   },
   {
     q: "How quickly does this work?",
-    a: "Early movement typically shows in 3–6 months, with most campaigns reaching full maturity in 6–12 months as content and authority compound. We won't promise a faster timeline just to close the call.",
+    a: "SEO usually takes months, not weeks. Timing depends on your market, your competition and where your website starts. We won't promise a faster timeline just to close the call.",
   },
   {
     q: "How much do SEO and GEO services cost?",

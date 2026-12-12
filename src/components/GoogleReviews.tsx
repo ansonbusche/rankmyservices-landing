@@ -55,8 +55,8 @@ export function GoogleReviews() {
       </ul>
 
       <p className="mt-5 max-w-3xl text-[0.8rem] leading-relaxed text-cream-on-dark-soft">
-        Reviews are quoted in full from our Google Business Profile and reflect each reviewer&rsquo;s own
-        experience. Results vary by business and market, and no outcome is typical or guaranteed.
+        Five of the six reviews on our Google Business Profile are shown here, each quoted in full. They reflect
+        each reviewer&rsquo;s own experience. Results vary by business and market, and no outcome is typical or guaranteed.
       </p>
     </div>
   );

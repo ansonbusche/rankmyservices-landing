@@ -28,9 +28,9 @@ const SERVICES = [
   },
   {
     n: "05",
-    title: "AI Visibility Tracking",
+    title: "AI Question Set",
     description:
-      "We monitor your presence across Google AI Overviews, ChatGPT, Claude, and Perplexity every month.",
+      "We build the set of questions your customers ask AI assistants, so visibility can be measured the same way each time.",
   },
   {
     n: "06",

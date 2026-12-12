@@ -188,7 +188,8 @@ export function ChatWidget() {
           </button>
         </form>
         <p className="border-t border-border-on-dark px-4 py-2 text-[0.72rem] leading-snug text-cream-on-dark-soft">
-          Answers are written by an AI assistant and can be wrong. Don&rsquo;t share personal details here. See our{" "}
+          Your messages are sent to an AI provider (Anthropic) to write the answers, which can be wrong. Don&rsquo;t
+          share personal details here. See our{" "}
           <Link href="/privacy" className="underline underline-offset-2 hover:text-cream-on-dark">
             Privacy Policy
           </Link>

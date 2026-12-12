@@ -5,6 +5,7 @@ import { CaseStudyRail } from "@/components/services/CaseStudyRail";
 import { PlanCard } from "@/components/services/PlanCard";
 import { FoundationNote } from "@/components/services/FoundationNote";
 import type { ServiceCategory } from "@/lib/servicesData";
+import { CONTACT_EMAIL } from "@/lib/config";
 
 export function ServiceDetail({ service }: { service: ServiceCategory }) {
   // A lone plan is centred rather than left-aligned beside an empty column.
@@ -124,9 +125,9 @@ export function ServiceDetail({ service }: { service: ServiceCategory }) {
 
           {service.pricingNote && (
             <p className="mt-6 text-[0.86rem] text-ink-soft">
-              {service.pricingNote.replace("sales@rankmyservices.io", "")}
-              <a href="mailto:sales@rankmyservices.io" className="text-signal-dim underline">
-                sales@rankmyservices.io
+              {service.pricingNote.replace(`${CONTACT_EMAIL}.`, "")}
+              <a href={`mailto:${CONTACT_EMAIL}`} className="text-signal-dim underline">
+                {CONTACT_EMAIL}
               </a>
               .
             </p>

@@ -10,7 +10,7 @@ import { SITE_URL } from "@/lib/config";
 export type QA = { q: string; a: string };
 
 export const HUB_FACT =
-  "Rank My Services is an SEO and AI search agency for established service businesses. We offer three monthly plans: traditional SEO for Google Search and local results, GEO + AEO for AI assistants such as ChatGPT, Gemini and Perplexity, and a Full Search Stack that combines both on one shared foundation.";
+  "Rank My Services is an SEO and AI search agency for established service businesses. We offer three types of monthly plan: traditional SEO for Google Search and local results, GEO + AEO for AI assistants such as ChatGPT, Gemini and Perplexity, and a Full Search Stack that combines both on one shared foundation.";
 
 export const HUB_FAQS: QA[] = [
   {
@@ -49,15 +49,15 @@ export const UTAH_FAQS: QA[] = [
   },
   {
     q: "Is SEO or GEO better for a Utah home service business?",
-    a: "Most home service businesses still get the majority of their search leads from Google Search and Maps, so SEO is usually the foundation. GEO + AEO matters more as customers ask AI assistants who to hire. If you want both, the Full Search Stack combines them on one shared foundation.",
+    a: "Google Search and Maps are still where many customers look for a home service business, so SEO is usually the foundation. GEO + AEO matters more as customers ask AI assistants who to hire. If you want both, the Full Search Stack combines them on one shared foundation.",
   },
   {
     q: "Will I rank number one in Utah?",
-    a: "Nobody can honestly promise that. Rankings change by the exact search, the searcher's location and device, and over time. We track a fixed set of Utah searches so you can see real movement, and we focus on the searches most likely to bring you qualified customers.",
+    a: "Nobody can honestly promise that. Rankings change by the exact search, the searcher's location and device, and over time. We focus on the searches most likely to bring you qualified customers, and we report what was actually measured.",
   },
   {
     q: "How do you measure results?",
-    a: "With your permission we use Google Search Console and Google Analytics to measure impressions, clicks and leads from search. We also track a fixed set of Utah searches and AI-assistant questions over time. We report what was actually measured and say clearly when data is unavailable.",
+    a: "With your permission we use Google Search Console and Google Analytics to measure impressions, clicks and leads from search. We report what was actually measured and say clearly when data is unavailable.",
   },
   {
     q: "How much does SEO cost in Utah?",
@@ -81,7 +81,7 @@ export const AMERICAN_FORK_FAQS: QA[] = [
   },
   {
     q: "Can you help my American Fork business show up in ChatGPT and other AI assistants?",
-    a: "That is what our GEO + AEO plan is for: researching the questions customers ask AI assistants, writing clear answer-first content, keeping your business information consistent everywhere, and making sure AI crawlers can read your site. Nobody can guarantee an AI assistant will recommend you; we measure a fixed set of questions over time and report what we observe.",
+    a: "That is what our GEO + AEO plan is for: researching the questions customers ask AI assistants, writing clear answer-first content, keeping your business information consistent everywhere, and making sure AI crawlers can read your site. Nobody can guarantee an AI assistant will recommend you; we report what we changed and what we were able to measure.",
   },
   {
     q: "Do you only work with businesses in American Fork?",

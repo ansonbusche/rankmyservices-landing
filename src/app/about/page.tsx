@@ -48,7 +48,7 @@ const VALUES = [
   "Accurate business information everywhere, the same on every page and profile",
   "No fake reviews, bought links, invented results or copy-paste city pages",
   "Published prices and named monthly deliverables",
-  "Your website, accounts and data stay in your name",
+  "You keep your content, branding and paid-for website deliverables",
 ];
 
 export default function AboutPage() {
@@ -138,7 +138,7 @@ export default function AboutPage() {
         </div>
         <section className="border-t border-border bg-paper py-20 sm:py-24">
           <div className="container-page">
-            <CaseStudyStrip ids={["roofing-seo", "landscaping-geo", "multi-market-roofing-paid-search"]} title="Our track record" />
+            <CaseStudyStrip ids={["roofing-seo", "landscaping-geo", "multi-market-roofing-paid-search"]} title="Results from client campaigns" />
           </div>
         </section>
       </main>

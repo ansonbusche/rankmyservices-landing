@@ -20,7 +20,7 @@ import type { QA } from "@/lib/qa";
 import { LIBRARY_BY_PAGE, libraryQa } from "@/lib/faq-library";
 
 const TIMELINE =
-  "Early movement typically shows in 3–6 months, with most campaigns reaching full maturity in 6–12 months as content and authority compound. We won't promise a faster timeline just to close the call.";
+  "SEO usually takes months, not weeks. Timing depends on your market, your competition and where your website starts. We won't promise a faster timeline just to close the call.";
 
 const STACKS = `SEO and GEO + AEO together as a Full Search Stack are ${fmtUsd(STACK_PRICES.local)}, ${fmtUsd(STACK_PRICES.regional)} or ${fmtUsd(STACK_PRICES.metro)}/month, with the shared foundation billed once.`;
 
@@ -99,7 +99,7 @@ function geoFaqs(): QA[] {
     },
     {
       q: "Can you guarantee ChatGPT will recommend us?",
-      a: "No, and anyone who promises that should raise a flag. AI answers shift by prompt, platform, and personalization. We optimize what's actually within our control and track visibility over time.",
+      a: "No, and anyone who promises that should raise a flag. AI answers shift by prompt, platform, and personalization. We optimize what's actually within our control and report what we changed.",
     },
     {
       q: "Are you paying ChatGPT to list us?",
@@ -111,7 +111,7 @@ function geoFaqs(): QA[] {
     },
     {
       q: "Do I need SEO as well?",
-      a: "Not necessarily. If you already run solid SEO, we can focus purely on GEO. If you're starting from zero on both, we build the full program. Most clients run both because the two compound over time.",
+      a: "Not necessarily. If you already run solid SEO, we can focus purely on GEO. If you're starting from zero on both, we build the full program. The two work well together.",
     },
   ];
 }
@@ -137,7 +137,7 @@ function adsFaqs(platform: "Google Ads" | "Meta Ads", tiers: PricingTier[], budg
               const n = (t.features.find((f) => /creatives/i.test(f)) ?? "").match(/\d+/)?.[0] ?? "";
               return i === 0 ? `up to ${n} new creatives a month on ${t.name}` : `${n} on ${t.name}`;
             })
-          )}, plus A/B testing of copy.`
+          )}. A/B testing of copy and creative is included on the Advanced and Pro plans.`
         : "Yes. Copywriting is included on every plan, and every plan includes A/B testing of copy, offer creation and conversion optimization.",
     },
     {

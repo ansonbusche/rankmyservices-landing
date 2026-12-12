@@ -370,7 +370,7 @@ export const SERVICES: ServiceCategory[] = [
         kicker: "Paid Search Case Study",
         statValue: "94%",
         statDirection: "Increase",
-        statLabel: "MoM increase in conversions",
+        statLabel: "Month-over-month increase in conversions",
         image: "/case-studies/multi-market-roofing-paid-search.jpg",
         industry: "MULTI-MARKET ROOFING · FLORIDA",
         metric: "+94% month-over-month conversions",
@@ -481,7 +481,7 @@ export const SERVICES: ServiceCategory[] = [
           "A three-tier TOFU/MOFU/BOFU funnel with continuous creative testing drove cost per lead from $3.82 down to $2.67 — 50 leads on $190.99 of total ad spend.",
       },
     ],
-    pricingNote: "For budgets exceeding $5,000/month, contact sales@rankmyservices.io.",
+    pricingNote: "For budgets exceeding $5,000/month, contact us at anson@rankmyservices.io.",
     tiers: [
       {
         name: "Basic",

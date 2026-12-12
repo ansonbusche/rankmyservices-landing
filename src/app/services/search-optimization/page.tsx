@@ -245,7 +245,7 @@ export default function SearchOptimizationHub() {
                   <span className="font-display text-[1.3rem] font-bold text-cream-on-dark">{c.name}</span>
                   <span className="mt-1 text-[0.88rem] text-cream-on-dark-soft">{c.line}</span>
                   <span className="mt-4 flex items-center justify-between text-[0.88rem] font-semibold text-cream-on-dark">
-                    From ${c.from}/mo
+                    {c.id === "geo-aeo" ? "" : "From "}${c.from}/mo
                     <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
                   </span>
                 </a>

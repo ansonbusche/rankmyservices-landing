@@ -34,7 +34,7 @@ export const TOWNS: Town[] = [
     nearby: ["saratoga-springs", "eagle-mountain", "draper", "pleasant-grove"],
     faqs: [
       { q: "Do you work with service businesses in Lehi, Utah?", a: "Yes. Rank My Services is based in nearby American Fork and works with service businesses in Lehi and across Utah. Work is delivered remotely, so where you're located never limits what we can do." },
-      { q: "Is Lehi too competitive for a small business to rank?", a: "Lehi's growth means more competitors, but most local searches are won by the businesses with the clearest websites, most consistent business information and most helpful answers, not just the biggest budgets. We start by measuring who shows up today and why." },
+      { q: "Is Lehi too competitive for a small business to rank?", a: "Lehi's growth means more competitors, but a clear website, consistent business information and helpful answers let a smaller business compete. We start by measuring who shows up today and why." },
     ],
     caseStudies: ["roofing-seo", "roofing-geo", "roofing-paid-search"],
   },
@@ -94,7 +94,7 @@ export const TOWNS: Town[] = [
     intro:
       "Orem is one of Utah County's largest cities and a busy market for home and local services. We help Orem service businesses earn more visibility in Google Search, Google Maps and AI assistants.",
     local:
-      "Orem's mix of long-time homeowners, rentals and student housing near Utah Valley University creates steady demand for repairs, cleaning, moving and home services. Competition for those searches is real, so clear service pages and accurate business information make a measurable difference.",
+      "Orem's mix of long-time homeowners, rentals and student housing near Utah Valley University creates steady demand for repairs, cleaning, moving and home services. Competition for those searches is real, so clear service pages and accurate business information make a difference.",
     nearby: ["provo", "pleasant-grove", "american-fork", "saratoga-springs"],
     faqs: [
       { q: "Do you offer SEO for Orem, Utah businesses?", a: "Yes. We work with service businesses in Orem and across Utah County. Plans start at the published monthly prices on our SEO & AI Search page, and we never promise rankings." },
@@ -114,7 +114,7 @@ export const TOWNS: Town[] = [
     nearby: ["orem", "pleasant-grove", "spanish-fork", "american-fork"],
     faqs: [
       { q: "Do you help Provo, Utah businesses with SEO and AI search?", a: "Yes. Rank My Services works with service businesses in Provo and across Utah from our base in American Fork. Work is delivered remotely at the same published prices for everyone." },
-      { q: "How long does SEO take to work in Provo?", a: "Early movement typically shows in 3–6 months, with most campaigns maturing in 6–12 months. Competition, your website's starting point and how consistent your business information is all affect the timeline." },
+      { q: "How long does SEO take to work in Provo?", a: "SEO usually takes months, not weeks. Competition, your website's starting point and how consistent your business information is all affect the timeline." },
     ],
     caseStudies: ["roofing-seo", "construction-geo", "multi-market-roofing-paid-search"],
   },
@@ -158,7 +158,7 @@ export const TOWNS: Town[] = [
     intro:
       "Sandy is one of Salt Lake County's largest suburbs, with an established base of homeowners and steady demand for local services. We help Sandy service businesses get found on Google and named by AI assistants.",
     local:
-      "Sandy's established neighborhoods generate constant demand for repairs, remodels, HVAC, roofing and landscaping. Many of those customers now ask an AI assistant for a recommendation before they ever click a search result, which makes clear, consistent business information more important.",
+      "Sandy's established neighborhoods generate constant demand for repairs, remodels, HVAC, roofing and landscaping. Some of those customers now ask an AI assistant as well as searching, which makes clear, consistent business information more important.",
     nearby: ["draper", "south-jordan", "salt-lake-city", "lehi"],
     faqs: [
       { q: "Do you offer SEO and AI search for Sandy, Utah businesses?", a: "Yes. We work with service businesses in Sandy and throughout Salt Lake County, delivered remotely from our base in American Fork, at published monthly prices." },
@@ -188,7 +188,7 @@ export const TOWNS: Town[] = [
     county: "Salt Lake County",
     where: "Utah's capital and largest city, the Salt Lake County seat",
     intro:
-      "Salt Lake City is Utah's most competitive local search market. We help service businesses there compete on Google and get recommended by AI assistants like ChatGPT, Gemini and Perplexity.",
+      "Salt Lake City is one of Utah's most competitive local search markets. We help service businesses there compete on Google and get recommended by AI assistants like ChatGPT, Gemini and Perplexity.",
     local:
       "Most service categories in the capital have dozens of competitors, and many customers search by neighborhood as well as by city. Winning more of those searches takes clear service pages, accurate business information everywhere it appears, and answers that AI tools can quote.",
     nearby: ["sandy", "south-jordan", "draper", "ogden"],
@@ -204,7 +204,7 @@ export const TOWNS: Town[] = [
     county: "Weber County",
     where: "the Weber County seat in northern Utah",
     intro:
-      "Ogden is northern Utah's largest city and the hub for Weber County. We help Ogden service businesses get found on Google and recommended by AI assistants.",
+      "Ogden is Weber County's largest city. We help Ogden service businesses get found on Google and recommended by AI assistants.",
     local:
       "Ogden customers search across Weber and Davis counties, from Ogden itself to Roy, Layton and North Ogden. Clear service-area information and pages that answer local customers' questions help you show up across that wider area.",
     nearby: ["salt-lake-city", "sandy", "st-george", "lehi"],

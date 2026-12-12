@@ -68,7 +68,7 @@ const HOW = [
   },
   {
     t: "Measure honestly",
-    d: "We track a fixed set of Utah searches over time and report what was measured, including when data isn't available.",
+    d: "We report what was actually measured, and we say so plainly when data isn't available.",
   },
 ];
 
@@ -163,7 +163,8 @@ export default function UtahPage() {
                     href={o.href}
                     className="mt-5 flex items-center justify-between text-[0.92rem] font-semibold text-signal-dim underline-offset-2 hover:underline"
                   >
-                    From {o.from}/mo: see the plan
+                    {o.name === "GEO + AEO" ? "" : "From "}
+                    {o.from}/mo: see the plan
                     <ArrowRight aria-hidden="true" className="size-4" />
                   </Link>
                 </div>
