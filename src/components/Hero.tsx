@@ -82,7 +82,7 @@ export function Hero() {
                   <Star key={i} className="size-3.5 fill-signal text-signal" />
                 ))}
               </span>
-              Rated {GOOGLE_RATING.value} from {GOOGLE_RATING.count} Google reviews
+              Rated {GOOGLE_RATING.value} on Google
             </a>
           </Reveal>
         </div>

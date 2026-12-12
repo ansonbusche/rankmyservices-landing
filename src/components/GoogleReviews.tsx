@@ -18,7 +18,7 @@ export function GoogleReviews() {
               ))}
             </span>
             <span>
-              Rated {GOOGLE_RATING.value} out of 5 from {GOOGLE_RATING.count} Google reviews, as of {GOOGLE_RATING.asOf}.
+              Rated {GOOGLE_RATING.value} out of 5 on Google, as of {GOOGLE_RATING.asOf}.
             </span>
           </p>
         </div>
@@ -55,8 +55,8 @@ export function GoogleReviews() {
       </ul>
 
       <p className="mt-5 max-w-3xl text-[0.8rem] leading-relaxed text-cream-on-dark-soft">
-        Five of the six reviews on our Google Business Profile are shown here, each quoted in full. They reflect
-        each reviewer&rsquo;s own experience. Results vary by business and market, and no outcome is typical or guaranteed.
+        A selection of reviews from our Google Business Profile, each quoted in full. They reflect each
+        reviewer&rsquo;s own experience. Results vary by business and market, and no outcome is typical or guaranteed.
       </p>
     </div>
   );
