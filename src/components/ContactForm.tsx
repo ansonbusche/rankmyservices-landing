@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState, type FormEvent } from "react";
 import { CheckCircle2 } from "lucide-react";
 import { BUSINESS_HOURS, CONTACT_EMAIL, REPLY_PROMISE } from "@/lib/config";
@@ -144,6 +145,13 @@ export function ContactForm() {
           </button>
           <p className="text-center text-[0.84rem] text-ink-soft">
             {REPLY_PROMISE} Hours: {BUSINESS_HOURS.display}.
+          </p>
+          <p className="text-center text-[0.8rem] leading-relaxed text-ink-soft">
+            By sending this message you agree that we use these details to reply to you, as described in our{" "}
+            <Link href="/privacy" className="underline underline-offset-2 hover:text-ink">
+              Privacy Policy
+            </Link>
+            .
           </p>
         </form>
       )}
