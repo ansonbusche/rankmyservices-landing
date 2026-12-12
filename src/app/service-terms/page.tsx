@@ -59,7 +59,43 @@ export default function ServiceTerms() {
             </section>
 
             <section>
-              <h2 className={h2}>2. How do I cancel?</h2>
+              <h2 className={h2}>2. Buying a plan online</h2>
+              <p className="mt-3">
+                Some plans can be bought directly through a secure Stripe checkout page. By completing a purchase
+                you accept these Service Terms. Unless you and {BRAND_NAME} have signed a different agreement, an
+                online purchase is a month-to-month agreement at the published plan price, billed in advance each
+                month to the payment method you provide until it is cancelled as described below.
+              </p>
+              <p className="mt-3">
+                After purchase we contact you within one business day to begin onboarding. Work starts once we have
+                the website access and business information needed to do it.
+              </p>
+            </section>
+
+            <section>
+              <h2 className={h2}>3. Payment</h2>
+              <ul className="mt-3 list-disc space-y-2 pl-5">
+                <li>Plan fees, any one-time setup fees and the billing schedule are stated before you pay.</li>
+                <li>
+                  Advertising spend paid to platforms such as Google or Meta, and other third-party costs, are
+                  separate from our fees unless your agreement says otherwise.
+                </li>
+                <li>If a payment fails, we will contact you, and work may pause until the account is current.</li>
+              </ul>
+            </section>
+
+            <section>
+              <h2 className={h2}>4. What we need from you</h2>
+              <p className="mt-3">
+                To do the agreed work we need timely website and account access, accurate business information and
+                your approval of new content before it is published. Delays in providing these can delay the work.
+                You confirm that you have the right to give us that access and that the content and claims you
+                supply are accurate.
+              </p>
+            </section>
+
+            <section>
+              <h2 className={h2}>5. How do I cancel?</h2>
               <ul className="mt-3 list-disc space-y-2 pl-5">
                 <li>
                   Month-to-month clients give at least 30 days&rsquo; written notice before their next renewal to
@@ -85,7 +121,7 @@ export default function ServiceTerms() {
             </section>
 
             <section>
-              <h2 className={h2}>3. Refund policy</h2>
+              <h2 className={h2}>6. Refund policy</h2>
               <ul className="mt-3 list-disc space-y-2 pl-5">
                 <li>
                   Payments for completed work and services already delivered are nonrefundable, subject to
@@ -96,7 +132,7 @@ export default function ServiceTerms() {
             </section>
 
             <section>
-              <h2 className={h2}>4. What we do and do not guarantee</h2>
+              <h2 className={h2}>7. What we do and do not guarantee</h2>
               <p className="mt-3">
                 We do not guarantee specific Google rankings, AI recommendations, traffic increases, lead
                 quantities or revenue outcomes. Search engines and AI platforms are run by other companies, and
@@ -109,7 +145,7 @@ export default function ServiceTerms() {
             </section>
 
             <section>
-              <h2 className={h2}>5. Who owns the website and the work?</h2>
+              <h2 className={h2}>8. Who owns the website and the work?</h2>
               <ul className="mt-3 list-disc space-y-2 pl-5">
                 <li>
                   You keep ownership of your original business content, your branding and the agreed website
@@ -127,7 +163,7 @@ export default function ServiceTerms() {
             </section>
 
             <section>
-              <h2 className={h2}>6. Questions</h2>
+              <h2 className={h2}>9. Questions</h2>
               <p className="mt-3">
                 Ask before you sign. Email{" "}
                 <a href={`mailto:${CONTACT_EMAIL}`} className={link}>

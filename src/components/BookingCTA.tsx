@@ -2,10 +2,10 @@
 
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
-import { CheckCircle2, MessageSquare, Phone } from "lucide-react";
+import { CalendarDays, CheckCircle2, MessageSquare, Phone } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
 import { Button, LinkButton } from "@/components/ui/Button";
-import { PHONE_DISPLAY, PHONE_E164, REPLY_PROMISE } from "@/lib/config";
+import { MEETING_URL, PHONE_DISPLAY, PHONE_E164, REPLY_PROMISE } from "@/lib/config";
 import { trackEvent } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 
@@ -121,8 +121,8 @@ export function BookingCTA() {
           </Reveal>
           <Reveal delay={80}>
             <p className="mx-auto mt-5 max-w-lg text-[1.02rem] leading-relaxed text-cream-on-dark-soft">
-              Interested? The fastest way to reach us is a call or a text.
-              Prefer we reach out? Answer a few quick questions below.
+              Interested? Call or text us, or book a Google Meet call at a time
+              that suits you. Prefer we reach out? Answer a few quick questions below.
             </p>
           </Reveal>
         </div>
@@ -146,6 +146,19 @@ export function BookingCTA() {
             >
               <MessageSquare className="size-4" aria-hidden="true" />
               Text us
+            </LinkButton>
+          </div>
+          <div className="mx-auto mt-3 flex max-w-xl">
+            <LinkButton
+              href={MEETING_URL}
+              target="_blank"
+              rel="noopener"
+              variant="outline-on-dark"
+              showArrow={false}
+              className="flex-1 py-4 text-[1rem]"
+            >
+              <CalendarDays className="size-4" aria-hidden="true" />
+              Book a Google Meet call
             </LinkButton>
           </div>
         </Reveal>

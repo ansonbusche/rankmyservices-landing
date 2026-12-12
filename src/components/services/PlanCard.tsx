@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Check } from "lucide-react";
 import { LinkButton } from "@/components/ui/Button";
 import { CtaLink } from "@/components/ui/CtaLink";
@@ -52,6 +53,7 @@ export function PlanCard({ tier, className }: { tier: PricingTier; className?: s
       </div>
 
       {tier.stripeUrl ? (
+        <>
         <LinkButton
           href={tier.stripeUrl}
           target="_blank"
@@ -61,6 +63,14 @@ export function PlanCard({ tier, className }: { tier: PricingTier; className?: s
         >
           Purchase
         </LinkButton>
+        <p className="mt-2 text-center text-[0.74rem] leading-snug text-ink-soft">
+          By purchasing you agree to our{" "}
+          <Link href="/service-terms" className="underline underline-offset-2">
+            Service Terms
+          </Link>
+          .
+        </p>
+        </>
       ) : (
         <CtaLink
           event="hero_cta_clicked"

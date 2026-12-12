@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Mail, MapPin, Phone } from "lucide-react";
+import { Mail, MapPin, Phone, CalendarDays } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { StickyMobileCta } from "@/components/StickyMobileCta";
 import { ContactForm } from "@/components/ContactForm";
-import { BUSINESS_HOURS, CONTACT_EMAIL, GBP_URL, PHONE_DISPLAY, PHONE_E164, REPLY_PROMISE } from "@/lib/config";
+import { BUSINESS_HOURS, CONTACT_EMAIL, GBP_URL, PHONE_DISPLAY, PHONE_E164, REPLY_PROMISE, MEETING_URL } from "@/lib/config";
 import { pageMetadata } from "@/lib/seo";
 import { JsonLd, breadcrumbSchema, graph, webPageSchema } from "@/lib/schema";
 
@@ -53,6 +53,15 @@ export default function ContactPage() {
             >
               <Phone className="size-4" />
               {PHONE_DISPLAY} (call or text)
+            </a>
+            <a
+              href={MEETING_URL}
+              target="_blank"
+              rel="noopener"
+              className="inline-flex items-center gap-2 text-[0.95rem] font-medium text-signal-dim"
+            >
+              <CalendarDays className="size-4" />
+              Book a Google Meet call
             </a>
             <a
               href={GBP_URL}

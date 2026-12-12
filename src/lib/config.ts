@@ -8,7 +8,9 @@ export const BRAND_WORDMARK = "RankMyServices";
 
 export const SITE_URL = "https://rankmyservices.io";
 
-export const CALENDLY_URL = "https://calendly.com/rankmyservices/30min";
+// Owner's Google Calendar booking page (Google Meet call). Owner-supplied 2026-12-11;
+// replaces the retired Calendly scheduler everywhere on the main site.
+export const MEETING_URL = "https://calendar.app.google/yhkD3YnwrZwSpfGf8";
 
 export const CONTACT_EMAIL = "anson@rankmyservices.io";
 

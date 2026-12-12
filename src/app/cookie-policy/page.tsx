@@ -84,7 +84,56 @@ export default function CookiePolicy() {
             </section>
 
             <section>
-              <h2 className={h2}>4. Other companies&rsquo; pages</h2>
+              <h2 className={h2}>4. The full list</h2>
+              <div className="mt-4 overflow-x-auto">
+                <table className="w-full min-w-[560px] border-collapse text-left text-[0.9rem]">
+                  <caption className="sr-only">Cookies and browser storage used on rankmyservices.io</caption>
+                  <thead>
+                    <tr className="border-b border-border text-ink">
+                      <th scope="col" className="py-2 pr-4 font-semibold">Name</th>
+                      <th scope="col" className="py-2 pr-4 font-semibold">Set by</th>
+                      <th scope="col" className="py-2 pr-4 font-semibold">Purpose</th>
+                      <th scope="col" className="py-2 font-semibold">Lasts</th>
+                    </tr>
+                  </thead>
+                  <tbody className="[&_td]:border-b [&_td]:border-border [&_td]:py-2 [&_td]:pr-4 [&_td]:align-top">
+                    <tr>
+                      <td>_ga, _ga_*</td>
+                      <td>Google Analytics (only when analytics is on)</td>
+                      <td>Counts visits and button taps</td>
+                      <td>Up to 2 years</td>
+                    </tr>
+                    <tr>
+                      <td>rms_ad_optout</td>
+                      <td>This website (browser storage)</td>
+                      <td>Remembers that you turned measurement off</td>
+                      <td>Until you clear it</td>
+                    </tr>
+                    <tr>
+                      <td>_fbp, _fbc</td>
+                      <td>Meta Pixel (free audit pages only)</td>
+                      <td>Measures whether an ad led to an audit request</td>
+                      <td>Up to 90 days</td>
+                    </tr>
+                    <tr>
+                      <td>rms_fired_*</td>
+                      <td>This website (browser storage, free audit pages only)</td>
+                      <td>Stops the same audit request being counted twice</td>
+                      <td>Until you clear it</td>
+                    </tr>
+                    <tr>
+                      <td>rms_funnel_*, rms_fbclid</td>
+                      <td>This website (session storage, free audit pages only)</td>
+                      <td>Keeps the campaign and your first name between audit steps</td>
+                      <td>Until you close the tab</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <section>
+              <h2 className={h2}>5. Other companies&rsquo; pages</h2>
               <p className="mt-3">
                 Some buttons take you to another company&rsquo;s page: plan checkout runs on Stripe, the audit
                 booking calendar is provided by Google, and our business profile is on Google Maps. Those pages set
@@ -93,7 +142,7 @@ export default function CookiePolicy() {
             </section>
 
             <section>
-              <h2 className={h2}>5. Turn measurement off</h2>
+              <h2 className={h2}>6. Turn measurement off</h2>
               <p className="mt-3">
                 We do not show a cookie banner. Instead, measurement is off automatically when your browser sends the
                 Global Privacy Control signal, and you can switch it off here at any time. The switch covers analytics
@@ -108,7 +157,7 @@ export default function CookiePolicy() {
             </section>
 
             <section>
-              <h2 className={h2}>6. Changes and contact</h2>
+              <h2 className={h2}>7. Changes and contact</h2>
               <p className="mt-3">
                 When the tools on this website change, we update this page and the date above. Questions? Email{" "}
                 <a href={`mailto:${CONTACT_EMAIL}`} className="text-signal-dim underline underline-offset-2">

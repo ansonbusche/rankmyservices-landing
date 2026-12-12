@@ -1,164 +1,291 @@
 import type { Metadata } from "next";
-import { Navbar } from "@/components/Navbar";
-import { Footer } from "@/components/Footer";
 import Link from "next/link";
+import { PolicyPage, policyLink, type PolicySection } from "@/components/PolicyPage";
 import { pageMetadata } from "@/lib/seo";
-import { BRAND_NAME, CONTACT_EMAIL } from "@/lib/config";
+import { BRAND_NAME, CONTACT_EMAIL, PHONE_DISPLAY } from "@/lib/config";
+
+// Drafted from what the site and business actually do (forms, chat, analytics
+// loader, funnel pixel, booking, checkout). Not legal advice: the owner or
+// their adviser approves the wording before it is published.
 
 export const metadata: Metadata = pageMetadata({
   path: "/privacy",
   title: "Privacy Policy",
   description:
-    "How Rank My Services collects, uses, and protects the information you share when you book a call, request an AI visibility snapshot, or become a client.",
+    "How Rank My Services collects, uses, shares and protects personal information from website visitors, enquirers and clients, and the choices you have.",
 });
 
+const Mail = () => (
+  <a href={`mailto:${CONTACT_EMAIL}`} className={policyLink}>
+    {CONTACT_EMAIL}
+  </a>
+);
+
+const sections: PolicySection[] = [
+  {
+    id: "scope",
+    title: "Who we are and what this policy covers",
+    body: (
+      <>
+        <p>
+          {BRAND_NAME} is an SEO, GEO and AEO agency based in American Fork, Utah. In this policy, &ldquo;we&rdquo;,
+          &ldquo;us&rdquo; and &ldquo;our&rdquo; mean {BRAND_NAME}.
+        </p>
+        <p>
+          This policy covers personal information we handle through rankmyservices.io, through our forms, on-site
+          assistant, calls, texts and emails, and while providing services to clients. The free visibility audit
+          pages have an additional{" "}
+          <Link href="/free-visibility-audit/privacy-notice" className={policyLink}>
+            audit privacy notice
+          </Link>
+          .
+        </p>
+        <p>
+          It does not cover websites or services run by other companies, including the search engines and AI
+          platforms we help clients appear on.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: "collect",
+    title: "Information we collect",
+    body: (
+      <>
+        <p>
+          <strong>Information you give us.</strong> When you send a form, book a call, call, text, or email us, we
+          collect what you provide. This is typically your name, email address, phone number, business name, business
+          website, what you want help with, how you would like to be contacted, how you heard about us, and anything
+          you write in a message.
+        </p>
+        <p>
+          <strong>Information from clients.</strong> If you become a client, we also handle the business information,
+          website access, account access and performance data needed to deliver the service, and billing details
+          needed to invoice you. Card payments are processed by Stripe; we do not receive or store full card numbers.
+        </p>
+        <p>
+          <strong>Information collected automatically.</strong> Our hosting provider records standard server logs,
+          such as IP address, browser type, the page requested and the time. When analytics is switched on, we also
+          collect usage information such as pages viewed, approximate location derived from IP address, device and
+          browser type, the site that referred you, and taps on call, text, email, booking and form buttons.
+        </p>
+        <p>
+          <strong>On-site assistant.</strong> If you use the chat assistant, we process the questions you type in
+          order to answer them. Please do not enter personal or confidential information there.
+        </p>
+        <p>
+          <strong>Information from others.</strong> We may receive information about your business from public
+          sources, such as your website, business listings and search results, when preparing an audit or proposal.
+        </p>
+        <p>We do not knowingly collect sensitive personal information, and we ask you not to send it to us.</p>
+      </>
+    ),
+  },
+  {
+    id: "use",
+    title: "How we use information",
+    body: (
+      <ul>
+        <li>To reply to enquiries, prepare audits and proposals, and schedule and hold calls.</li>
+        <li>To deliver, report on and bill for the services a client has agreed to.</li>
+        <li>To contact you about your enquiry or account by the method you chose.</li>
+        <li>To operate, secure, troubleshoot and improve this website.</li>
+        <li>To measure which pages and channels lead to enquiries.</li>
+        <li>To keep business, tax and accounting records, and to meet legal obligations.</li>
+        <li>To prevent spam, fraud and misuse of our forms and assistant.</li>
+      </ul>
+    ),
+  },
+  {
+    id: "sharing",
+    title: "How we share information",
+    body: (
+      <>
+        <p>
+          <strong>We do not sell personal information.</strong> We do not share it with other companies for their own
+          marketing.
+        </p>
+        <p>We share information only with service providers that help us run the website and the business:</p>
+        <ul>
+          <li>
+            <strong>Netlify</strong> hosts the website and stores form submissions.
+          </li>
+          <li>
+            <strong>Google</strong> provides analytics (when switched on), the booking calendar and video meetings,
+            and email.
+          </li>
+          <li>
+            <strong>Anthropic</strong> provides the AI model that writes the on-site assistant&rsquo;s answers.
+          </li>
+          <li>
+            <strong>Stripe</strong> processes plan payments on its own checkout pages.
+          </li>
+          <li>
+            <strong>Meta</strong> receives advertising measurement data from the free visibility audit pages only, as
+            described in the audit privacy notice.
+          </li>
+        </ul>
+        <p>
+          These providers process information under their own terms and privacy policies. We may also disclose
+          information when the law requires it, to protect our rights or the safety of others, or as part of a
+          merger, sale or transfer of the business, in which case this policy continues to apply to the information
+          transferred.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: "cookies",
+    title: "Cookies and measurement",
+    body: (
+      <>
+        <p>
+          Our{" "}
+          <Link href="/cookie-policy" className={policyLink}>
+            Cookie Policy
+          </Link>{" "}
+          lists the cookies and browser storage this website uses and includes a switch to turn measurement off. We
+          honor the Global Privacy Control browser signal: when your browser sends it, analytics and advertising
+          measurement stay off.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: "contact-consent",
+    title: "Calls, texts and email",
+    body: (
+      <>
+        <p>
+          If you tick the optional box on a form, you agree that we may call or text you at the number you gave about
+          your enquiry. That box is never required to send a form. Message frequency varies, and message and data
+          rates may apply. Reply STOP to any text to opt out, or HELP for help.
+        </p>
+        <p>
+          We do not share phone numbers or text-message consent with other companies for their marketing. Sending a
+          form does not sign you up for marketing emails. If we email you, you can ask us to stop at any time.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: "retention",
+    title: "How long we keep information",
+    body: (
+      <p>
+        We keep personal information for as long as it is needed for the purpose it was collected for: to answer an
+        enquiry, to deliver services, and to keep reasonable business, tax and accounting records. When it is no
+        longer needed, we delete it or remove the details that identify you. You can ask us to delete your
+        information sooner, as described below.
+      </p>
+    ),
+  },
+  {
+    id: "security",
+    title: "How we protect information",
+    body: (
+      <p>
+        We use reasonable technical and organizational measures to protect personal information. These include
+        encrypted connections (HTTPS) across the website, access limited to the people who need it, credentials kept
+        outside the website&rsquo;s code, and rate limits on our forms and assistant. No method of transmission or
+        storage is completely secure, and we cannot guarantee absolute security.
+      </p>
+    ),
+  },
+  {
+    id: "rights",
+    title: "Your choices and rights",
+    body: (
+      <>
+        <p>You can ask us to:</p>
+        <ul>
+          <li>tell you what personal information we hold about you and give you a copy;</li>
+          <li>correct information that is wrong;</li>
+          <li>delete your information;</li>
+          <li>stop calling, texting or emailing you;</li>
+          <li>turn off analytics and advertising measurement for your browser.</li>
+        </ul>
+        <p>
+          Depending on where you live, state privacy laws may give you these and other rights, including the right to
+          opt out of the sale of personal information or its use for targeted advertising, and the right to appeal a
+          decision we make about your request. We extend these choices to everyone, wherever they live.
+        </p>
+        <p>
+          To make a request, email <Mail /> or call or text {PHONE_DISPLAY}. We may need to confirm your identity
+          before acting, and we aim to respond within 45 days. We will not treat you differently for making a
+          request. If we decline a request, you can reply to ask us to review that decision.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: "children",
+    title: "Children",
+    body: (
+      <p>
+        This website and our services are for businesses. They are not directed to children, and we do not knowingly
+        collect personal information from anyone under 16. If you believe a child has sent us information, contact us
+        and we will delete it.
+      </p>
+    ),
+  },
+  {
+    id: "location",
+    title: "Where information is processed",
+    body: (
+      <p>
+        We are based in the United States, and our service providers process information in the United States and
+        other countries where they operate. If you contact us from outside the United States, your information will
+        be processed in the United States.
+      </p>
+    ),
+  },
+  {
+    id: "links",
+    title: "Other websites and AI platforms",
+    body: (
+      <p>
+        This website links to other companies&rsquo; pages, such as Stripe checkout, Google Calendar and Google Maps.
+        Their own privacy policies apply there. We do not control how ChatGPT, Claude, Gemini, Perplexity or other AI
+        platforms process information when they generate answers; our services analyze their public outputs.
+      </p>
+    ),
+  },
+  {
+    id: "changes",
+    title: "Changes to this policy",
+    body: (
+      <p>
+        When our practices change, we update this policy and the date at the top. If a change is significant, we will
+        say so on this page.
+      </p>
+    ),
+  },
+  {
+    id: "contact",
+    title: "Contact",
+    body: (
+      <p>
+        Questions or requests about privacy: email <Mail /> or call or text {PHONE_DISPLAY}. {BRAND_NAME}, American
+        Fork, Utah.
+      </p>
+    ),
+  },
+];
+
 export default function PrivacyPolicy() {
-  const updated = "December 15, 2026";
-
   return (
-    <>
-      <Navbar light />
-      <main id="main" className="flex-1 bg-paper pb-24 pt-40 sm:pt-48">
-        <div className="container-page max-w-3xl">
-          <h1 className="font-display text-[2.2rem] font-bold tracking-tight text-ink sm:text-[2.8rem]">
-            Privacy Policy
-          </h1>
-          <p className="mt-3 text-[0.9rem] text-ink-soft">
-            Last updated: {updated}
-          </p>
-
-          <div className="mt-10 space-y-9 text-[1rem] leading-relaxed text-ink-soft">
-            <section>
-              <h2 className="font-display text-[1.3rem] font-bold text-ink">
-                1. What we collect
-              </h2>
-              <p className="mt-3">
-                When you request an AI visibility snapshot, send a form, or
-                contact us, we collect the information you provide directly —
-                typically your name, email address, phone number, business
-                website, and any details you share about your company. If you
-                tick the box on a form, we may also call or text you about
-                your enquiry; that box is optional, and you can reply STOP to
-                any text to opt out. If you become a
-                client, we also collect the website access and business
-                information needed to deliver the service.
-              </p>
-              <p className="mt-3">
-                Like most websites, we automatically collect basic usage data
-                (pages visited, general location, device/browser type)
-                through standard analytics to understand how {BRAND_NAME} is
-                used and to improve it.
-              </p>
-            </section>
-
-            <section>
-              <h2 className="font-display text-[1.3rem] font-bold text-ink">
-                2. How we use it
-              </h2>
-              <ul className="mt-3 list-disc space-y-2 pl-5">
-                <li>To run the AI-search visibility audits we offer</li>
-                <li>To respond to inquiries and schedule calls</li>
-                <li>To deliver and report on GEO services for clients</li>
-                <li>
-                  To improve this website and understand what&rsquo;s working
-                </li>
-              </ul>
-              <p className="mt-3">
-                We do not sell your personal information, and we do not
-                share it with third parties for their own marketing
-                purposes.
-              </p>
-            </section>
-
-            <section>
-              <h2 className="font-display text-[1.3rem] font-bold text-ink">
-                3. Third-party services
-              </h2>
-              <p className="mt-3">
-                We use a small number of third-party tools to run this site
-                and business. Netlify hosts the website and stores what you
-                send through our forms. Google Analytics, when it is switched
-                on, counts visits and button taps. Our on-site assistant sends
-                the questions you type to Anthropic, the AI provider that
-                writes its answers, so please don&rsquo;t share personal
-                details there. Plan checkout runs on Stripe, and audit
-                bookings use Google Calendar. The free audit pages also use
-                the Meta Pixel. Our{" "}
-                <Link href="/cookie-policy" className="text-signal-dim underline underline-offset-2">
-                  Cookie Policy
-                </Link>{" "}
-                lists what each tool stores and how to turn measurement off.
-                These providers process data under their own privacy
-                policies. We don&rsquo;t
-                control, and aren&rsquo;t responsible for, how AI platforms
-                (ChatGPT, Claude, Gemini, Perplexity, and similar) process
-                data when they generate answers — our service analyzes their
-                public outputs, it doesn&rsquo;t interact with your data on
-                those platforms.
-              </p>
-            </section>
-
-            <section>
-              <h2 className="font-display text-[1.3rem] font-bold text-ink">
-                4. Data retention
-              </h2>
-              <p className="mt-3">
-                We keep contact and client information for as long as
-                it&rsquo;s needed to provide the service and maintain
-                reasonable business records, and delete it on request where
-                we&rsquo;re not required to keep it for legal or accounting
-                reasons.
-              </p>
-            </section>
-
-            <section>
-              <h2 className="font-display text-[1.3rem] font-bold text-ink">
-                5. Your choices
-              </h2>
-              <p className="mt-3">
-                You can ask us to access, correct, or delete the personal
-                information we hold about you at any time by contacting us
-                at{" "}
-                <a
-                  href={`mailto:${CONTACT_EMAIL}`}
-                  className="text-signal-dim underline underline-offset-2"
-                >
-                  {CONTACT_EMAIL}
-                </a>
-                .
-              </p>
-            </section>
-
-            <section>
-              <h2 className="font-display text-[1.3rem] font-bold text-ink">
-                6. Changes to this policy
-              </h2>
-              <p className="mt-3">
-                If this policy changes materially, we&rsquo;ll update the
-                date above. Continued use of the site after changes means
-                you accept the updated policy.
-              </p>
-            </section>
-
-            <section>
-              <h2 className="font-display text-[1.3rem] font-bold text-ink">
-                7. Contact
-              </h2>
-              <p className="mt-3">
-                Questions about this policy? Reach us at{" "}
-                <a
-                  href={`mailto:${CONTACT_EMAIL}`}
-                  className="text-signal-dim underline underline-offset-2"
-                >
-                  {CONTACT_EMAIL}
-                </a>
-                .
-              </p>
-            </section>
-          </div>
-        </div>
-      </main>
-      <Footer />
-    </>
+    <PolicyPage
+      title="Privacy Policy"
+      updated="December 15, 2026"
+      intro={
+        <p>
+          This policy explains what personal information {BRAND_NAME} collects, why, who we share it with and the
+          choices you have. In short: we collect what you send us and basic usage data, we use it to reply to you and
+          run our services, we do not sell it, and you can ask us to correct or delete it at any time.
+        </p>
+      }
+      sections={sections}
+    />
   );
 }

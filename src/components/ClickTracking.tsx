@@ -21,7 +21,9 @@ export function ClickTracking() {
           ? "text_clicked"
           : href.startsWith("mailto:")
             ? "email_clicked"
-            : null;
+            : href.startsWith("https://calendar.app.google/")
+              ? "calendar_opened"
+              : null;
       if (!event) return;
       trackEvent(event, { location: a.closest("[id]")?.id || "page", page_path: window.location.pathname });
     };

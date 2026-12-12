@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Play, Radio, Volume2, VolumeX } from "lucide-react";
-import { BRAND_NAME, BRAND_WORDMARK, CALENDLY_URL } from "@/lib/config";
+import { BRAND_NAME, BRAND_WORDMARK, MEETING_URL, PHONE_DISPLAY, TEL_HREF } from "@/lib/config";
 import { trackEvent } from "@/lib/analytics";
 import { Reveal } from "@/components/ui/Reveal";
 
@@ -32,7 +32,6 @@ export function RoofingPreCallView() {
   const [isPaused, setIsPaused] = useState(true);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
-  const [calendarLoaded, setCalendarLoaded] = useState(false);
 
   useEffect(() => {
     const video = videoRef.current;
@@ -60,18 +59,6 @@ export function RoofingPreCallView() {
       video.removeEventListener("timeupdate", onTimeUpdate);
       video.removeEventListener("loadedmetadata", onLoadedMetadata);
     };
-  }, []);
-
-  useEffect(() => {
-    const onMessage = (event: MessageEvent) => {
-      if (typeof event.data !== "object" || !event.data?.event) return;
-      if (String(event.data.event).indexOf("calendly") !== 0) return;
-      if (event.data.event === "calendly.event_scheduled") {
-        trackEvent("call_booked");
-      }
-    };
-    window.addEventListener("message", onMessage);
-    return () => window.removeEventListener("message", onMessage);
   }, []);
 
   const toggleSound = () => {
@@ -273,22 +260,21 @@ export function RoofingPreCallView() {
             </p>
           </Reveal>
           <Reveal delay={120}>
-            <div className="mt-10 overflow-hidden rounded-2xl border border-border-on-dark bg-night-soft">
-              {!calendarLoaded && (
-                <div className="flex h-[700px] w-full animate-pulse items-center justify-center text-[0.85rem] text-cream-on-dark-soft">
-                  Loading scheduler&hellip;
-                </div>
-              )}
-              <iframe
-                title="Book your Search & AI Visibility Call"
-                src={CALENDLY_URL}
-                onLoad={() => {
-                  setCalendarLoaded(true);
-                  trackEvent("calendar_opened");
-                }}
-                className="h-[700px] w-full"
-                style={{ display: calendarLoaded ? "block" : "none" }}
-              />
+            <div className="mt-10 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
+              <a
+                href={MEETING_URL}
+                target="_blank"
+                rel="noopener"
+                className="inline-flex items-center justify-center rounded-full bg-signal px-7 py-3.5 text-[0.98rem] font-semibold text-night transition-colors hover:bg-signal-dim focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
+              >
+                Book a Google Meet call
+              </a>
+              <a
+                href={TEL_HREF}
+                className="inline-flex items-center justify-center rounded-full border border-border-on-dark px-7 py-3.5 text-[0.98rem] font-semibold text-cream-on-dark hover:border-cream-on-dark-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
+              >
+                Call or text {PHONE_DISPLAY}
+              </a>
             </div>
           </Reveal>
         </div>
