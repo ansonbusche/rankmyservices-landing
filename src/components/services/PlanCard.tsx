@@ -64,7 +64,7 @@ export function PlanCard({ tier, className }: { tier: PricingTier; className?: s
           Purchase
         </LinkButton>
         <p className="mt-2 text-center text-[0.74rem] leading-snug text-ink-soft">
-          By purchasing you agree to our{" "}
+          Billed every month until you cancel. By purchasing you agree to our{" "}
           <Link href="/service-terms" className="underline underline-offset-2">
             Service Terms
           </Link>

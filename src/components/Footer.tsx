@@ -28,6 +28,7 @@ export function Footer() {
             <Link href="/terms" className="py-2 hover:text-cream-on-dark">Terms</Link>
             <Link href="/cookie-policy" className="py-2 hover:text-cream-on-dark">Cookie Policy</Link>
             <Link href="/service-terms" className="py-2 hover:text-cream-on-dark">Service Terms &amp; Refund Policy</Link>
+            <Link href="/accessibility" className="py-2 hover:text-cream-on-dark">Accessibility</Link>
             <Link href="/contact" className="py-2 hover:text-cream-on-dark">Contact</Link>
             {COMPANY_PROFILES.map((p) => (
               <a
